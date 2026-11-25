@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const all=(await getCollection('knowledge',({data})=>data.status==='ready'||data.status==='checked')).sort((a,b)=>a.data.order-b.data.order);
+const planned=['数与运算','代数','几何','三角学','函数','数学分析','线性代数','概率与统计','离散数学','微分方程','抽象代数','拓扑学','数值分析','优化与运筹学'];
+const allBranches=[...new Set([...planned,...all.flatMap((entry)=>entry.data.branches)])];
+---
+<BaseLayout title="按数学分支探索"><div class="content-wrap"><span class="eyebrow">SUBJECT MAP</span><h1>按数学分支探索</h1><p class="intro">从感兴趣的主题进入，认识核心概念、常见方法和它们通往的其他数学领域。</p>{allBranches.map((branch)=>{const entries=all.filter((entry)=>entry.data.branches.includes(branch));return <section id={branch} style="margin-top:38px;scroll-margin-top:24px"><h2>{branch}</h2>{entries.length?<div class="article-grid">{entries.map((entry)=><a class="article" href={`/knowledge/${entry.id}/`}><h3>{entry.data.title}</h3><p>{entry.data.description}</p>{entry.data.stages.map((stage)=><span class="pill">{stage}</span>)}</a>)}</div>:<p class="meta">相关内容正在整理中。</p>}</section>})}</div></BaseLayout>

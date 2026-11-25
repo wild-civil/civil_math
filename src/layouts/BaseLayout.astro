@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = '数学慢慢学', description = '从小学到硕士，循序渐进地认识数学。' } = Astro.props;
+const pageTitle = title === '数学慢慢学' ? title : `${title}｜数学慢慢学`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">数学慢慢学<span>math.hanvon.top</span></a>
+      <nav aria-label="主导航">
+        <a href="/stages/">按学段</a>
+        <a href="/branches/">按数学分支</a>
+        <a href="/search/">搜索</a>
+        <a href="/about/">关于</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>把数学讲清楚，也把好奇心留下来。<span>内容持续整理中</span></footer>
+  </body>
+</html>

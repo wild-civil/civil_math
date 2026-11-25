@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const entries=(await getCollection('knowledge',({data})=>data.status==='ready'||data.status==='checked')).sort((a,b)=>a.data.order-b.data.order);
+---
+<BaseLayout title="搜索数学知识"><div class="content-wrap"><span class="eyebrow">FIND A TOPIC</span><h1>搜索数学知识</h1><p class="intro">按概念名称、学段或数学分支查找已发布的内容。</p><label class="search-label" for="knowledge-search">搜索关键词</label><input id="knowledge-search" class="search-input" type="search" placeholder="例如：函数、初中、几何" autocomplete="off" /><p class="meta" id="search-count" aria-live="polite">共 {entries.length} 篇内容</p><div class="article-grid" id="search-results">{entries.map((entry)=><a class="article search-result" href={`/knowledge/${entry.id}/`} data-search={`${entry.data.title} ${entry.data.description} ${entry.data.stages.join(' ')} ${entry.data.branches.join(' ')}`}><h3>{entry.data.title}</h3><p>{entry.data.description}</p>{entry.data.stages.map((stage)=><span class="pill">{stage}</span>)}{entry.data.branches.map((branch)=><span class="pill">{branch}</span>)}</a>)}</div><p id="search-empty" class="meta" hidden>没有找到匹配的内容。可以试试更短的关键词。</p></div>
+<script>
+  const input=document.querySelector<HTMLInputElement>('#knowledge-search');
+  const cards=[...document.querySelectorAll<HTMLElement>('.search-result')];
+  const count=document.querySelector<HTMLElement>('#search-count');
+  const empty=document.querySelector<HTMLElement>('#search-empty');
+  input?.addEventListener('input',()=>{const query=input.value.trim().toLocaleLowerCase();let visible=0;for(const card of cards){const match=(card.dataset.search??'').toLocaleLowerCase().includes(query);card.hidden=!match;if(match)visible++;}if(count)count.textContent=`找到 ${visible} 篇内容`;if(empty)empty.hidden=visible!==0;});
+</script></BaseLayout>

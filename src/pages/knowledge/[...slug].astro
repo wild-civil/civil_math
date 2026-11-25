@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+export async function getStaticPaths(){const entries=await getCollection('knowledge',({data})=>data.status==='ready'||data.status==='checked');return entries.map((entry)=>({params:{slug:entry.id},props:{entry}}))}
+const {entry}=Astro.props;
+const {Content,headings}=await render(entry);
+const allEntries=await getCollection('knowledge',({data})=>data.status==='ready'||data.status==='checked');
+const previous=entry.data.previousArticle?allEntries.find((item)=>item.id===entry.data.previousArticle):undefined;
+const nextArticle=entry.data.nextArticle?allEntries.find((item)=>item.id===entry.data.nextArticle):undefined;
+---
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+  <article class="content-wrap">
+    <div class="meta">{entry.data.stages.join(' · ')}　/　{entry.data.branches.join(' · ')}　/　{entry.data.level}</div>
+    <h1>{entry.data.title}</h1>
+    <p class="intro">{entry.data.description}</p>
+    {entry.data.prerequisites.length>0&&<p class="meta">读这篇前，建议熟悉：{entry.data.prerequisites.join('、')}</p>}
+    <div class="article-layout">
+      {headings.filter((heading)=>heading.depth<=3).length>1&&<nav class="article-toc" aria-label="本文目录"><strong>本文目录</strong><ol>{headings.filter((heading)=>heading.depth<=3).map((heading)=><li class:list={{subheading:heading.depth===3}}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav>}
+      <div class="prose"><Content /></div>
+    </div>
+    {entry.data.next.length>0&&<section class="reading-panel"><h2>后续主题线索</h2><div class="reading-links">{entry.data.next.map((topic)=><span class="pill">{topic}</span>)}</div></section>}
+    {entry.data.recommendedReading.length>0&&<section class="reading-panel"><h2>推荐阅读</h2><ul>{entry.data.recommendedReading.map((item)=><li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a><span>{item.note}</span></li>)}</ul></section>}
+    {entry.data.references.length>0&&<section class="reading-panel references"><h2>参考资料</h2><ol>{entry.data.references.map((item)=><li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>{item.note&&<span>{item.note}</span>}</li>)}</ol></section>}
+    {(entry.data.previousArticle||entry.data.nextArticle)&&<nav class="article-pagination" aria-label="上一篇和下一篇">
+      {previous?<a class="page-turn previous" href={`/knowledge/${previous.id}/`}><span>← 上一篇</span><strong>{previous.data.title}</strong><small>{previous.data.description}</small></a>:<span></span>}
+      {nextArticle?<a class="page-turn next" href={`/knowledge/${nextArticle.id}/`}><span>下一篇 →</span><strong>{nextArticle.data.title}</strong><small>{nextArticle.data.description}</small></a>:<span></span>}
+    </nav>}
+  </article>
+</BaseLayout>
