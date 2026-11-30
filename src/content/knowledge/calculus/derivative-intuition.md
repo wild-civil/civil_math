@@ -7,7 +7,7 @@ level: 入门
 studyTime: 2–3 小时
 prerequisites: [函数, 斜率, 极限初步]
 next: [导数的定义, 导数运算, 函数单调性]
-previousArticle: algebra/polynomials-and-zeros
+previousArticle: geometry/trigonometric-functions
 order: 30
 status: ready
 references:
