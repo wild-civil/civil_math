@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">边长为3、4、5与6、8、10的相似直角三角形</title>
+  <desc id="desc">大三角形的三边是小三角形对应边的2倍，夹角和形状相同。</desc>
+  <rect width="900" height="350" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">边长按同一个倍数变化，角度保持不变</text>
+  <g fill="#dce9ff" stroke="#416fae" stroke-width="4" stroke-linejoin="round">
+    <path d="M125 260L305 260L125 20Z"/>
+  </g>
+  <g fill="#ccebdc" stroke="#3d8a68" stroke-width="4" stroke-linejoin="round">
+    <path d="M525 260L615 260L525 140Z"/>
+  </g>
+  <g stroke="#20314d" stroke-width="2.5" fill="none">
+    <path d="M125 239h21v21M525 239h13v13h-13"/>
+    <path d="M125 120v140M525 200v60" stroke-dasharray="5 5" opacity="0.5"/>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle">
+    <text x="215" y="289" fill="#20314d" font-size="18">6</text><text x="105" y="145" fill="#20314d" font-size="18">8</text><text x="230" y="125" fill="#20314d" font-size="18">10</text>
+    <text x="570" y="289" fill="#20314d" font-size="18">3</text><text x="506" y="205" fill="#20314d" font-size="18">4</text><text x="579" y="193" fill="#20314d" font-size="18">5</text>
+    <path d="M370 150h95" stroke="#d58b2d" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="418" y="133" fill="#91620c" font-size="18" font-weight="700">缩小为 1/2</text>
+    <text x="732" y="147" fill="#2459a6" font-size="22" font-weight="700">对应边之比</text>
+    <text x="732" y="187" fill="#20314d" font-size="20">6/3 = 8/4 = 10/5 = 2</text>
+    <text x="450" y="329" fill="#64748b" font-size="16">两个直角和各对应锐角相同，因此两三角形相似</text>
+  </g>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d58b2d"/></marker></defs>
+</svg>

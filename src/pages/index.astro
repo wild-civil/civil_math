@@ -4,9 +4,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const knowledge = (await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked')).sort((a, b) => a.data.order - b.data.order);
 const stages = [{name:'小学',note:'数感、运算、图形与生活中的数学'},{name:'初中',note:'代数、几何证明与函数入门'},{name:'高中',note:'函数、变化、概率与空间思维'},{name:'本科',note:'分析、代数、概率与数学证明'},{name:'硕士',note:'按方向深入现代数学专题'}];
 const branches = ['数与运算','代数','几何','三角学','函数','数学分析','线性代数','概率与统计','离散数学'];
+const routes = [
+  { label: '01 · 数学语言', title: '先把对象和关系说清楚', description: '集合给出对象范围，函数把输入和输出连起来。', lessons: ['foundations/sets-and-logic', 'functions/what-is-a-function'] },
+  { label: '02 · 代数与图像', title: '从方程走到函数图像', description: '用因式分解读出零点，再在图像上看见解。', lessons: ['algebra/polynomials-and-zeros'] },
+  { label: '03 · 变化与几何', title: '从静态关系走向变化', description: '用勾股关系认识距离，再用导数描述局部变化。', lessons: ['geometry/pythagorean-theorem', 'calculus/derivative-intuition'] },
+];
 ---
 <BaseLayout>
   <section class="hero"><span class="eyebrow">从好奇开始，慢慢走进数学</span><h1>让每个数学概念，<br />都有看得见的来处。</h1><p>从小学的数与图形，到大学和硕士阶段的抽象理论。先用直观和例子理解，再一步步走向定义、推理与证明。</p><div class="actions"><a class="button primary" href="/stages/">按学段开始</a><a class="button" href="/branches/">按数学分支探索</a></div></section>
+  <section class="section route-section"><div class="section-heading"><h2>沿着一条线学下去</h2><p>从已整理的主题出发，建立前后知识的联系</p></div><div class="route-grid">{routes.map((route)=><article class="route-card"><span class="eyebrow">{route.label}</span><h3>{route.title}</h3><p>{route.description}</p><div class="route-lessons">{route.lessons.map((id,index)=>{const lesson=knowledge.find((entry)=>entry.id===id);return lesson&&<a href={`/knowledge/${lesson.id}/`}><span>{String(index+1).padStart(2,'0')}</span>{lesson.data.title}<b aria-hidden="true">↗</b></a>})}</div></article>)}</div></section>
   <section class="section"><div class="section-heading"><h2>按学段进入</h2><p>找到适合现在的学习起点</p></div><div class="cards">{stages.map((stage,index)=><a class="card" href={`/stages/#stage-${index}`}><strong>{stage.name}</strong><p>{stage.note}</p></a>)}</div></section>
   <section class="section" style="padding-top:0"><div class="section-heading"><h2>按数学分支探索</h2><p>沿着主题发现知识之间的联系</p></div><div class="cards">{branches.map((branch)=><a class="card" href={`/branches/#${encodeURIComponent(branch)}`}><strong>{branch}</strong><p>浏览相关概念、方法与学习路线</p></a>)}</div></section>
   {knowledge.length>0&&<section class="section" style="padding-top:0"><div class="section-heading"><h2>最近整理</h2><p>从一个概念开始，建立自己的数学地图</p></div><div class="article-grid">{knowledge.slice(0,3).map((entry)=><a class="article" href={`/knowledge/${entry.id}/`}><h3>{entry.data.title}</h3><p>{entry.data.description}</p>{entry.data.stages.map((stage)=><span class="pill">{stage}</span>)}</a>)}</div></section>}

@@ -4,9 +4,10 @@ description: 从平均变化率与切线斜率出发，理解导数表示瞬时�
 stages: [高中, 本科]
 branches: [函数, 微积分, 数学分析]
 level: 入门
+studyTime: 2–3 小时
 prerequisites: [函数, 斜率, 极限初步]
 next: [导数的定义, 导数运算, 函数单调性]
-previousArticle: functions/what-is-a-function
+previousArticle: algebra/polynomials-and-zeros
 order: 30
 status: ready
 references:
@@ -36,7 +37,7 @@ $$\frac{s(t+h)-s(t)}{h}$$
 
 让第二个点向第一个点靠近，割线的方向逐渐贴近曲线在该点的切线。注意，$h$ 可以从正侧或负侧趋近 0；要有唯一的切线斜率，两边的差商必须趋向同一个值。
 
-<figure><img src="/images/derivative-secant-tangent.svg" alt="抛物线 y 等于 x 平方在一点处的割线与切线示意图。"/><figcaption>割线穿过曲线上两个点；当第二个点靠近固定点，割线斜率趋向切线斜率。</figcaption></figure>
+<figure><img src="/images/calculus/derivative-secant-tangent.svg" alt="抛物线 y 等于 x 平方在一点处的割线与切线示意图。"/><figcaption>割线穿过曲线上两个点；当第二个点靠近固定点，割线斜率趋向切线斜率。</figcaption></figure>
 
 ## 极限给出的瞬时变化率
 

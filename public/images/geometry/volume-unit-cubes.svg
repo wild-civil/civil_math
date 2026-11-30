@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">用单位立方体理解长方体体积</title>
+  <desc id="desc">长方体长4、宽3、高2，每层12个单位立方体，共2层，体积24立方单位。</desc>
+  <rect width="900" height="360" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">底面排成 4 × 3，每层 12 个单位立方体</text>
+  <g stroke="#416fae" stroke-width="2.5" stroke-linejoin="round">
+    <polygon points="180,130 540,130 630,70 270,70" fill="#e7f0ff"/>
+    <polygon points="540,130 630,70 630,190 540,250" fill="#b8cee9"/>
+    <rect x="180" y="130" width="360" height="120" fill="#dce9ff"/>
+    <path d="M270 130v120M360 130v120M450 130v120M180 190h360" fill="none"/>
+    <path d="M150 210h-30v-60h30M120 150v60" fill="none" stroke="#de9f35"/>
+    <path d="M180 268h360" fill="none" stroke="#de9f35"/>
+    <path d="M552 253l80-53" fill="none" stroke="#de9f35"/>
+    <path d="M270 130l90-60M360 130l90-60M450 130l90-60M210 110h360M240 90h360" fill="none" opacity="0.6"/>
+    <path d="M570 110v120M600 90v120M540 190l90-60" fill="none" opacity="0.65"/>
+  </g>
+  <g fill="#20314d" font-family="sans-serif" text-anchor="middle">
+    <text x="360" y="300" font-size="18">长：4 个单位</text>
+    <text x="111" y="190" font-size="18" transform="rotate(-90 111 190)">高：2 层</text>
+    <text x="612" y="258" font-size="18">宽：3</text>
+    <text x="755" y="122" fill="#2459a6" font-size="23" font-weight="700">每层 4 × 3 = 12</text>
+    <text x="755" y="164" fill="#2459a6" font-size="23" font-weight="700">共 2 层</text>
+    <text x="755" y="211" fill="#2459a6" font-size="25" font-weight="700">V = 24</text>
+    <text x="755" y="240" fill="#64748b" font-size="16">立方单位</text>
+  </g>
+  <text x="450" y="340" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="15">体积 = 底面积 × 高 = 每层方块数 × 层数</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">米制长度单位换算</title>
+  <desc id="desc">一千米等于一千米，一米等于一百厘米，一厘米等于十毫米，单位换算应使用准确倍率。</desc>
+  <rect width="900" height="300" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">米制单位：先记等式，再判断倍率方向</text>
+  <g font-family="sans-serif" text-anchor="middle">
+    <g fill="#e4ecfb" stroke="#b9c9e5" stroke-width="2">
+      <rect x="65" y="82" width="160" height="88" rx="14"/><rect x="280" y="82" width="160" height="88" rx="14"/><rect x="495" y="82" width="160" height="88" rx="14"/><rect x="710" y="82" width="130" height="88" rx="14"/>
+    </g>
+    <g fill="#172b4d" font-size="28" font-weight="700"><text x="145" y="137">千米 km</text><text x="360" y="137">米 m</text><text x="575" y="137">厘米 cm</text><text x="775" y="137">毫米 mm</text></g>
+    <g fill="#2459a6" font-size="18" font-weight="700"><text x="252" y="111">× 1000</text><text x="467" y="111">× 100</text><text x="682" y="111">× 10</text></g>
+    <g fill="#64748b" font-size="15"><text x="252" y="149">往小单位</text><text x="467" y="149">往小单位</text><text x="682" y="149">往小单位</text></g>
+  </g>
+  <path d="M785 204H120" stroke="#87a8d5" stroke-width="3" marker-end="url(#arrow)"/>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#87a8d5"/></marker></defs>
+  <text x="450" y="239" text-anchor="middle" fill="#52647f" font-family="sans-serif" font-size="17">往大单位：除以同一个倍率　　1 m = 100 cm = 1000 mm</text>
+  <text x="450" y="272" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="15">不同相邻单位之间，倍率未必都是 10</text>
+</svg>

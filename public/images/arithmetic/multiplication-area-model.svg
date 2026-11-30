@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">用长方形面积理解乘法分配律</title>
+  <desc id="desc">将宽24拆成20和4，高为6的长方形分成面积120和24两块，总面积144。</desc>
+  <rect width="900" height="360" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">把 24 拆成 20 和 4，再乘 6</text>
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="190" y="92" width="420" height="180" fill="#dce9ff" stroke="#416fae" stroke-width="3"/>
+    <rect x="540" y="92" width="70" height="180" fill="#ffe6b8" stroke="#416fae" stroke-width="3"/>
+    <text x="365" y="175" fill="#214f8b" font-size="30" font-weight="700">20 × 6 = 120</text>
+    <text x="575" y="170" fill="#865400" font-size="22" font-weight="700">4 × 6</text>
+    <text x="575" y="202" fill="#865400" font-size="20">= 24</text>
+    <text x="400" y="306" fill="#52647f" font-size="19">宽：20 + 4 = 24</text>
+    <text x="143" y="187" fill="#52647f" font-size="19" transform="rotate(-90 143 187)">高：6</text>
+    <text x="710" y="142" fill="#20314d" font-size="20">整块面积</text>
+    <text x="710" y="177" fill="#2459a6" font-size="25" font-weight="700">120 + 24</text>
+    <text x="710" y="217" fill="#2459a6" font-size="25" font-weight="700">= 144</text>
+  </g>
+  <text x="450" y="344" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="16">(20 + 4) × 6 = 20 × 6 + 4 × 6</text>
+</svg>

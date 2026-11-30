@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+  <title id="title">304052 的十进制位值表</title>
+  <desc id="desc">十万位到个位分别是3、0、4、0、5、2，对应展开式300000加4000加50加2。</desc>
+  <rect width="900" height="330" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="45" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">把每一位的贡献拆开看</text>
+  <g font-family="sans-serif" text-anchor="middle">
+    <g fill="#e4ecfb" stroke="#b9c9e5" stroke-width="2">
+      <rect x="38" y="68" width="130" height="112" rx="12"/><rect x="178" y="68" width="130" height="112" rx="12"/>
+      <rect x="318" y="68" width="130" height="112" rx="12"/><rect x="458" y="68" width="130" height="112" rx="12"/>
+      <rect x="598" y="68" width="130" height="112" rx="12"/><rect x="738" y="68" width="130" height="112" rx="12"/>
+    </g>
+    <g fill="#52647f" font-size="18"><text x="103" y="98">十万位</text><text x="243" y="98">万位</text><text x="383" y="98">千位</text><text x="523" y="98">百位</text><text x="663" y="98">十位</text><text x="803" y="98">个位</text></g>
+    <g fill="#172b4d" font-size="42" font-weight="700"><text x="103" y="148">3</text><text x="243" y="148">0</text><text x="383" y="148">4</text><text x="523" y="148">0</text><text x="663" y="148">5</text><text x="803" y="148">2</text></g>
+    <g fill="#52647f" font-size="16"><text x="103" y="205">300,000</text><text x="243" y="205">0</text><text x="383" y="205">4,000</text><text x="523" y="205">0</text><text x="663" y="205">50</text><text x="803" y="205">2</text></g>
+  </g>
+  <path d="M60 234h780" stroke="#cad5e6" stroke-width="2"/>
+  <text x="450" y="278" text-anchor="middle" fill="#2459a6" font-family="sans-serif" font-size="24" font-weight="700">304,052 = 300,000 + 4,000 + 50 + 2</text>
+  <text x="450" y="308" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="15">0 占住数位，但这一位的贡献是 0</text>
+</svg>

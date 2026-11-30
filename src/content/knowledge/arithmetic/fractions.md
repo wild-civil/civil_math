@@ -4,8 +4,11 @@ description: 用平均分与数轴理解分数，并认识分子、分母以及�
 stages: [小学, 初中]
 branches: [数与运算, 算术]
 level: 入门
+studyTime: 1 小时
 prerequisites: [平均分, 自然数]
 next: [分数比较, 分数加减法, 有理数]
+nextArticle: arithmetic/decimals-and-percent
+previousArticle: arithmetic/operations-and-estimation
 order: 1
 status: ready
 references:
@@ -24,7 +27,7 @@ recommendedReading:
 
 分数线下方的 4 叫分母，告诉我们每一份有多大；上方的 3 叫分子，数一数取了多少份。如果四块大小不相等，“拿了其中三块”就不能说明拿了 $\frac34$。所以等分不是装饰，而是这个图形解释成立的前提。
 
-<figure><img src="/images/fractions-model.svg" alt="长条平均分成四格，前三格着色；数轴上标出四分之三。"/><figcaption>四分之三既能表示取了整体的四份中的三份，也能表示数轴上的一个位置。</figcaption></figure>
+<figure><img src="/images/arithmetic/fractions-model.svg" alt="长条平均分成四格，前三格着色；数轴上标出四分之三。"/><figcaption>四分之三既能表示取了整体的四份中的三份，也能表示数轴上的一个位置。</figcaption></figure>
 
 图上把披萨画成长条，方便看清每一份的大小。前三格涂色表示 $\frac34$；数轴上的点也落在 0 和 1 之间的第四分之三处。这两个图不是两个不同的分数解释，而是同一个数的两种模型。
 

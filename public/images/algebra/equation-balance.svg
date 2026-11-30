@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+  <title id="title">用平衡天平理解方程等价变形</title>
+  <desc id="desc">左盘是未知量x与两个单位块，右盘是五个单位块；同时从两边移去两个单位块后仍平衡，得到x等于3。</desc>
+  <rect width="900" height="340" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">两边同时做相同的操作，等量关系保持</text>
+  <g stroke="#416fae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M450 92v160M385 252h130M340 130h220M450 92l-22 38h44z"/>
+    <path d="M350 130l-48 72M350 130l48 72M550 130l-48 72M550 130l48 72"/>
+    <path d="M284 202h128q-10 28-64 28t-64-28zM488 202h128q-10 28-64 28t-64-28z" fill="#e4ecfb"/>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="324" y="151" width="45" height="38" rx="7" fill="#ccebdc" stroke="#3d8a68" stroke-width="2"/><text x="346" y="177" fill="#24694d" font-size="19" font-weight="700">x</text>
+    <g fill="#ffe6b8" stroke="#de9f35" stroke-width="2"><rect x="370" y="151" width="30" height="38" rx="5"/><rect x="402" y="151" width="30" height="38" rx="5"/><rect x="490" y="151" width="24" height="38" rx="5"/><rect x="516" y="151" width="24" height="38" rx="5"/><rect x="542" y="151" width="24" height="38" rx="5"/><rect x="568" y="151" width="24" height="38" rx="5"/><rect x="594" y="151" width="24" height="38" rx="5"/></g>
+    <text x="350" y="285" fill="#20314d" font-size="20">x + 2</text><text x="550" y="285" fill="#20314d" font-size="20">5</text>
+    <text x="450" y="319" fill="#2459a6" font-size="22" font-weight="700">两边各去掉 2，得到 x = 3</text>
+  </g>
+</svg>

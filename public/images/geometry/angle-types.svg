@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-labelledby="title desc">
+  <title id="title">四种常见角</title>
+  <desc id="desc">锐角45度，直角90度，钝角135度，平角180度。</desc>
+  <rect width="900" height="310" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">角的大小看旋转，不看边画得多长</text>
+  <g font-family="sans-serif" text-anchor="middle" stroke-linecap="round">
+    <g transform="translate(112 226)"><path d="M0 0h130M0 0L92-92" stroke="#416fae" stroke-width="5"/><path d="M36 0A36 36 0 0 0 25-25" fill="none" stroke="#e6a33b" stroke-width="4"/><text x="60" y="34" fill="#20314d" font-size="18">45° 锐角</text></g>
+    <g transform="translate(330 226)"><path d="M0 0h130M0 0v-130" stroke="#416fae" stroke-width="5"/><path d="M32 0v-32h32" fill="none" stroke="#e6a33b" stroke-width="4"/><text x="60" y="34" fill="#20314d" font-size="18">90° 直角</text></g>
+    <g transform="translate(548 226)"><path d="M0 0h130M0 0L-92-92" stroke="#416fae" stroke-width="5"/><path d="M38 0A38 38 0 0 1 -27-27" fill="none" stroke="#e6a33b" stroke-width="4"/><text x="0" y="34" fill="#20314d" font-size="18">135° 钝角</text></g>
+    <g transform="translate(768 226)"><path d="M-120 0H120" stroke="#416fae" stroke-width="5"/><path d="M-42 0A42 42 0 0 1 42 0" fill="none" stroke="#e6a33b" stroke-width="4"/><text x="0" y="34" fill="#20314d" font-size="18">180° 平角</text></g>
+  </g>
+</svg>

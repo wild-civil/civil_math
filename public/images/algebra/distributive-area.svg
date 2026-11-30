@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" role="img" aria-labelledby="title desc">
+  <title id="title">用面积解释乘法分配律</title>
+  <desc id="desc">高为3、总宽为x加2的矩形，拆成宽x和宽2的两块，面积分别为3x和6。</desc>
+  <rect width="900" height="320" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">分配律：整块面积等于两块面积之和</text>
+  <g stroke="#416fae" stroke-width="3" stroke-linejoin="round">
+    <rect x="210" y="92" width="360" height="150" fill="#dce9ff"/>
+    <rect x="510" y="92" width="60" height="150" fill="#ffe6b8"/>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle">
+    <text x="360" y="165" fill="#214f8b" font-size="30" font-weight="700">3x</text>
+    <text x="540" y="165" fill="#865400" font-size="24" font-weight="700">6</text>
+    <text x="360" y="276" fill="#52647f" font-size="19">宽 x</text>
+    <text x="540" y="276" fill="#52647f" font-size="19">宽 2</text>
+    <text x="165" y="180" fill="#52647f" font-size="18" transform="rotate(-90 165 180)">高 3</text>
+    <text x="695" y="142" fill="#20314d" font-size="20">总宽 x + 2</text>
+    <text x="700" y="187" fill="#2459a6" font-size="23" font-weight="700">3(x + 2)</text>
+    <text x="700" y="222" fill="#2459a6" font-size="23" font-weight="700">= 3x + 6</text>
+  </g>
+</svg>

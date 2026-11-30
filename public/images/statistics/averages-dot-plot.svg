@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" role="img" aria-labelledby="title desc">
+  <title id="title">用点图比较平均数、中位数和众数</title>
+  <desc id="desc">数据2、3、3、4、8的平均数为4，中位数和众数为3。</desc>
+  <rect width="900" height="320" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">同一组数据，中心指标概括的角度不同</text>
+  <g stroke="#9fb1ca" stroke-width="2"><path d="M120 220h660"/></g>
+  <g stroke="#9fb1ca" stroke-width="2" font-family="sans-serif" text-anchor="middle" fill="#52647f" font-size="16">
+    <path d="M120 214v12M186 214v12M252 214v12M318 214v12M384 214v12M450 214v12M516 214v12M582 214v12M648 214v12M714 214v12M780 214v12"/>
+    <text x="120" y="250" stroke="none">0</text><text x="186" y="250" stroke="none">1</text><text x="252" y="250" stroke="none">2</text><text x="318" y="250" stroke="none">3</text><text x="384" y="250" stroke="none">4</text><text x="450" y="250" stroke="none">5</text><text x="516" y="250" stroke="none">6</text><text x="582" y="250" stroke="none">7</text><text x="648" y="250" stroke="none">8</text><text x="714" y="250" stroke="none">9</text><text x="780" y="250" stroke="none">10</text>
+  </g>
+  <path d="M384 82v135" stroke="#d49b2f" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="384" y="72" text-anchor="middle" fill="#91620c" font-family="sans-serif" font-size="17" font-weight="700">平均数 4</text>
+  <g fill="#3f7e67" stroke="#fff" stroke-width="3">
+    <circle cx="252" cy="190" r="11"/><circle cx="318" cy="190" r="11"/><circle cx="318" cy="158" r="11"/><circle cx="384" cy="190" r="11"/><circle cx="648" cy="190" r="11"/>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="220" y="270" width="335" height="30" rx="10" fill="#e4ecfb"/>
+    <text x="387" y="291" fill="#2459a6" font-size="16">中位数 3　　众数 3　　极差 6</text>
+    <text x="450" y="130" fill="#64748b" font-size="15">分数：2、3、3、4、8</text>
+  </g>
+</svg>

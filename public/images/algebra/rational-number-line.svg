@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-labelledby="title desc">
+  <title id="title">有理数在数轴上的位置</title>
+  <desc id="desc">数轴展示负一点五、负一、负三分之二、零、二分之一和一点五，向右数值增大。</desc>
+  <rect width="900" height="310" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">同一条数轴上，整数、分数和小数可以比较</text>
+  <path d="M100 160h700" stroke="#6e829e" stroke-width="3"/>
+  <path d="M800 160l-12-7v14z" fill="#6e829e"/>
+  <g stroke="#9fb1ca" stroke-width="2" font-family="sans-serif" text-anchor="middle" fill="#52647f" font-size="15">
+    <path d="M130 151v18M290 151v18M450 151v18M610 151v18M770 151v18"/>
+    <text x="130" y="195" stroke="none">−2</text><text x="290" y="195" stroke="none">−1</text><text x="450" y="195" stroke="none">0</text><text x="610" y="195" stroke="none">1</text><text x="770" y="195" stroke="none">2</text>
+  </g>
+  <g fill="#3f7e67" stroke="#fff" stroke-width="3">
+    <circle cx="210" cy="160" r="9"/><circle cx="290" cy="160" r="9"/><circle cx="343" cy="160" r="9"/><circle cx="450" cy="160" r="9"/><circle cx="530" cy="160" r="9"/><circle cx="690" cy="160" r="9"/>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle" fill="#2459a6" font-size="16">
+    <text x="210" y="112">−1.5</text><text x="290" y="132">−1</text><text x="343" y="112">−2/3</text><text x="450" y="132">0</text><text x="530" y="112">1/2</text><text x="690" y="132">1.5</text>
+  </g>
+  <path d="M150 242h580" stroke="#c8d3e2" stroke-width="2"/>
+  <text x="450" y="278" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="17">向右增大，向左减小；到 0 的距离是绝对值</text>
+</svg>

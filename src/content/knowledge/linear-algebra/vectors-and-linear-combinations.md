@@ -4,6 +4,7 @@ description: 从箭头理解向量，再认识向量相加、数乘和线性组�
 stages: [高中, 本科]
 branches: [几何, 线性代数]
 level: 入门
+studyTime: 2–3 小时
 prerequisites: [坐标, 实数运算]
 next: [线性相关, 向量空间, 矩阵变换]
 previousArticle: geometry/pythagorean-theorem
@@ -27,7 +28,7 @@ recommendedReading:
 
 平面向量 $\mathbf v=(2,1)$ 可以理解为“向右 2、向上 1”的位移。它不依赖起点：把箭头平移到其他位置，只要方向和长度不变，表示的仍是同一个自由向量。
 
-<figure><img src="/images/vector-combination.svg" alt="向量三倍 u 加两倍 v 得到坐标为三二的目标向量。"/><figcaption>把两个方向的位移按系数缩放，再相加，得到目标向量。</figcaption></figure>
+<figure><img src="/images/linear-algebra/vector-combination.svg" alt="向量三倍 u 加两倍 v 得到坐标为三二的目标向量。"/><figcaption>把两个方向的位移按系数缩放，再相加，得到目标向量。</figcaption></figure>
 
 ## 向量运算
 

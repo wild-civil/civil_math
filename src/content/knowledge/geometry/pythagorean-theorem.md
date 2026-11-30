@@ -4,10 +4,12 @@ description: 从直角三角形边长关系出发，理解勾股定理、面积�
 stages: [初中, 高中]
 branches: [几何, 数与运算]
 level: 基础
+studyTime: 2 小时
 prerequisites: [平方, 面积, 直角三角形]
 next: [勾股定理的逆定理, 距离公式, 圆锥曲线]
 nextArticle: linear-algebra/vectors-and-linear-combinations
-order: 20
+previousArticle: geometry/similar-triangles
+order: 24
 status: ready
 references:
   - title: OpenStax, Prealgebra 2e, 9.3 Use Properties of Angles, Triangles, and the Pythagorean Theorem
@@ -37,7 +39,7 @@ $$a^2+b^2=c^2$$
 
 在每条边上分别作正方形，它们的面积依次是 $a^2,b^2,c^2$。勾股定理说明：两条直角边上正方形的面积之和，恰好等于斜边上正方形的面积。
 
-<figure><img src="/images/pythagorean-areas.svg" alt="三比四比五直角三角形和对应面积为九、十六、二十五的方块。"/><figcaption>以 3、4、5 为边长时，三边上的正方形面积恰为 9、16、25。</figcaption></figure>
+<figure><img src="/images/geometry/pythagorean-areas.svg" alt="三比四比五直角三角形和对应面积为九、十六、二十五的方块。"/><figcaption>以 3、4、5 为边长时，三边上的正方形面积恰为 9、16、25。</figcaption></figure>
 
 这不是说两条短边长度相加等于斜边，而是**边长的平方**满足这个关系。
 

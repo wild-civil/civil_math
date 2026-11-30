@@ -1,7 +1,29 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const all=(await getCollection('knowledge',({data})=>data.status==='ready'||data.status==='checked')).sort((a,b)=>a.data.order-b.data.order);
-const stages=[{name:'小学',note:'建立数感，学会计算、观察图形，并从熟悉的生活问题中发现数学。'},{name:'初中',note:'从算术走向代数，发展几何直觉、逻辑推理和函数观念。'},{name:'高中',note:'系统学习函数、三角、数列、向量、概率与变化率。'},{name:'本科',note:'进入微积分、线性代数、概率统计等大学数学核心课程。'},{name:'硕士',note:'按分析、代数、几何、概率或应用方向深入专题。'}];
+import { curriculum } from '../../data/curriculum';
+
+const all = await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked');
+const publishedIds = new Set(all.map((entry) => entry.id));
+const totalLessons = curriculum.reduce((sum, stage) => sum + stage.modules.reduce((n, module) => n + module.lessons.length, 0), 0);
+const publishedLessons = curriculum.reduce((sum, stage) => sum + stage.modules.reduce((n, module) => n + module.lessons.filter((lesson) => publishedIds.has(lesson.article)).length, 0), 0);
 ---
-<BaseLayout title="按学段学习"><div class="content-wrap"><span class="eyebrow">LEARNING PATHS</span><h1>按学段学习</h1><p class="intro">从当前基础出发，循序渐进地连接前置知识、核心主题与下一步学习内容。</p>{stages.map((stage,index)=>{const entries=all.filter((entry)=>entry.data.stages.includes(stage.name as typeof entry.data.stages[number]));return <section id={`stage-${index}`} style="margin-top:48px;scroll-margin-top:24px"><h2>{stage.name}</h2><p class="intro">{stage.note}</p>{entries.length?<div class="article-grid">{entries.map((entry)=><a class="article" href={`/knowledge/${entry.id}/`}><h3>{entry.data.title}</h3><p>{entry.data.description}</p><span class="pill">{entry.data.level}</span></a>)}</div>:<p class="meta">内容正在整理中。</p>}</section>})}</div></BaseLayout>
+<BaseLayout title="按学段学习">
+  <div class="content-wrap curriculum-page">
+    <span class="eyebrow">LEARNING PATHS</span>
+    <h1>从基础开始，一章一章往前走</h1>
+    <p class="intro">先选当前阶段，再沿模块顺序学习。已发布章节可以直接阅读；标为“计划中”的主题会逐步补成完整讲义。</p>
+    <div class="curriculum-overview"><div><strong>{publishedLessons}</strong><span>篇已发布</span></div><div><strong>{totalLessons}</strong><span>个规划主题</span></div><div class="overview-track"><span style={`width:${Math.round((publishedLessons / totalLessons) * 100)}%`}></span></div></div>
+    <nav class="stage-jump" aria-label="跳转到学段">{curriculum.map((stage, index) => <a href={`#stage-${index}`}>{stage.name}<span>{stage.modules.reduce((n, module) => n + module.lessons.length, 0)} 章</span></a>)}</nav>
+    {curriculum.map((stage, stageIndex) => <section id={`stage-${stageIndex}`} class="curriculum-stage">
+      <div class="stage-title"><span class="stage-number">{String(stageIndex + 1).padStart(2, '0')}</span><div><span class="eyebrow">学习阶段</span><h2>{stage.name}</h2><p>{stage.note}</p></div></div>
+      <div class="module-grid">{stage.modules.map((module, moduleIndex) => <section class="module-card">
+        <div class="module-heading"><span>模块 {String(moduleIndex + 1).padStart(2, '0')}</span><strong>{module.title}</strong></div>
+        <ol class="lesson-list">{module.lessons.map((lesson) => {
+          const entry = all.find((item) => item.id === lesson.article);
+          return <li>{entry ? <a class="lesson-link" href={`/knowledge/${entry.id}/`}><span class="lesson-status complete" aria-label="已发布">✓</span><span>{lesson.title}</span><b>阅读 →</b></a> : <div class="lesson-link planned"><span class="lesson-status" aria-label="计划中">·</span><span>{lesson.title}</span><b>计划中</b></div>}</li>;
+        })}</ol>
+      </section>)}</div>
+    </section>)}
+  </div>
+</BaseLayout>

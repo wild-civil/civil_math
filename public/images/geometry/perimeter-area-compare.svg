@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+  <title id="title">周长相同而面积不同的两个长方形</title>
+  <desc id="desc">长宽为1和7的长方形面积7，长宽为3和5的长方形面积15，两个图形周长都为16。</desc>
+  <rect width="900" height="340" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">周长相同，围出的面积可以不同</text>
+  <g font-family="sans-serif" text-anchor="middle">
+    <g transform="translate(120 96)">
+      <rect width="245" height="35" fill="#dce9ff" stroke="#416fae" stroke-width="3"/>
+      <text x="122" y="24" fill="#214f8b" font-size="17" font-weight="700">1 × 7：面积 7</text>
+      <text x="122" y="80" fill="#52647f" font-size="17">周长 = 2(1 + 7) = 16</text>
+    </g>
+    <g transform="translate(490 96)">
+      <rect width="175" height="105" fill="#ccebdc" stroke="#3d8a68" stroke-width="3"/>
+      <text x="87" y="59" fill="#24694d" font-size="20" font-weight="700">3 × 5：面积 15</text>
+      <text x="87" y="144" fill="#52647f" font-size="17">周长 = 2(3 + 5) = 16</text>
+    </g>
+    <path d="M95 244h710" stroke="#cad5e6" stroke-width="2"/>
+    <text x="450" y="282" fill="#2459a6" font-size="22" font-weight="700">周长量边界：长度单位　　面积量覆盖：平方单位</text>
+    <text x="450" y="313" fill="#64748b" font-size="16">相同的边界总长度，并不能唯一决定内部区域的大小</text>
+  </g>
+</svg>

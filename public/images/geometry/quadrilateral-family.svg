@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">平行四边形、长方形、菱形与正方形的包含关系</title>
+  <desc id="desc">长方形和菱形都是平行四边形，正方形同时是长方形与菱形。</desc>
+  <rect width="900" height="350" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">图形分类由定义决定：一个图形可以属于多个类别</text>
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="95" y="78" width="710" height="230" rx="20" fill="#e4ecfb" stroke="#87a8d5" stroke-width="3"/>
+    <text x="450" y="112" fill="#2459a6" font-size="21" font-weight="700">平行四边形（两组对边分别平行）</text>
+    <rect x="160" y="142" width="270" height="126" rx="16" fill="#fff" stroke="#8cb99f" stroke-width="2"/>
+    <rect x="470" y="142" width="270" height="126" rx="16" fill="#fff" stroke="#8cb99f" stroke-width="2"/>
+    <text x="295" y="175" fill="#24694d" font-size="19" font-weight="700">长方形</text>
+    <text x="295" y="201" fill="#52647f" font-size="14">四个角都是直角</text>
+    <text x="605" y="175" fill="#24694d" font-size="19" font-weight="700">菱形</text>
+    <text x="605" y="201" fill="#52647f" font-size="14">四条边都相等</text>
+    <rect x="358" y="217" width="184" height="42" rx="12" fill="#ffe6b8" stroke="#e0a43b" stroke-width="2"/>
+    <text x="450" y="244" fill="#704c0b" font-size="18" font-weight="700">正方形</text>
+    <text x="450" y="333" fill="#64748b" font-size="15">正方形既有长方形的性质，也有菱形的性质</text>
+  </g>
+</svg>

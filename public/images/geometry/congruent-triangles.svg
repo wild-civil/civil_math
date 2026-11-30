@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+  <title id="title">全等三角形与对应标记</title>
+  <desc id="desc">三角形ABC和DEF可通过刚性变换重合，AB对应DE，AC对应DF，BC对应EF。</desc>
+  <rect width="900" height="340" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">对应边、对应角同时相等</text>
+  <g fill="#e4ecfb" stroke="#416fae" stroke-width="4" stroke-linejoin="round">
+    <path d="M150 250L350 250L150 100Z"/><path d="M690 250L690 50L540 250Z"/>
+  </g>
+  <g stroke="#d58b2d" stroke-width="4" stroke-linecap="round">
+    <path d="M245 242v16M680 150h20"/>
+    <path d="M142 178h16M608 242v16M142 188h16M618 242v16"/>
+    <path d="M150 220h24v30M660 226v24h30" fill="none"/>
+  </g>
+  <g fill="#20314d" font-family="sans-serif" font-size="20" font-weight="700">
+    <text x="130" y="275">A</text><text x="352" y="275">B</text><text x="132" y="94">C</text>
+    <text x="695" y="275">D</text><text x="695" y="45">E</text><text x="518" y="275">F</text>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle">
+    <text x="250" y="305" fill="#52647f" font-size="16">△ABC</text><text x="630" y="305" fill="#52647f" font-size="16">△DEF</text>
+    <text x="458" y="145" fill="#2459a6" font-size="22" font-weight="700">≅</text>
+    <text x="450" y="230" fill="#64748b" font-size="16">可平移、旋转或翻面重合</text>
+  </g>
+</svg>

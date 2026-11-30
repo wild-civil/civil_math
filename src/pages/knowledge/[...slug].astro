@@ -10,7 +10,7 @@ const nextArticle=entry.data.nextArticle?allEntries.find((item)=>item.id===entry
 ---
 <BaseLayout title={entry.data.title} description={entry.data.description}>
   <article class="content-wrap">
-    <div class="meta">{entry.data.stages.join(' · ')}　/　{entry.data.branches.join(' · ')}　/　{entry.data.level}</div>
+    <div class="meta">{entry.data.stages.join(' · ')}　/　{entry.data.branches.join(' · ')}　/　{entry.data.level}{entry.data.studyTime&&`　/　约 ${entry.data.studyTime}`}</div>
     <h1>{entry.data.title}</h1>
     <p class="intro">{entry.data.description}</p>
     {entry.data.prerequisites.length>0&&<p class="meta">读这篇前，建议熟悉：{entry.data.prerequisites.join('、')}</p>}
