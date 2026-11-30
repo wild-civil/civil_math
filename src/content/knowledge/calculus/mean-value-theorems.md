@@ -8,6 +8,7 @@ studyTime: 5–7 小时
 prerequisites: [导数, 积分学, 极限初步, 连续性与完备性]
 next: [常微分方程, 泰勒公式, 数值分析, 级数]
 previousArticle: calculus/integrals
+nextArticle: applied-math/ode-and-numerics
 order: 41
 status: ready
 references:
