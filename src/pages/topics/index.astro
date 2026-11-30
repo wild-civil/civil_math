@@ -1,0 +1,137 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const skipHeadings = new Set(['引子', '常见误区', '向前连接', '知识脉络', '练习', '参考资料', '参考文献']);
+
+const clean = (text: string) =>
+  text.replace(/\$[^$]*\$/g, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+
+interface Topic {
+  text: string;
+  href: string;
+  summary: string;
+  article: string;
+  branch: string;
+  stage: string;
+}
+
+const topics: Topic[] = [];
+
+for (const entry of entries) {
+  const { headings } = await render(entry);
+  const lines = (entry.body ?? '').split('\n');
+
+  for (const heading of headings.filter((item) => item.depth === 2 || item.depth === 3)) {
+    if (skipHeadings.has(clean(heading.text))) continue;
+
+    const marker = new RegExp(`^#{${heading.depth}}\\s+`);
+    const index = lines.findIndex((line) => marker.test(line) && clean(line.replace(marker, '')) === clean(heading.text));
+
+    let summary = '';
+    if (index >= 0) {
+      for (let i = index + 1; i < Math.min(index + 8, lines.length); i += 1) {
+        const line = lines[i].trim();
+        if (!line || line.startsWith('#') || line.startsWith('<') || line.startsWith('$$') || line.startsWith('|') || line.startsWith('>') || line.startsWith('- ') || /^\d+\./.test(line)) continue;
+        summary = clean(line).slice(0, 120);
+        if (summary) break;
+      }
+    }
+
+    topics.push({
+      text: heading.text,
+      href: `/knowledge/${entry.id}/#${heading.slug}`,
+      summary,
+      article: entry.data.title,
+      branch: entry.data.branches[0] ?? '数学',
+      stage: entry.data.stages[0] ?? '',
+    });
+  }
+}
+
+const branches = [...new Set(topics.map((topic) => topic.branch))].sort();
+const branchCounts = Object.fromEntries(branches.map((branch) => [branch, topics.filter((topic) => topic.branch === branch).length]));
+---
+
+<BaseLayout title="概念速查" description="按概念直达数学知识库中的具体段落，快速复习与查询。">
+  <div class="content-wrap topics-page">
+    <span class="eyebrow">CONCEPT INDEX</span>
+    <h1>概念速查</h1>
+    <p class="intro">从已发布文章中抽取概念与小节标题，点击卡片直达对应段落。适合快速查询与复习，不替代完整长文。</p>
+
+    <div class="topics-toolbar">
+      <label class="search-label" for="topic-search">按概念、公式或文章筛选</label>
+      <input id="topic-search" class="search-input" type="search" placeholder="例如：梯度、积分因子、欧拉法" autocomplete="off" />
+      <div class="branch-filters" role="group" aria-label="按分支筛选">
+        <button type="button" class="branch-filter" data-branch="all" aria-pressed="true">全部 <span>{topics.length}</span></button>
+        {branches.map((branch) => <button type="button" class="branch-filter" data-branch={branch} aria-pressed="false">{branch} <span>{branchCounts[branch]}</span></button>)}
+      </div>
+      <p class="meta" id="topic-count" aria-live="polite">共 {topics.length} 个概念入口</p>
+    </div>
+
+    <div class="topic-grid" id="topic-grid">
+      {topics.map((topic) => (
+        <a class="topic-card" href={topic.href} data-search={`${clean(topic.text)} ${clean(topic.summary)} ${clean(topic.article)} ${topic.branch} ${topic.stage}`} data-branch={topic.branch}>
+          <span class="topic-branch">{topic.branch}</span>
+          <h2>{topic.text}</h2>
+          {topic.summary && <p>{topic.summary}</p>}
+          <span class="topic-source">出自《{topic.article}》 →</span>
+        </a>
+      ))}
+    </div>
+    <p id="topic-empty" class="meta" hidden>没有找到匹配的概念。换个关键词试试。</p>
+  </div>
+
+  <style>
+    .topics-page { max-width: 1180px; }
+    .topics-toolbar { margin: 30px 0 26px; }
+    .branch-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .branch-filter { padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+    .branch-filter span { color: #8ea392; font-size: 11px; margin-left: 3px; }
+    .branch-filter:hover { border-color: #a9c3ad; color: var(--green); }
+    .branch-filter[aria-pressed="true"] { border-color: var(--green); background: var(--pale); color: var(--green); font-weight: 600; }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .topic-card { display: flex; flex-direction: column; min-height: 150px; padding: 18px 19px; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: transform .18s, border-color .18s, box-shadow .18s; }
+    .topic-card:hover { transform: translateY(-2px); border-color: #a9c3ad; box-shadow: 0 8px 22px #263d2a12; }
+    .topic-card h2 { margin: 8px 0 8px; font-size: 17px; line-height: 1.45; color: #23352f; }
+    .topic-card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .topic-branch { align-self: flex-start; padding: 2px 9px; border-radius: 999px; background: #eef4eb; color: #4a7655; font-size: 11px; }
+    .topic-source { margin-top: auto; color: var(--green); font-size: 12px; }
+    .topic-card[hidden] { display: none; }
+    @media (max-width: 620px) { .topic-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <script>
+    const input = document.querySelector<HTMLInputElement>('#topic-search');
+    const cards = [...document.querySelectorAll<HTMLAnchorElement>('.topic-card')];
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.branch-filter')];
+    const count = document.querySelector<HTMLElement>('#topic-count');
+    const empty = document.querySelector<HTMLElement>('#topic-empty');
+    let activeBranch = 'all';
+
+    const apply = () => {
+      const query = (input?.value ?? '').trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const matchQuery = (card.dataset.search ?? '').toLocaleLowerCase().includes(query);
+        const matchBranch = activeBranch === 'all' || card.dataset.branch === activeBranch;
+        card.hidden = !(matchQuery && matchBranch);
+        if (!card.hidden) visible += 1;
+      }
+      if (count) count.textContent = `找到 ${visible} 个概念入口`;
+      if (empty) empty.hidden = visible !== 0;
+    };
+
+    input?.addEventListener('input', apply);
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        activeBranch = button.dataset.branch ?? 'all';
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        apply();
+      });
+    }
+  </script>
+</BaseLayout>
