@@ -664,9 +664,11 @@ $$J=\left.\frac{\partial \mathbf f}{\partial \mathbf y}\right|_{\mathbf y^*}$$
 
 ## 例题精讲
 
-下面每题先给提示，再给完整解答。建议先自己动手，再展开对照。
+下面每题把题目写在外面，建议先自己动手，再展开提示与解答。
 
-<details><summary>例 1：逻辑斯蒂方程（查看提示与解答）</summary>
+**例 1**：求解逻辑斯蒂方程 $\dfrac{\mathrm dP}{\mathrm dt}=rP\left(1-\dfrac PK\right)$，并说明 $t\to\infty$ 时的行为。
+
+<details><summary>查看提示与解答</summary>
 
 **提示**：$rP(1-P/K)$ 是关于 $P$ 的乘积，适合分离变量；分开后分母是 $P(K-P)$，用部分分式。
 
@@ -690,7 +692,9 @@ $$P(t)=\frac{K}{1+\left(\frac{K}{P_0}-1\right)e^{-rt}}$$
 
 </details>
 
-<details><summary>例 2：一阶齐次方程（查看提示与解答）</summary>
+**例 2**：求解一阶方程 $y'=\dfrac{x+y}{x-y}$。
+
+<details><summary>查看提示与解答</summary>
 
 **提示**：右端可写成 $F(y/x)$，令 $u=y/x$，用 $y'=u+xu'$。
 
@@ -706,11 +710,13 @@ $$\arctan u-\frac12\ln(1+u^2)=\ln|x|+C,\qquad u=\frac yx$$
 
 </details>
 
-<details><summary>例 3：一阶线性方程（查看提示与解答）</summary>
+**例 3**：求解 $y'+y=x$，并验证结果。
+
+<details><summary>查看提示与解答</summary>
 
 **提示**：写成 $y'+P(x)y=Q(x)$，积分因子 $\mu=e^{\int P\,\mathrm dx}$。
 
-**解答**：$y'+y=x$，$P=1$，$\mu=e^x$：
+**解答**：$P=1$，$\mu=e^x$：
 
 $$(e^x y)'=x e^x\ \Longrightarrow\ e^x y=xe^x-e^x+C$$
 
@@ -720,13 +726,13 @@ $$y=x-1+Ce^{-x}$$
 
 </details>
 
-<details><summary>例 4：恰当方程（查看提示与解答）</summary>
+**例 4**：判断并求解 $(2xy+1)\mathrm dx+(x^2+2y)\mathrm dy=0$。
+
+<details><summary>查看提示与解答</summary>
 
 **提示**：先算 $M_y$ 与 $N_x$ 是否相等，再对 $M$ 积分并补 $\varphi(y)$。
 
-**解答**：$(2xy+1)\mathrm dx+(x^2+2y)\mathrm dy=0$。
-
-$M_y=2x=N_x$，恰当。对 $x$ 积分：
+**解答**：$M_y=2x=N_x$，恰当。对 $x$ 积分：
 
 $$F=x^2y+x+\varphi(y)$$
 
@@ -736,11 +742,13 @@ $$x^2y+x+y^2=C$$
 
 </details>
 
-<details><summary>例 5：伯努利方程（查看提示与解答）</summary>
+**例 5**：求解 $y'+\dfrac1x y=xy^2\ (x>0)$，并指出是否漏解。
+
+<details><summary>查看提示与解答</summary>
 
 **提示**：$n=2$，令 $z=y^{1-2}=y^{-1}$，方程化为关于 $z$ 的线性方程。
 
-**解答**：$y'+\dfrac1x y=xy^2\ (x>0)$。两边乘 $-y^{-2}$：
+**解答**：两边乘 $-y^{-2}$：
 
 $$-y^{-2}y'-\frac1x y^{-1}=-x$$
 
@@ -760,11 +768,13 @@ $$y=\frac{1}{Cx-x^2}$$
 
 </details>
 
-<details><summary>例 6：二阶重根与初值（查看提示与解答）</summary>
+**例 6**：求解初值问题 $y''-4y'+4y=0,\ y(0)=1,\ y'(0)=0$。
+
+<details><summary>查看提示与解答</summary>
 
 **提示**：特征方程有重根时通解是 $(C_1+C_2x)e^{rx}$，再用初值定常数。
 
-**解答**：$y''-4y'+4y=0$，$r^2-4r+4=(r-2)^2=0$，重根 $r=2$：
+**解答**：$r^2-4r+4=(r-2)^2=0$，重根 $r=2$：
 
 $$y=(C_1+C_2x)e^{2x},\qquad y'=(C_2+2C_1+2C_2x)e^{2x}$$
 
@@ -774,11 +784,13 @@ $$y=(1-2x)e^{2x}$$
 
 </details>
 
-<details><summary>例 7：RK4 手算一步（查看提示与解答）</summary>
+**例 7**：用 RK4 对 $y'=y,\ y(0)=1$ 取 $h=0.5$ 手算一步，并与精确值比较。
+
+<details><summary>查看提示与解答</summary>
 
 **提示**：$y'=y$ 时 $f(t,y)=y$，逐步算 $k_1,k_2,k_3,k_4$，每步只用上一步的结果。
 
-**解答**：$y(0)=1,\ h=0.5$。
+**解答**：
 
 $$k_1=h f(0,1)=0.5$$
 
@@ -794,13 +806,13 @@ $$y_1=1+\frac{k_1+2k_2+2k_3+k_4}{6}=1+\frac{3.890625}{6}=1.6484375$$
 
 </details>
 
-<details><summary>例 8：刚性方程的步长对比（查看提示与解答）</summary>
+**例 8**：对 $y'=-1000y$，比较显式欧拉与隐式欧拉在 $h=0.01$ 下的稳定性。
+
+<details><summary>查看提示与解答</summary>
 
 **提示**：对 $y'=\lambda y$ 看放大因子是否超过 1。
 
-**解答**：取 $y'=-1000y,\ y(0)=1$。
-
-显式欧拉：$y_{n+1}=y_n+h(-1000y_n)=(1-1000h)y_n$。若 $h=0.01$，放大因子 $=1-10=-9$，每一步把误差放大 9 倍并交替变号，必然发散。稳定要求 $|1-1000h|<1$，即 $h<0.002$。
+**解答**：显式欧拉：$y_{n+1}=y_n+h(-1000y_n)=(1-1000h)y_n$。若 $h=0.01$，放大因子 $=1-10=-9$，每一步把误差放大 9 倍并交替变号，必然发散。稳定要求 $|1-1000h|<1$，即 $h<0.002$。
 
 隐式欧拉：$y_{n+1}=y_n-1000h\,y_{n+1}$，故 $y_{n+1}=\dfrac{y_n}{1+1000h}$。取 $h=0.01$ 时放大因子 $=1/11$，稳定且定性正确。这就是刚性问题必须用隐式方法的理由。
 
@@ -834,22 +846,23 @@ $$y_1=1+\frac{k_1+2k_2+2k_3+k_4}{6}=1+\frac{3.890625}{6}=1.6484375$$
 
 ## 练习
 
-<details><summary>参考答案</summary>
-
 1. 解 $y'=3y,\ y(0)=2$。
-   $y=2e^{3x}$。
-
 2. 解 $y'+y=e^{2x}$。
-   $\mu=e^x$，$y=e^{-x}\int e^{3x}\mathrm dx=\frac15e^{2x}+Ce^{-x}$。
-
 3. 解 $y''-5y'+6y=0$。
-   特征根 $2,3$，通解 $y=C_1e^{2x}+C_2e^{3x}$。
-
 4. 解 $y''+4y=0$。
-   特征根 $\pm2\mathrm i$，通解 $y=C_1\cos2x+C_2\sin2x$。
-
 5. 用欧拉法 $h=0.25$ 求 $y'=y,\ y(0)=1$ 在 $x=0.5$ 的近似值。
-   两步：$y_1=1.25$，$y_2=1.5625$；精确值 $e^{0.5}\approx1.6487$。
+
+<details><summary>查看答案</summary>
+
+1. $y=2e^{3x}$。
+
+2. $\mu=e^x$，$y=e^{-x}\int e^{3x}\mathrm dx=\frac15e^{2x}+Ce^{-x}$。
+
+3. 特征根 $2,3$，通解 $y=C_1e^{2x}+C_2e^{3x}$。
+
+4. 特征根 $\pm2\mathrm i$，通解 $y=C_1\cos2x+C_2\sin2x$。
+
+5. 两步：$y_1=1.25$，$y_2=1.5625$；精确值 $e^{0.5}\approx1.6487$。
 
 </details>
 
