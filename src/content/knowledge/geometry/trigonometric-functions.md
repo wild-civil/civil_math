@@ -40,11 +40,15 @@ recommendedReading:
 
 设对边为 $y$、邻边为 $x$、斜边为 $r$：
 
-$$\sin\theta=\frac{y}{r},\qquad \cos\theta=\frac{x}{r},\qquad \tan\theta=\frac{y}{x}=\frac{\sin\theta}{\cos\theta}$$
+$$
+\sin\theta=\frac{y}{r},\qquad \cos\theta=\frac{x}{r},\qquad \tan\theta=\frac{y}{x}=\frac{\sin\theta}{\cos\theta}
+$$
 
 另外三个是倒数：
 
-$$\cot\theta=\frac{x}{y},\qquad \sec\theta=\frac{r}{x},\qquad \csc\theta=\frac{r}{y}$$
+$$
+\cot\theta=\frac{x}{y},\qquad \sec\theta=\frac{r}{x},\qquad \csc\theta=\frac{r}{y}
+$$
 
 > **定义批注：** 这套定义只适用于 $0<\theta<\frac{\pi}{2}$ 的锐角——因为直角三角形里没有钝角，也谈不上负角。现代教材主要使用 $\sin,\cos,\tan$；$\cot,\sec,\csc$ 在微积分和工程公式里还会出现，认得即可。
 
@@ -54,15 +58,21 @@ $$\cot\theta=\frac{x}{y},\qquad \sec\theta=\frac{r}{x},\qquad \csc\theta=\frac{r
 
 取圆心在原点、半径 $r=1$ 的单位圆。从 $x$ 轴正方向起，射线绕原点转过角 $\theta$（逆时针为正），与圆交于点 $P(x,y)$。定义
 
-$$\boxed{\cos\theta=x,\qquad \sin\theta=y}$$
+$$
+\boxed{\cos\theta=x,\qquad \sin\theta=y}
+$$
 
 由于 $P$ 在单位圆上，$x^2+y^2=1$，立刻得到最基础恒等式：
 
-$$\boxed{\sin^2\theta+\cos^2\theta=1}$$
+$$
+\boxed{\sin^2\theta+\cos^2\theta=1}
+$$
 
 其余四个函数在 $\cos\theta$、$\sin\theta$ 非零处按倒数定义：
 
-$$\tan\theta=\frac{\sin\theta}{\cos\theta},\quad \cot\theta=\frac{\cos\theta}{\sin\theta},\quad \sec\theta=\frac{1}{\cos\theta},\quad \csc\theta=\frac{1}{\sin\theta}$$
+$$
+\tan\theta=\frac{\sin\theta}{\cos\theta},\quad \cot\theta=\frac{\cos\theta}{\sin\theta},\quad \sec\theta=\frac{1}{\cos\theta},\quad \csc\theta=\frac{1}{\sin\theta}
+$$
 
 <figure><img src="/images/geometry/unit-circle-trig.svg" alt="单位圆上一点 P 的坐标为 cos θ 与 sin θ，右侧列出四个象限中正弦、余弦、正切的符号。"/><figcaption>单位圆把正弦、余弦定义为交点的纵坐标与横坐标；四个象限的符号由此一目了然。</figcaption></figure>
 
@@ -72,13 +82,17 @@ $$\tan\theta=\frac{\sin\theta}{\cos\theta},\quad \cot\theta=\frac{\cos\theta}{\s
 
 角度有两种度量方式。弧度制的出发点是弧长与半径的比值：圆心角 $\theta$ 所对弧长为 $l$，则
 
-$$l=r\theta \quad\Longleftrightarrow\quad \theta=\frac{l}{r}$$
+$$
+l=r\theta \quad\Longleftrightarrow\quad \theta=\frac{l}{r}
+$$
 
 这个比值与圆的大小无关：把圆放大，$l$ 和 $r$ 同倍放大，商不变。当 $r=1$ 时，弧长数值恰好等于角度的弧度数。
 
 整圆周长 $2\pi r$，对应 $360^\circ$，所以
 
-$$360^\circ=2\pi\ \text{rad},\qquad 180^\circ=\pi\ \text{rad},\qquad 1^\circ=\frac{\pi}{180}\ \text{rad}$$
+$$
+360^\circ=2\pi\ \text{rad},\qquad 180^\circ=\pi\ \text{rad},\qquad 1^\circ=\frac{\pi}{180}\ \text{rad}
+$$
 
 > **定义批注：** 弧度不是"另一种单位然后要换算"那么简单。在弧度制下，$\lim_{x\to0}\frac{\sin x}{x}=1$，进而 $(\sin x)'=\cos x$。若用角度制，求导会多出一个 $\frac{\pi}{180}$ 因子。微积分里默认使用弧度。
 
@@ -99,11 +113,15 @@ $$360^\circ=2\pi\ \text{rad},\qquad 180^\circ=\pi\ \text{rad},\qquad 1^\circ=\fr
 
 由 $\sin^2\theta+\cos^2\theta=1$ 出发，除以 $\cos^2\theta$（要求 $\cos\theta\ne0$）：
 
-$$1+\tan^2\theta=\sec^2\theta$$
+$$
+1+\tan^2\theta=\sec^2\theta
+$$
 
 除以 $\sin^2\theta$（要求 $\sin\theta\ne0$）：
 
-$$1+\cot^2\theta=\csc^2\theta$$
+$$
+1+\cot^2\theta=\csc^2\theta
+$$
 
 加上商数关系 $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$，这三条就是全部"同角基本关系"。它们都由单位圆定义导出，不需要额外记忆。
 
@@ -113,19 +131,29 @@ $$1+\cot^2\theta=\csc^2\theta$$
 
 **（1）负角**：$-\theta$ 与 $\theta$ 关于 $x$ 轴对称，横坐标不变、纵坐标变号：
 
-$$\boxed{\sin(-\theta)=-\sin\theta},\qquad \boxed{\cos(-\theta)=\cos\theta}$$
+$$
+\boxed{\sin(-\theta)=-\sin\theta},\qquad \boxed{\cos(-\theta)=\cos\theta}
+$$
 
 **（2）$\pi\pm\theta$**：$\pi+\theta$ 关于原点对称，$\pi-\theta$ 关于 $y$ 轴对称：
 
-$$\sin(\pi+\theta)=-\sin\theta,\qquad \cos(\pi+\theta)=-\cos\theta$$
+$$
+\sin(\pi+\theta)=-\sin\theta,\qquad \cos(\pi+\theta)=-\cos\theta
+$$
 
-$$\sin(\pi-\theta)=\sin\theta,\qquad \cos(\pi-\theta)=-\cos\theta$$
+$$
+\sin(\pi-\theta)=\sin\theta,\qquad \cos(\pi-\theta)=-\cos\theta
+$$
 
 **（3）$\frac{\pi}{2}\pm\theta$**：点 $(\cos\theta,\sin\theta)$ 变为 $(\sin\theta,\cos\theta)$ 或 $(-\sin\theta,\cos\theta)$——前者是关于 $y=x$ 的反射，后者是逆时针旋转 $90^\circ$。两者都使横纵坐标互换（可能带符号），函数名要变：
 
-$$\sin\left(\frac{\pi}{2}-\theta\right)=\cos\theta,\qquad \cos\left(\frac{\pi}{2}-\theta\right)=\sin\theta$$
+$$
+\sin\left(\frac{\pi}{2}-\theta\right)=\cos\theta,\qquad \cos\left(\frac{\pi}{2}-\theta\right)=\sin\theta
+$$
 
-$$\sin\left(\frac{\pi}{2}+\theta\right)=\cos\theta,\qquad \cos\left(\frac{\pi}{2}+\theta\right)=-\sin\theta$$
+$$
+\sin\left(\frac{\pi}{2}+\theta\right)=\cos\theta,\qquad \cos\left(\frac{\pi}{2}+\theta\right)=-\sin\theta
+$$
 
 > **口诀的准确含义：** 把角写成 $k\cdot\frac{\pi}{2}\pm\theta$（$k$ 为整数）。$k$ 为**奇数**时 $\sin$ 与 $\cos$ 互换（函数名变），$k$ 为**偶数**时函数名不变——这就是"奇变偶不变"。符号则这样定：暂把 $\theta$ 看作锐角，判断 $k\cdot\frac{\pi}{2}\pm\theta$ 落在哪个象限，再看**原来那个函数**在该象限是正还是负——这就是"符号看象限"。例如 $\cos\left(\frac{\pi}{2}+\theta\right)$：$\frac{\pi}{2}+\theta$ 在第二象限，余弦在第二象限为负，且 $k=1$ 为奇数要换成 $\sin$，故结果为 $-\sin\theta$。
 
@@ -137,7 +165,9 @@ $$\sin\left(\frac{\pi}{2}+\theta\right)=\cos\theta,\qquad \cos\left(\frac{\pi}{2
 
 对平面向量 $\vec u=(x_1,y_1)$、$\vec v=(x_2,y_2)$，定义
 
-$$\vec u\cdot\vec v=x_1x_2+y_1y_2$$
+$$
+\vec u\cdot\vec v=x_1x_2+y_1y_2
+$$
 
 由勾股定理，$\vec u\cdot\vec u=x_1^2+y_1^2=|\vec u|^2$。
 
@@ -145,11 +175,15 @@ $$\vec u\cdot\vec v=x_1x_2+y_1y_2$$
 
 把向量整体旋转 $t$。由单位圆与上一节的诱导公式，旋转把 $\vec e_1=(1,0)$ 变成 $(\cos t,\sin t)$，把 $\vec e_2=(0,1)$ 变成 $(\cos(\frac\pi2+t),\sin(\frac\pi2+t))=(-\sin t,\cos t)$。旋转保持加法与数乘，所以
 
-$$R_t(x,y)=(x\cos t-y\sin t,\ x\sin t+y\cos t)$$
+$$
+R_t(x,y)=(x\cos t-y\sin t,\ x\sin t+y\cos t)
+$$
 
 直接展开，用 $\sin^2t+\cos^2t=1$，交叉项相互抵消：
 
-$$\begin{aligned}(R_t\vec u)\cdot(R_t\vec v)&=(x_1\cos t-y_1\sin t)(x_2\cos t-y_2\sin t)\\&\quad+(x_1\sin t+y_1\cos t)(x_2\sin t+y_2\cos t)\\[2pt]&=x_1x_2+y_1y_2=\vec u\cdot\vec v\end{aligned}$$
+$$
+\begin{aligned}(R_t\vec u)\cdot(R_t\vec v)&=(x_1\cos t-y_1\sin t)(x_2\cos t-y_2\sin t)\\&\quad+(x_1\sin t+y_1\cos t)(x_2\sin t+y_2\cos t)\\[2pt]&=x_1x_2+y_1y_2=\vec u\cdot\vec v\end{aligned}
+$$
 
 **点积在旋转下不变。**
 
@@ -157,15 +191,21 @@ $$\begin{aligned}(R_t\vec u)\cdot(R_t\vec v)&=(x_1\cos t-y_1\sin t)(x_2\cos t-y_
 
 取单位向量 $\vec u=(\cos\alpha,\sin\alpha)$、$\vec v=(\cos\beta,\sin\beta)$。一方面按定义
 
-$$\vec u\cdot\vec v=\cos\alpha\cos\beta+\sin\alpha\sin\beta$$
+$$
+\vec u\cdot\vec v=\cos\alpha\cos\beta+\sin\alpha\sin\beta
+$$
 
 另一方面，把两向量同时旋转 $-\beta$：$\vec v$ 变成 $(1,0)$，$\vec u$ 变成 $(\cos(\alpha-\beta),\sin(\alpha-\beta))$（旋转后角度变为 $\alpha-\beta$，这是角度相加的几何含义，不是三角公式）。由旋转不变性
 
-$$\vec u\cdot\vec v=(\cos(\alpha-\beta),\sin(\alpha-\beta))\cdot(1,0)=\cos(\alpha-\beta)$$
+$$
+\vec u\cdot\vec v=(\cos(\alpha-\beta),\sin(\alpha-\beta))\cdot(1,0)=\cos(\alpha-\beta)
+$$
 
 两式相等，得到**余弦差角公式**：
 
-$$\boxed{\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta}$$
+$$
+\boxed{\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta}
+$$
 
 > **定义批注：** 这条推导只用了单位圆定义、$\sin^2+\cos^2=1$、诱导公式、勾股定理与点积的坐标定义，**没有**用余弦定理，也没有预设和角公式。之前说"点积会循环论证"，指的是把点积**几何定义**成 $|\vec u||\vec v|\cos\theta$、再用余弦定理去证明它——那条路确实绕回去了。改成坐标定义就没有循环。
 >
@@ -173,24 +213,34 @@ $$\boxed{\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta}$$
 
 令 $\beta\to-\beta$，并用 $\cos(-\beta)=\cos\beta,\ \sin(-\beta)=-\sin\beta$：
 
-$$\boxed{\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta}$$
+$$
+\boxed{\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta}
+$$
 
 
 ## 9. 正弦与正切的和差公式
 
 用余角关系 $\sin x=\cos\left(\frac{\pi}{2}-x\right)$，把正弦转换成已知的余弦差角：
 
-$$\begin{aligned}\sin(\alpha+\beta)&=\cos\left(\frac{\pi}{2}-\alpha-\beta\right)=\cos\left(\left(\tfrac{\pi}{2}-\alpha\right)-\beta\right)\\[2pt]&=\cos\left(\tfrac{\pi}{2}-\alpha\right)\cos\beta+\sin\left(\tfrac{\pi}{2}-\alpha\right)\sin\beta\\[2pt]&=\sin\alpha\cos\beta+\cos\alpha\sin\beta\end{aligned}$$
+$$
+\begin{aligned}\sin(\alpha+\beta)&=\cos\left(\frac{\pi}{2}-\alpha-\beta\right)=\cos\left(\left(\tfrac{\pi}{2}-\alpha\right)-\beta\right)\\[2pt]&=\cos\left(\tfrac{\pi}{2}-\alpha\right)\cos\beta+\sin\left(\tfrac{\pi}{2}-\alpha\right)\sin\beta\\[2pt]&=\sin\alpha\cos\beta+\cos\alpha\sin\beta\end{aligned}
+$$
 
 把 $\beta\to-\beta$，得 $\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$。于是
 
-$$\boxed{\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta}$$
+$$
+\boxed{\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta}
+$$
 
 正切公式由商数关系相除得到，分子分母同除 $\cos\alpha\cos\beta$：
 
-$$\tan(\alpha+\beta)=\frac{\sin\alpha\cos\beta+\cos\alpha\sin\beta}{\cos\alpha\cos\beta-\sin\alpha\sin\beta}=\boxed{\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}}$$
+$$
+\tan(\alpha+\beta)=\frac{\sin\alpha\cos\beta+\cos\alpha\sin\beta}{\cos\alpha\cos\beta-\sin\alpha\sin\beta}=\boxed{\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}}
+$$
 
-$$\tan(\alpha-\beta)=\boxed{\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}}$$
+$$
+\tan(\alpha-\beta)=\boxed{\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}}
+$$
 
 > **定义批注：** 正切公式要求 $\cos\alpha\cos\beta\ne0$ 且分母不为零。当 $\alpha+\beta=\frac{\pi}{2}+k\pi$ 时原式无定义，公式分母恰好为零——这不是矛盾，而是同一件事的两种表现。
 
@@ -198,31 +248,45 @@ $$\tan(\alpha-\beta)=\boxed{\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}}$
 
 令 $\beta=\alpha$，从上面的和角公式直接得到：
 
-$$\sin2\alpha=2\sin\alpha\cos\alpha$$
+$$
+\sin2\alpha=2\sin\alpha\cos\alpha
+$$
 
-$$\cos2\alpha=\cos^2\alpha-\sin^2\alpha$$
+$$
+\cos2\alpha=\cos^2\alpha-\sin^2\alpha
+$$
 
 再用 $\sin^2\alpha+\cos^2\alpha=1$ 消去其中一项，得到三种等价形式：
 
-$$\boxed{\cos2\alpha=\cos^2\alpha-\sin^2\alpha=1-2\sin^2\alpha=2\cos^2\alpha-1}$$
+$$
+\boxed{\cos2\alpha=\cos^2\alpha-\sin^2\alpha=1-2\sin^2\alpha=2\cos^2\alpha-1}
+$$
 
 把后两式反解，就是常用的**降幂公式**——把二次幂变成一次角：
 
-$$\sin^2\alpha=\frac{1-\cos2\alpha}{2},\qquad \cos^2\alpha=\frac{1+\cos2\alpha}{2}$$
+$$
+\sin^2\alpha=\frac{1-\cos2\alpha}{2},\qquad \cos^2\alpha=\frac{1+\cos2\alpha}{2}
+$$
 
 正切倍角令 $\alpha=\beta$：
 
-$$\boxed{\tan2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}}$$
+$$
+\boxed{\tan2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}}
+$$
 
 ## 11. 半角公式
 
 把降幂公式里的 $\alpha$ 换成 $\frac{\alpha}{2}$：
 
-$$\sin^2\frac{\alpha}{2}=\frac{1-\cos\alpha}{2},\qquad \cos^2\frac{\alpha}{2}=\frac{1+\cos\alpha}{2}$$
+$$
+\sin^2\frac{\alpha}{2}=\frac{1-\cos\alpha}{2},\qquad \cos^2\frac{\alpha}{2}=\frac{1+\cos\alpha}{2}
+$$
 
 开方时符号由 $\frac{\alpha}{2}$ 所在象限决定，不能直接写死正负。两式相除可消去根号：
 
-$$\boxed{\tan\frac{\alpha}{2}=\frac{1-\cos\alpha}{\sin\alpha}=\frac{\sin\alpha}{1+\cos\alpha}}$$
+$$
+\boxed{\tan\frac{\alpha}{2}=\frac{1-\cos\alpha}{\sin\alpha}=\frac{\sin\alpha}{1+\cos\alpha}}
+$$
 
 > **定义批注：** 后一个等号来自分子分母同乘 $1+\cos\alpha$，并用 $\sin^2\alpha=1-\cos^2\alpha$。当 $\sin\alpha=0$ 或 $\cos\alpha=-1$ 时相应分母为零；此时 $\frac{\alpha}{2}$ 恰好落在 $\frac{\pi}{2}+k\pi$，$\tan\frac{\alpha}{2}$ 本来就没有定义，所以不是公式失效。
 
@@ -230,11 +294,15 @@ $$\boxed{\tan\frac{\alpha}{2}=\frac{1-\cos\alpha}{\sin\alpha}=\frac{\sin\alpha}{
 
 形如 $a\sin x+b\cos x$ 的式子，可以合并成一个带相位移动的正弦。设 $R=\sqrt{a^2+b^2}$，则
 
-$$a\sin x+b\cos x=R\left(\frac{a}{R}\sin x+\frac{b}{R}\cos x\right)$$
+$$
+a\sin x+b\cos x=R\left(\frac{a}{R}\sin x+\frac{b}{R}\cos x\right)
+$$
 
 因为 $\left(\frac{a}{R}\right)^2+\left(\frac{b}{R}\right)^2=1$，单位圆上必存在一点 $\left(\frac{a}{R},\frac{b}{R}\right)$，即可取 $\cos\varphi=\frac{a}{R},\ \sin\varphi=\frac{b}{R}$。由正弦和角公式：
 
-$$\boxed{a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi),\qquad \tan\varphi=\frac{b}{a}}$$
+$$
+\boxed{a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi),\qquad \tan\varphi=\frac{b}{a}}
+$$
 
 > **定义批注：** $\tan\varphi=\frac{b}{a}$ 只能确定 $\varphi$ 到相差 $\pi$ 的程度；$\varphi$ 的象限要由 $\cos\varphi=\frac{a}{R},\ \sin\varphi=\frac{b}{R}$ 共同确定。若只用 $\arctan(b/a)$ 而不看 $(a,b)$ 的符号，会整体差一个负号。
 
@@ -242,23 +310,39 @@ $$\boxed{a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi),\qquad \tan\varphi=\fra
 
 把正弦、余弦的和角式与差角式相加或相减，交叉项会抵消：
 
-$$\sin\alpha\cos\beta=\tfrac12\big[\sin(\alpha+\beta)+\sin(\alpha-\beta)\big]$$
+$$
+\sin\alpha\cos\beta=\tfrac12\big[\sin(\alpha+\beta)+\sin(\alpha-\beta)\big]
+$$
 
-$$\cos\alpha\sin\beta=\tfrac12\big[\sin(\alpha+\beta)-\sin(\alpha-\beta)\big]$$
+$$
+\cos\alpha\sin\beta=\tfrac12\big[\sin(\alpha+\beta)-\sin(\alpha-\beta)\big]
+$$
 
-$$\cos\alpha\cos\beta=\tfrac12\big[\cos(\alpha+\beta)+\cos(\alpha-\beta)\big]$$
+$$
+\cos\alpha\cos\beta=\tfrac12\big[\cos(\alpha+\beta)+\cos(\alpha-\beta)\big]
+$$
 
-$$\sin\alpha\sin\beta=\tfrac12\big[\cos(\alpha-\beta)-\cos(\alpha+\beta)\big]$$
+$$
+\sin\alpha\sin\beta=\tfrac12\big[\cos(\alpha-\beta)-\cos(\alpha+\beta)\big]
+$$
 
 令 $u=\alpha+\beta,\ v=\alpha-\beta$，则 $\alpha=\frac{u+v}{2},\ \beta=\frac{u-v}{2}$，代入即得和差化积：
 
-$$\sin u+\sin v=2\sin\frac{u+v}{2}\cos\frac{u-v}{2}$$
+$$
+\sin u+\sin v=2\sin\frac{u+v}{2}\cos\frac{u-v}{2}
+$$
 
-$$\sin u-\sin v=2\cos\frac{u+v}{2}\sin\frac{u-v}{2}$$
+$$
+\sin u-\sin v=2\cos\frac{u+v}{2}\sin\frac{u-v}{2}
+$$
 
-$$\cos u+\cos v=2\cos\frac{u+v}{2}\cos\frac{u-v}{2}$$
+$$
+\cos u+\cos v=2\cos\frac{u+v}{2}\cos\frac{u-v}{2}
+$$
 
-$$\cos u-\cos v=-2\sin\frac{u+v}{2}\sin\frac{u-v}{2}$$
+$$
+\cos u-\cos v=-2\sin\frac{u+v}{2}\sin\frac{u-v}{2}
+$$
 
 ## 14. 整条推导链
 
@@ -298,11 +382,15 @@ $$\cos u-\cos v=-2\sin\frac{u+v}{2}\sin\frac{u-v}{2}$$
 
 如果存在正数 $T$ 使 $f(x+T)=f(x)$ 对所有 $x$ 成立，就叫**周期函数**，$T$ 是一个周期。单位圆转过 $2\pi$ 回到同一点，因此
 
-$$\sin(x+2\pi)=\sin x,\qquad \cos(x+2\pi)=\cos x$$
+$$
+\sin(x+2\pi)=\sin x,\qquad \cos(x+2\pi)=\cos x
+$$
 
 正弦与余弦的**最小正周期**是 $2\pi$。正切稍有不同：
 
-$$\tan(x+\pi)=\frac{\sin(x+\pi)}{\cos(x+\pi)}=\frac{-\sin x}{-\cos x}=\tan x$$
+$$
+\tan(x+\pi)=\frac{\sin(x+\pi)}{\cos(x+\pi)}=\frac{-\sin x}{-\cos x}=\tan x
+$$
 
 所以 $\tan x$ 的最小正周期是 $\pi$——转半圈，点到了圆的对面，正弦余弦同时变号，比值却不变。
 
@@ -360,7 +448,9 @@ $k\in\mathbb Z$。正切在每个分支内递增，但不能说它在整个定�
 
 要确定**水平平移量**，不能直接看 $\varphi$，而要解 $\omega x+\varphi=0$：
 
-$$\omega x+\varphi=0\ \Longrightarrow\ x=-\frac{\varphi}{\omega}$$
+$$
+\omega x+\varphi=0\ \Longrightarrow\ x=-\frac{\varphi}{\omega}
+$$
 
 所以曲线由 $y=\sin x$ 平移 $-\frac{\varphi}{\omega}$ 得到（$\omega>0$ 时）。例如 $\sin\left(2x+\frac\pi2\right)=\sin 2\left(x+\frac\pi4\right)$，是向左平移 $\frac\pi4$，而不是 $\frac\pi2$。
 
@@ -370,7 +460,9 @@ $$\omega x+\varphi=0\ \Longrightarrow\ x=-\frac{\varphi}{\omega}$$
 
 前面的辅助角公式
 
-$$a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)$$
+$$
+a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)
+$$
 
 说的正是：两个同频正弦量叠加，结果还是同频正弦，只是振幅变成 $\sqrt{a^2+b^2}$、相位变成 $\varphi$。所以物理里多个简谐振动的合成本质上是一次图像变换，而不是新函数。
 
@@ -396,17 +488,23 @@ $$a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)$$
 
 从顶点 $B$ 向边 $AC$ 作高，垂足为 $D$。设 $AC=b$，$AB=c$，则
 
-$$AD=c\cos A,\qquad BD=c\sin A,\qquad DC=b-c\cos A$$
+$$
+AD=c\cos A,\qquad BD=c\sin A,\qquad DC=b-c\cos A
+$$
 
 <figure><img src="/images/geometry/law-of-cosines.svg" alt="三角形 ABC 中从 B 向 AC 作高，垂足 D，把余弦定理拆成两次勾股。"/><figcaption>同一条高把原三角形拆成两个直角三角形，两次勾股相加即得余弦定理。</figcaption></figure>
 
 在直角三角形 $BDC$ 中用勾股定理：
 
-$$a^2=BD^2+DC^2=c^2\sin^2 A+(b-c\cos A)^2$$
+$$
+a^2=BD^2+DC^2=c^2\sin^2 A+(b-c\cos A)^2
+$$
 
 展开并用 $\sin^2A+\cos^2A=1$：
 
-$$\boxed{a^2=b^2+c^2-2bc\cos A}$$
+$$
+\boxed{a^2=b^2+c^2-2bc\cos A}
+$$
 
 轮换字母，另外两式是 $b^2=c^2+a^2-2ca\cos B$、$c^2=a^2+b^2-2ab\cos C$。
 
@@ -414,7 +512,9 @@ $$\boxed{a^2=b^2+c^2-2bc\cos A}$$
 
 把公式反解，就得到**由三边求角**的形式：
 
-$$\cos A=\frac{b^2+c^2-a^2}{2bc}$$
+$$
+\cos A=\frac{b^2+c^2-a^2}{2bc}
+$$
 
 > **定义批注：** 若 $A$ 是钝角，垂足 $D$ 落在 $AC$ 的延长线上，此时 $\cos A<0$，而 $DC=b-c\cos A>b$，代数推导完全不变。这正是余弦定理优于"分锐角钝角讨论"的地方：一个公式覆盖所有情形。还可顺带判断形状：$a^2>b^2+c^2$ 则 $A$ 为钝角，$a^2=b^2+c^2$ 为直角，$a^2<b^2+c^2$ 为锐角。
 >
@@ -424,19 +524,27 @@ $$\cos A=\frac{b^2+c^2-a^2}{2bc}$$
 
 学完余弦定理，可以补上[前面点积路线](#8-余弦差角公式向量点积路线)的另一种证法：单位圆上 $A(\cos\alpha,\sin\alpha)$、$B(\cos\beta,\sin\beta)$，弦长的平方为
 
-$$AB^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2$$
+$$
+AB^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2
+$$
 
 展开，并用 $\cos^2\alpha+\sin^2\alpha=1$、$\cos^2\beta+\sin^2\beta=1$：
 
-$$AB^2=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$$
+$$
+AB^2=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)
+$$
 
 另一方面，三角形 $OAB$ 中 $OA=OB=1$，夹角为 $\alpha-\beta$。由余弦定理：
 
-$$AB^2=1^2+1^2-2\cos(\alpha-\beta)=2-2\cos(\alpha-\beta)$$
+$$
+AB^2=1^2+1^2-2\cos(\alpha-\beta)=2-2\cos(\alpha-\beta)
+$$
 
 两式对照，得到余弦差角公式：
 
-$$\boxed{\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta}$$
+$$
+\boxed{\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta}
+$$
 
 <figure><img src="/images/geometry/chord-cosine-difference.svg" alt="单位圆上两点 A、B 与原点构成三角形，弦长可用坐标差或余弦定理两种方式计算。"/><figcaption>同一条弦用坐标算一次、用余弦定理算一次，对照即得余弦差角公式。</figcaption></figure>
 
@@ -444,28 +552,38 @@ $$\boxed{\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta}$$
 
 令 $\beta\to-\beta$，并用 $\cos(-\beta)=\cos\beta,\ \sin(-\beta)=-\sin\beta$：
 
-$$\boxed{\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta}$$
+$$
+\boxed{\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta}
+$$
 
 
 ## 28. 正弦定理：外接圆里的弦长
 
 三角形面积可以用两边及其夹角表示。同一个面积有三种写法：
 
-$$S=\frac12bc\sin A=\frac12ca\sin B=\frac12ab\sin C$$
+$$
+S=\frac12bc\sin A=\frac12ca\sin B=\frac12ab\sin C
+$$
 
 两两相等，约去公共因子，得到
 
-$$\boxed{\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}}$$
+$$
+\boxed{\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}}
+$$
 
 这个公共比值是什么？把三角形放进它的外接圆（半径 $R$）。边 $a$ 是圆的一条弦，所对圆周角是 $A$，因此圆心角 $\angle BOC=2A$。从圆心向弦作垂线，平分弦也平分圆心角，于是
 
-$$\frac a2=R\sin A\quad\Longrightarrow\quad \frac a{\sin A}=2R$$
+$$
+\frac a2=R\sin A\quad\Longrightarrow\quad \frac a{\sin A}=2R
+$$
 
 <figure><img src="/images/geometry/law-of-sines.svg" alt="三角形 ABC 内接于半径 R 的圆，边 a 所对圆心角为 2A，作垂线得到 a 等于 2R 乘以 sin A。"/><figcaption>弦长的一半等于半径乘圆心角一半的正弦，因此公共比值就是外接圆直径。</figcaption></figure>
 
 所以完整写法是
 
-$$\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R$$
+$$
+\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R
+$$
 
 > **定义批注：** 面积公式 $S=\frac12bc\sin A$ 对钝角三角形成立，因为此时高在边外，但 $\sin(\pi-A)=\sin A$ 把符号补了回来。另外，大边对大角：$a>b\iff A>B$，这条性质在检验解是否合理时非常有用。
 
@@ -482,7 +600,9 @@ $$\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R$$
 
 已知 $a,b,A$（$a$ 是 $A$ 的对边），由正弦定理
 
-$$\sin B=\frac{b\sin A}{a}$$
+$$
+\sin B=\frac{b\sin A}{a}
+$$
 
 但 $\arcsin$ 只给出一个锐角。若 $B_1=\arcsin\left(\frac{b\sin A}{a}\right)$，那么 $B_2=\pi-B_1$ 也满足同样的正弦值。两者是否都合法，取决于**内角和是否小于 $\pi$**以及**大边对大角**。
 
@@ -501,15 +621,21 @@ $$\sin B=\frac{b\sin A}{a}$$
 
 **（1）SAS**：$b=5,\ c=7,\ A=60^\circ$，求 $a$ 与 $B$。
 
-$$a^2=25+49-2\cdot5\cdot7\cdot\cos60^\circ=39,\qquad a=\sqrt{39}\approx6.24$$
+$$
+a^2=25+49-2\cdot5\cdot7\cdot\cos60^\circ=39,\qquad a=\sqrt{39}\approx6.24
+$$
 
-$$\sin B=\frac{5\sin60^\circ}{\sqrt{39}}\approx0.693$$
+$$
+\sin B=\frac{5\sin60^\circ}{\sqrt{39}}\approx0.693
+$$
 
 由于 $b<a$，应有 $B<A=60^\circ$，取 $B\approx43.9^\circ$（不能取补角 $136.1^\circ$，否则内角和超 $\pi$）。
 
 **（2）SSA**：$A=30^\circ,\ b=10,\ a=6$。先算 $h=b\sin A=5$。因为 $5<6<10$，属于"两解"情形：
 
-$$\sin B=\frac{10\sin30^\circ}{6}=\frac56\ \Longrightarrow\ B_1\approx56.4^\circ,\quad B_2\approx123.6^\circ$$
+$$
+\sin B=\frac{10\sin30^\circ}{6}=\frac56\ \Longrightarrow\ B_1\approx56.4^\circ,\quad B_2\approx123.6^\circ
+$$
 
 检查 $A+B$：$30^\circ+56.4^\circ=86.4^\circ<180^\circ$，$30^\circ+123.6^\circ=153.6^\circ<180^\circ$，两个都合法，对应两个不同的三角形。
 
@@ -544,15 +670,21 @@ $$\sin B=\frac{10\sin30^\circ}{6}=\frac56\ \Longrightarrow\ B_1\approx56.4^\circ
 
 先补上第三个角：
 
-$$\angle C=180^\circ-45^\circ-60^\circ=75^\circ$$
+$$
+\angle C=180^\circ-45^\circ-60^\circ=75^\circ
+$$
 
 由正弦定理求边 $b=AC$（它对着 $\angle B$）：
 
-$$\frac{b}{\sin60^\circ}=\frac{100}{\sin75^\circ}\quad\Longrightarrow\quad b=\frac{100\sin60^\circ}{\sin75^\circ}\approx89.66\,\text{m}$$
+$$
+\frac{b}{\sin60^\circ}=\frac{100}{\sin75^\circ}\quad\Longrightarrow\quad b=\frac{100\sin60^\circ}{\sin75^\circ}\approx89.66\,\text{m}
+$$
 
 再用直角三角形 $ACD$：
 
-$$h=b\sin45^\circ\approx89.66\times0.7071\approx63.4\,\text{m}$$
+$$
+h=b\sin45^\circ\approx89.66\times0.7071\approx63.4\,\text{m}
+$$
 
 也可以先求 $a=BC$ 再用 $h=a\sin60^\circ$，结果相同。
 
@@ -564,17 +696,25 @@ $$h=b\sin45^\circ\approx89.66\times0.7071\approx63.4\,\text{m}$$
 
 设 $Q$ 到塔底的距离为 $x$，塔高为 $h$，则
 
-$$h=x\tan\beta=(x+d)\tan\alpha$$
+$$
+h=x\tan\beta=(x+d)\tan\alpha
+$$
 
 消去 $x$：
 
-$$x(\tan\beta-\tan\alpha)=d\tan\alpha$$
+$$
+x(\tan\beta-\tan\alpha)=d\tan\alpha
+$$
 
-$$x=\frac{d\tan\alpha}{\tan\beta-\tan\alpha},\qquad \boxed{h=\frac{d\tan\alpha\tan\beta}{\tan\beta-\tan\alpha}}$$
+$$
+x=\frac{d\tan\alpha}{\tan\beta-\tan\alpha},\qquad \boxed{h=\frac{d\tan\alpha\tan\beta}{\tan\beta-\tan\alpha}}
+$$
 
 取 $d=50\,\text{m}$、$\alpha=30^\circ$、$\beta=45^\circ$：
 
-$$h=\frac{50\times0.5774\times1}{1-0.5774}\approx68.3\,\text{m}$$
+$$
+h=\frac{50\times0.5774\times1}{1-0.5774}\approx68.3\,\text{m}
+$$
 
 > **定义批注：** 仰角是视线与**水平线**的夹角，向上看为正；俯角是向下看时的对应概念，数值等于从目标回看时的仰角。常见错误是把它当成视线与竖直线的夹角。若 $\alpha=\beta$，说明两次观测点其实在同一位置或塔在无穷远，公式分母为零——物理上无解。
 
@@ -586,9 +726,13 @@ $$h=\frac{50\times0.5774\times1}{1-0.5774}\approx68.3\,\text{m}$$
 
 两条视线的夹角是 $120^\circ-60^\circ=60^\circ$，已知两边及夹角，用余弦定理：
 
-$$AB^2=10^2+8^2-2\cdot10\cdot8\cos60^\circ=164-80=84$$
+$$
+AB^2=10^2+8^2-2\cdot10\cdot8\cos60^\circ=164-80=84
+$$
 
-$$AB=\sqrt{84}\approx9.17\,\text{km}$$
+$$
+AB=\sqrt{84}\approx9.17\,\text{km}
+$$
 
 这里若误把方位角当成数学角度直接相减再套公式，角度差本身碰巧还是 $60^\circ$，但几何图形完全不同；换成其他角度组合就会出错。稳妥做法是先画北向箭头，再按其定义画出每条视线。
 
@@ -624,7 +768,9 @@ $$AB=\sqrt{84}\approx9.17\,\text{km}$$
 
 于是定义
 
-$$\arcsin:[-1,1]\to\left[-\frac\pi2,\frac\pi2\right],\qquad \arccos:[-1,1]\to[0,\pi],\qquad \arctan:\mathbb R\to\left(-\frac\pi2,\frac\pi2\right)$$
+$$
+\arcsin:[-1,1]\to\left[-\frac\pi2,\frac\pi2\right],\qquad \arccos:[-1,1]\to[0,\pi],\qquad \arctan:\mathbb R\to\left(-\frac\pi2,\frac\pi2\right)
+$$
 
 <figure><img src="/images/functions/inverse-trig-graphs.svg" alt="反正弦与反余弦在负一到一之间的图像，以及反正切的全局图像与水平渐近线。"/><figcaption>三条反函数曲线都是把原函数的一段单调弧旋转九十度后得到的；虚线是反正切的水平渐近线。</figcaption></figure>
 
@@ -634,21 +780,31 @@ $$\arcsin:[-1,1]\to\left[-\frac\pi2,\frac\pi2\right],\qquad \arccos:[-1,1]\to[0,
 
 **正方向**（把函数值代回）无条件成立：
 
-$$\sin(\arcsin x)=x\quad (x\in[-1,1]),\qquad \cos(\arccos x)=x\quad (x\in[-1,1])$$
+$$
+\sin(\arcsin x)=x\quad (x\in[-1,1]),\qquad \cos(\arccos x)=x\quad (x\in[-1,1])
+$$
 
-$$\tan(\arctan x)=x\quad (x\in\mathbb R)$$
+$$
+\tan(\arctan x)=x\quad (x\in\mathbb R)
+$$
 
 **反方向**（把角代回）只在主值区间内成立：
 
-$$\arcsin(\sin x)=x\ \text{仅当}\ x\in\left[-\frac\pi2,\frac\pi2\right]$$
+$$
+\arcsin(\sin x)=x\ \text{仅当}\ x\in\left[-\frac\pi2,\frac\pi2\right]
+$$
 
-$$\arccos(\cos x)=x\ \text{仅当}\ x\in[0,\pi],\qquad \arctan(\tan x)=x\ \text{仅当}\ x\in\left(-\frac\pi2,\frac\pi2\right)$$
+$$
+\arccos(\cos x)=x\ \text{仅当}\ x\in[0,\pi],\qquad \arctan(\tan x)=x\ \text{仅当}\ x\in\left(-\frac\pi2,\frac\pi2\right)
+$$
 
 例如 $\arcsin(\sin\frac{5\pi}{6})=\arcsin\frac12=\frac\pi6$，而不是 $\frac{5\pi}{6}$，因为 $\frac{5\pi}{6}$ 超出了反正弦的值域。
 
 还有几条常用的对称关系：
 
-$$\arcsin x+\arccos x=\frac\pi2,\qquad \arcsin(-x)=-\arcsin x,\qquad \arctan(-x)=-\arctan x,\qquad \arccos(-x)=\pi-\arccos x$$
+$$
+\arcsin x+\arccos x=\frac\pi2,\qquad \arcsin(-x)=-\arcsin x,\qquad \arctan(-x)=-\arctan x,\qquad \arccos(-x)=\pi-\arccos x
+$$
 
 第一条这样看：设 $\theta=\arcsin x\in\left[-\frac\pi2,\frac\pi2\right]$，则 $\frac\pi2-\theta\in[0,\pi]$ 且 $\cos\left(\frac\pi2-\theta\right)=\sin\theta=x$，按反余弦的定义 $\arccos x=\frac\pi2-\theta$。
 
@@ -656,15 +812,21 @@ $$\arcsin x+\arccos x=\frac\pi2,\qquad \arcsin(-x)=-\arcsin x,\qquad \arctan(-x)
 
 令 $\alpha=\arctan u,\ \beta=\arctan v$，由正切和角公式
 
-$$\tan(\alpha+\beta)=\frac{u+v}{1-uv}$$
+$$
+\tan(\alpha+\beta)=\frac{u+v}{1-uv}
+$$
 
 但 $\alpha+\beta$ 不一定落在 $\left(-\frac\pi2,\frac\pi2\right)$ 里，所以不能直接取反正切：
 
-$$\arctan u+\arctan v=\arctan\frac{u+v}{1-uv}+k\pi$$
+$$
+\arctan u+\arctan v=\arctan\frac{u+v}{1-uv}+k\pi
+$$
 
 其中
 
-$$k=\begin{cases}0,&uv<1\\ 1,&uv>1\ \text{且}\ u>0,v>0\\ -1,&uv>1\ \text{且}\ u<0,v<0\end{cases}$$
+$$
+k=\begin{cases}0,&uv<1\\ 1,&uv>1\ \text{且}\ u>0,v>0\\ -1,&uv>1\ \text{且}\ u<0,v<0\end{cases}
+$$
 
 当 $uv=1$ 时 $\alpha+\beta=\pm\frac\pi2$，正切无定义，公式不适用。
 
@@ -682,7 +844,9 @@ $$k=\begin{cases}0,&uv<1\\ 1,&uv>1\ \text{且}\ u>0,v>0\\ -1,&uv>1\ \text{且}\ 
 
 等学完导数，用反函数求导法则可以得到：
 
-$$(\arcsin x)'=\frac1{\sqrt{1-x^2}},\qquad (\arccos x)'=-\frac1{\sqrt{1-x^2}},\qquad (\arctan x)'=\frac1{1+x^2}$$
+$$
+(\arcsin x)'=\frac1{\sqrt{1-x^2}},\qquad (\arccos x)'=-\frac1{\sqrt{1-x^2}},\qquad (\arctan x)'=\frac1{1+x^2}
+$$
 
 几何上很直观：反函数的图像是原函数关于 $y=x$ 的镜像，斜率互为倒数。$\arcsin$ 在 $x=\pm1$ 附近斜率趋于无穷，正对应图像两端的竖直切线。这里先记住结论，证明留到导数篇。
 

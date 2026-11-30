@@ -53,7 +53,9 @@ AA 特别实用：只知道角度，就能确定三角形的形状和比例关�
 
 两个角相等时，剩余角也相等：例如 $\angle A=\angle D$、$\angle B=\angle E$，则
 
-$$\angle C=180^\circ-\angle A-\angle B=\angle F.$$
+$$
+\angle C=180^\circ-\angle A-\angle B=\angle F.
+$$
 
 所以由 AA 可得 $\triangle ABC\sim\triangle DEF$。
 
@@ -61,7 +63,9 @@ $$\angle C=180^\circ-\angle A-\angle B=\angle F.$$
 
 若 $\triangle ABC\sim\triangle DEF$，且对应顶点按这个顺序排列，则
 
-$$\frac{AB}{DE}=\frac{BC}{EF}=\frac{AC}{DF}=k,$$
+$$
+\frac{AB}{DE}=\frac{BC}{EF}=\frac{AC}{DF}=k,
+$$
 
 其中 $k$ 是“大图对应边 ÷ 小图对应边”时的放大倍数。分子分母的方向可以反过来，但所有比都必须使用同一方向。不要把不对应的边随意配对。
 
@@ -71,7 +75,9 @@ $$\frac{AB}{DE}=\frac{BC}{EF}=\frac{AC}{DF}=k,$$
 
 在 $\triangle ABC$ 中，若 $D$ 在 $AB$ 上、$E$ 在 $AC$ 上，且 $DE\parallel BC$，则对应角相等：由平行线的内错角、同位角性质可得 $\angle ADE=\angle ABC$、$\angle AED=\angle ACB$。因此 $\triangle ADE\sim\triangle ABC$，进而
 
-$$\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}.$$
+$$
+\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}.
+$$
 
 这条关系连接平行线、角和比例。很多影子测高、地图测距题，背后都可以归结为这样一对相似三角形。
 
@@ -79,7 +85,9 @@ $$\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}.$$
 
 同一时刻，一根 1.5 米高的杆影长 2 米；一棵树的影长为 12 米。若地面水平、阳光可近似看作平行，杆与树分别和影子组成的直角三角形相似。树高为 $h$，建立比例：
 
-$$\frac{h}{12}=\frac{1.5}{2},\qquad h=12\times\frac{1.5}{2}=9\text{ 米}.$$
+$$
+\frac{h}{12}=\frac{1.5}{2},\qquad h=12\times\frac{1.5}{2}=9\text{ 米}.
+$$
 
 实际测量时需注意地面是否平坦、杆是否竖直、两次观测是否足够接近同一时刻。数学模型的结论依赖这些条件。
 
@@ -93,7 +101,9 @@ $$\frac{h}{12}=\frac{1.5}{2},\qquad h=12\times\frac{1.5}{2}=9\text{ 米}.$$
 
 在直角三角形中，从直角顶点向斜边作高，斜边被分成两段 $m,n$，斜边长为 $c=m+n$，两条直角边为 $a,b$。高线形成两个小直角三角形，它们都与原三角形相似。对应边比例给出
 
-$$a^2=cn,\qquad b^2=cm.$$
+$$
+a^2=cn,\qquad b^2=cm.
+$$
 
 相加得到 $a^2+b^2=c(m+n)=c^2$。所以勾股定理可以由相似关系推出；这也说明相似不仅用于测量，还能建立几何定理。
 

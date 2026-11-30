@@ -56,13 +56,17 @@ recommendedReading:
 
 $1\ \mathrm{m}$ 和 $100\ \mathrm{cm}$ 表示同一段长度。把一个量乘以等于 1 的换算因子，只改写单位，不改变量值：
 
-$$2.4\ \mathrm{m}\times\frac{100\ \mathrm{cm}}{1\ \mathrm{m}}=240\ \mathrm{cm}.$$
+$$
+2.4\ \mathrm{m}\times\frac{100\ \mathrm{cm}}{1\ \mathrm{m}}=240\ \mathrm{cm}.
+$$
 
 分子里的米和原来的米约去，留下厘米。这个写法能帮助检查方向：若从米换到厘米，换算因子中米应该消掉，厘米应该留下。
 
 再看 $1250\ \mathrm{g}$ 换成千克：
 
-$$1250\ \mathrm{g}\times\frac{1\ \mathrm{kg}}{1000\ \mathrm{g}}=1.25\ \mathrm{kg}.$$
+$$
+1250\ \mathrm{g}\times\frac{1\ \mathrm{kg}}{1000\ \mathrm{g}}=1.25\ \mathrm{kg}.
+$$
 
 做完后用估算复核：1250 克略大于 1000 克，写成 1.25 千克合理；若得到 1250000 千克，说明换算方向或小数点出了问题。
 
@@ -72,7 +76,9 @@ $$1250\ \mathrm{g}\times\frac{1\ \mathrm{kg}}{1000\ \mathrm{g}}=1.25\ \mathrm{kg
 
 温度换算也不能只移动小数点。摄氏温度与华氏温度有不同的零点和刻度间距，关系是
 
-$$F=\frac95C+32.$$
+$$
+F=\frac95C+32.
+$$
 
 因此 $0^\circ\mathrm C=32^\circ\mathrm F$，并非两边数值相同。初学时先分清楚“单位换算只换计数单位”和“温标之间还要按公式换零点与刻度”。
 
@@ -80,7 +86,9 @@ $$F=\frac95C+32.$$
 
 长度从米换成厘米，乘以 100；面积是两个长度相乘，所以换算因子也要乘两次：
 
-$$1\ \mathrm{m}^2=(100\ \mathrm{cm})(100\ \mathrm{cm})=10,000\ \mathrm{cm}^2.$$
+$$
+1\ \mathrm{m}^2=(100\ \mathrm{cm})(100\ \mathrm{cm})=10,000\ \mathrm{cm}^2.
+$$
 
 同理，$1\ \mathrm{m}^3=1,000,000\ \mathrm{cm}^3$。不要把 $1\ \mathrm{m}^2$ 错写成 $100\ \mathrm{cm}^2$：那只换算了一条边，漏掉了另一条边。
 
@@ -90,7 +98,9 @@ $$1\ \mathrm{m}^2=(100\ \mathrm{cm})(100\ \mathrm{cm})=10,000\ \mathrm{cm}^2.$$
 
 小林走了 $1.8\ \mathrm{km}$，用时 24 分钟。把距离换成米，再求平均每分钟走多少米。
 
-$$1.8\ \mathrm{km}=1800\ \mathrm{m},\qquad 1800\div24=75\ \mathrm{m/min}.$$
+$$
+1.8\ \mathrm{km}=1800\ \mathrm{m},\qquad 1800\div24=75\ \mathrm{m/min}.
+$$
 
 量纲也能检查：米除以分钟，得到米/分钟，符合题目要求的单位率。若直接用 1.8 除以 24，结果是千米/分钟；数值可以正确，但必须保留相应单位。
 

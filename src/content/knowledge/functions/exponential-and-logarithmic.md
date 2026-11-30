@@ -51,25 +51,37 @@ recommendedReading:
 
 **正整数指数**定义为重复乘法：
 
-$$a^n=\underbrace{a\cdot a\cdots a}_{n\ \text{个}},\qquad n\in\mathbb N^+$$
+$$
+a^n=\underbrace{a\cdot a\cdots a}_{n\ \text{个}},\qquad n\in\mathbb N^+
+$$
 
 这个定义立刻给出三条运算律。它们的证明只是"数因数个数"：
 
-$$a^m\cdot a^n=\underbrace{a\cdots a}_{m}\cdot\underbrace{a\cdots a}_{n}=\underbrace{a\cdots a}_{m+n}=a^{m+n}$$
+$$
+a^m\cdot a^n=\underbrace{a\cdots a}_{m}\cdot\underbrace{a\cdots a}_{n}=\underbrace{a\cdots a}_{m+n}=a^{m+n}
+$$
 
-$$(a^m)^n=\underbrace{a^m\cdots a^m}_{n}=\underbrace{a\cdots a}_{mn}=a^{mn}$$
+$$
+(a^m)^n=\underbrace{a^m\cdots a^m}_{n}=\underbrace{a\cdots a}_{mn}=a^{mn}
+$$
 
-$$(ab)^n=\underbrace{(ab)\cdots(ab)}_{n}=\underbrace{a\cdots a}_{n}\cdot\underbrace{b\cdots b}_{n}=a^n b^n$$
+$$
+(ab)^n=\underbrace{(ab)\cdots(ab)}_{n}=\underbrace{a\cdots a}_{n}\cdot\underbrace{b\cdots b}_{n}=a^n b^n
+$$
 
 **零指数与负指数**不是新定义，而是为了让上面第一条运算律继续成立而作出的约定。
 
 要让 $a^m\cdot a^n=a^{m+n}$ 在 $n=0$ 时成立，必须有
 
-$$a^m\cdot a^0=a^{m+0}=a^m\ \Longrightarrow\ a^0=1\quad(a\ne0)$$
+$$
+a^m\cdot a^0=a^{m+0}=a^m\ \Longrightarrow\ a^0=1\quad(a\ne0)
+$$
 
 要让它在 $n=-m$ 时成立，必须有
 
-$$a^m\cdot a^{-m}=a^0=1\ \Longrightarrow\ a^{-m}=\frac1{a^m}\quad(a\ne0)$$
+$$
+a^m\cdot a^{-m}=a^0=1\ \Longrightarrow\ a^{-m}=\frac1{a^m}\quad(a\ne0)
+$$
 
 > **定义批注：** $a=0$ 时情况特殊：$0^n=0$（$n>0$），但 $0^0$ 和 $0^{-n}$ 都没有定义。为了在整个实数指数上顺畅推广，后面统一要求底数 $a>0$。
 
@@ -79,21 +91,29 @@ $$a^m\cdot a^{-m}=a^0=1\ \Longrightarrow\ a^{-m}=\frac1{a^m}\quad(a\ne0)$$
 
 $n$ 次方根的定义是：若 $b^n=a$ 且 $b>0$，则 $b=\sqrt[n]a$。我们**定义**
 
-$$a^{1/n}=\sqrt[n]a\qquad (a>0,\ n\in\mathbb N^+)$$
+$$
+a^{1/n}=\sqrt[n]a\qquad (a>0,\ n\in\mathbb N^+)
+$$
 
 并要求 $a^{1/n}$ 取正值。这样 $(a^{1/n})^n=a$，与整数指数的 $(a^m)^n=a^{mn}$ 相容。
 
 再定义
 
-$$a^{m/n}=\left(a^{1/n}\right)^m=\left(\sqrt[n]a\right)^m\qquad (a>0,\ m\in\mathbb Z,\ n\in\mathbb N^+)$$
+$$
+a^{m/n}=\left(a^{1/n}\right)^m=\left(\sqrt[n]a\right)^m\qquad (a>0,\ m\in\mathbb Z,\ n\in\mathbb N^+)
+$$
 
 这个定义与另一顺序 $\left(a^m\right)^{1/n}$ 一致，因为
 
-$$\left(a^m\right)^{1/n}=\sqrt[n]{a^m}=\left(\sqrt[n]a\right)^m=a^{m/n}$$
+$$
+\left(a^m\right)^{1/n}=\sqrt[n]{a^m}=\left(\sqrt[n]a\right)^m=a^{m/n}
+$$
 
 三条指数律在有理指数上仍然成立。例如
 
-$$a^{p/n}\cdot a^{q/n}=\left(\sqrt[n]a\right)^p\left(\sqrt[n]a\right)^q=\left(\sqrt[n]a\right)^{p+q}=a^{(p+q)/n}$$
+$$
+a^{p/n}\cdot a^{q/n}=\left(\sqrt[n]a\right)^p\left(\sqrt[n]a\right)^q=\left(\sqrt[n]a\right)^{p+q}=a^{(p+q)/n}
+$$
 
 > **定义批注：** 为什么要求 $a>0$？若允许负数，$\sqrt[2]{-4}$ 在实数里没有意义；$\sqrt[3]{-8}=-2$ 虽有意义，但 $(-8)^{2/6}$ 会因为约分成 $(-8)^{1/3}$ 而得到不同结果。统一限制 $a>0$，指数律才不会自相矛盾。
 
@@ -101,13 +121,17 @@ $$a^{p/n}\cdot a^{q/n}=\left(\sqrt[n]a\right)^p\left(\sqrt[n]a\right)^q=\left(\s
 
 有理数在实数中是稠密的：任意实数 $x$ 都能找到一列有理数 $q_1,q_2,\dots\to x$。既然 $a^{q}$ 对每个有理数 $q$ 都有定义，我们就**定义**
 
-$$a^x=\lim_{q\to x}a^q\qquad (q\ \text{为有理数})$$
+$$
+a^x=\lim_{q\to x}a^q\qquad (q\ \text{为有理数})
+$$
 
 也就是说，用有理指数的值去逼近无理指数的值。例如 $2^{\sqrt2}$ 可以理解为 $2^{1.4},2^{1.41},2^{1.414},\dots$ 的极限。
 
 这样定义后，三条指数律推广到全体实数指数：
 
-$$a^{x+y}=a^x a^y,\qquad (a^x)^y=a^{xy},\qquad (ab)^x=a^x b^x$$
+$$
+a^{x+y}=a^x a^y,\qquad (a^x)^y=a^{xy},\qquad (ab)^x=a^x b^x
+$$
 
 > **定义批注：** 严格地说，要证明这个定义"良定义"——即不同有理数列趋近同一个 $x$ 时得到的极限相同——需要实数完备性与连续性，属于数学分析的内容。这里接受它，是因为它符合我们对"函数 shouldn't 跳变"的直观：指数函数图像是一条连续曲线。后面学到导数时，这个连续性会进一步变成可导性。
 
@@ -115,7 +139,9 @@ $$a^{x+y}=a^x a^y,\qquad (a^x)^y=a^{xy},\qquad (ab)^x=a^x b^x$$
 
 定义**指数函数**
 
-$$f(x)=a^x\qquad (a>0,\ a\ne1)$$
+$$
+f(x)=a^x\qquad (a>0,\ a\ne1)
+$$
 
 底数 $a=1$ 被排除，因为 $1^x=1$ 是常数，没有指数函数特有的增长行为。
 
@@ -130,7 +156,9 @@ $$f(x)=a^x\qquad (a>0,\ a\ne1)$$
 
 为什么 $a>1$ 时递增？取 $x_2>x_1$，则
 
-$$a^{x_2}=a^{x_1}\cdot a^{x_2-x_1}$$
+$$
+a^{x_2}=a^{x_1}\cdot a^{x_2-x_1}
+$$
 
 因为 $x_2-x_1>0$ 且 $a>1$，有 $a^{x_2-x_1}>1$，所以 $a^{x_2}>a^{x_1}$（两边同乘正数不改变不等号方向）。$0<a<1$ 时 $a^{x_2-x_1}<1$，故递减。
 
@@ -153,23 +181,31 @@ $$a^{x_2}=a^{x_1}\cdot a^{x_2-x_1}$$
 - 一年计息 2 次，每次 50%：年底 $\left(1+\frac12\right)^2=2.25$ 元；
 - 一年计息 $n$ 次，每次 $1/n$：年底
 
-$$A_n=\left(1+\frac1n\right)^n$$
+$$
+A_n=\left(1+\frac1n\right)^n
+$$
 
 <figure><img src="/images/functions/e-compound-interest.svg" alt="随计息次数 n 增加，复利终值从 2 单调上升并逼近水平线 e。"/><figcaption>计息越频繁，终值越大，但不会无限增长：它被夹在一条水平线之下，这条线就是 e。</figcaption></figure>
 
 把二项式展开：
 
-$$\left(1+\frac1n\right)^n=1+n\cdot\frac1n+\frac{n(n-1)}{2!}\frac1{n^2}+\cdots=2+\frac{n-1}{2n}+\cdots$$
+$$
+\left(1+\frac1n\right)^n=1+n\cdot\frac1n+\frac{n(n-1)}{2!}\frac1{n^2}+\cdots=2+\frac{n-1}{2n}+\cdots
+$$
 
 可见 $A_n>2$；同时可以证明 $A_n<3$ 且单调递增（证明用到二项式系数比较，见分析教材）。单调递增又有上界，所以极限存在。把这个极限命名为 $\mathrm e$：
 
-$$\boxed{\mathrm e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2.7182818}$$
+$$
+\boxed{\mathrm e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2.7182818}
+$$
 
 前几项：$A_1=2$，$A_2=2.25$，$A_5\approx2.488$，$A_{10}\approx2.594$，$A_{20}\approx2.653$，$A_{100}\approx2.705$。
 
 更一般地，
 
-$$\mathrm e^x=\lim_{n\to\infty}\left(1+\frac xn\right)^n$$
+$$
+\mathrm e^x=\lim_{n\to\infty}\left(1+\frac xn\right)^n
+$$
 
 于是定义**自然指数函数** $\exp(x)=\mathrm e^x$。
 
@@ -179,7 +215,9 @@ $$\mathrm e^x=\lim_{n\to\infty}\left(1+\frac xn\right)^n$$
 
 指数函数 $y=a^x$（$a>0,a\ne1$）在 $\mathbb R$ 上严格单调，值域是 $(0,+\infty)$，因此存在反函数。这个反函数就是**对数函数**：
 
-$$y=\log_a x\quad\Longleftrightarrow\quad a^y=x$$
+$$
+y=\log_a x\quad\Longleftrightarrow\quad a^y=x
+$$
 
 读作"以 $a$ 为底 $x$ 的对数"。于是
 
@@ -200,23 +238,33 @@ $$y=\log_a x\quad\Longleftrightarrow\quad a^y=x$$
 
 **（1）乘积变加法**。设 $\log_a x=u,\ \log_a y=v$，则 $x=a^u,\ y=a^v$。于是
 
-$$xy=a^u\cdot a^v=a^{u+v}\ \Longrightarrow\ \log_a(xy)=u+v=\log_a x+\log_a y$$
+$$
+xy=a^u\cdot a^v=a^{u+v}\ \Longrightarrow\ \log_a(xy)=u+v=\log_a x+\log_a y
+$$
 
-$$\boxed{\log_a(xy)=\log_a x+\log_a y}$$
+$$
+\boxed{\log_a(xy)=\log_a x+\log_a y}
+$$
 
 **（2）商变减法**。同理
 
-$$\frac xy=\frac{a^u}{a^v}=a^{u-v}\ \Longrightarrow\ \boxed{\log_a\frac xy=\log_a x-\log_a y}$$
+$$
+\frac xy=\frac{a^u}{a^v}=a^{u-v}\ \Longrightarrow\ \boxed{\log_a\frac xy=\log_a x-\log_a y}
+$$
 
 **（3）幂变系数**。设 $\log_a x=u$，则 $x=a^u$，于是
 
-$$x^n=(a^u)^n=a^{nu}\ \Longrightarrow\ \boxed{\log_a x^n=n\log_a x}$$
+$$
+x^n=(a^u)^n=a^{nu}\ \Longrightarrow\ \boxed{\log_a x^n=n\log_a x}
+$$
 
 这条对任意实数 $n$ 成立（要求 $x>0$）。
 
 **（4）倒数**:
 
-$$\log_a\frac1x=\log_a1-\log_a x=0-\log_a x=-\log_a x$$
+$$
+\log_a\frac1x=\log_a1-\log_a x=0-\log_a x=-\log_a x
+$$
 
 > **定义批注：** 这些公式要求 $x>0,\ y>0$。特别注意**没有** $\log_a(x+y)=\log_a x+\log_a y$ 这种公式——对数把乘法变加法，不是把加法变加法。反例：$\log_2(2+2)=\log_24=2$，而 $\log_22+\log_22=1+1=2$ 碰巧相等；换一组数 $\log_2(2+4)=\log_26\approx2.585$，而 $1+2=3$，立刻不等。
 
@@ -226,21 +274,29 @@ $$\log_a\frac1x=\log_a1-\log_a x=0-\log_a x=-\log_a x$$
 
 设 $\log_a b=t$，则 $a^t=b$。两边取以 $c$ 为底的对数：
 
-$$\log_c(a^t)=\log_c b\ \Longrightarrow\ t\log_c a=\log_c b$$
+$$
+\log_c(a^t)=\log_c b\ \Longrightarrow\ t\log_c a=\log_c b
+$$
 
 所以
 
-$$\boxed{\log_a b=\frac{\log_c b}{\log_c a}}$$
+$$
+\boxed{\log_a b=\frac{\log_c b}{\log_c a}}
+$$
 
 特别地取 $c=\mathrm e$ 或 $c=10$：
 
-$$\log_a b=\frac{\ln b}{\ln a}=\frac{\lg b}{\lg a}$$
+$$
+\log_a b=\frac{\ln b}{\ln a}=\frac{\lg b}{\lg a}
+$$
 
 **例**：$\log_2 5=\dfrac{\ln5}{\ln2}\approx\dfrac{1.6094}{0.6931}\approx2.3219$。验算 $2^{2.3219}\approx5$。
 
 换底公式还给出一条对称关系：
 
-$$\log_a b\cdot\log_b a=\frac{\ln b}{\ln a}\cdot\frac{\ln a}{\ln b}=1$$
+$$
+\log_a b\cdot\log_b a=\frac{\ln b}{\ln a}\cdot\frac{\ln a}{\ln b}=1
+$$
 
 > **定义批注：** 换底公式里分子分母的**底**和**真数**位置容易写反。记住推导的源头 $a^t=b$，取对数后 $t\cdot\log_c a=\log_c b$，所以 $t$（也就是 $\log_a b$）等于 $\log_c b$ 除以 $\log_c a$。
 
@@ -250,31 +306,43 @@ $$\log_a b\cdot\log_b a=\frac{\ln b}{\ln a}\cdot\frac{\ln a}{\ln b}=1$$
 
 **类型 1：同底指数方程**
 
-$$2^{x+1}=8=2^3\ \Longrightarrow\ x+1=3\ \Longrightarrow\ x=2$$
+$$
+2^{x+1}=8=2^3\ \Longrightarrow\ x+1=3\ \Longrightarrow\ x=2
+$$
 
 **类型 2：底不同但可化为同底**
 
-$$3^x=5\ \Longrightarrow\ x=\log_3 5=\frac{\ln5}{\ln3}\approx1.465$$
+$$
+3^x=5\ \Longrightarrow\ x=\log_3 5=\frac{\ln5}{\ln3}\approx1.465
+$$
 
 **类型 3：指数形式的一元二次**
 
-$$4^x-3\cdot2^x-4=0$$
+$$
+4^x-3\cdot2^x-4=0
+$$
 
 令 $t=2^x>0$，则 $t^2-3t-4=0$，得 $t=4$ 或 $t=-1$。因 $t>0$，舍去 $-1$，故 $2^x=4$，$x=2$。
 
 **类型 4：对数方程**
 
-$$\log_2(x+3)=4\ \Longrightarrow\ x+3=2^4=16\ \Longrightarrow\ x=13$$
+$$
+\log_2(x+3)=4\ \Longrightarrow\ x+3=2^4=16\ \Longrightarrow\ x=13
+$$
 
 检验：$x+3=16>0$，合法。
 
 **类型 5：需要先合并对数**
 
-$$\ln(x-1)+\ln(x+1)=\ln8$$
+$$
+\ln(x-1)+\ln(x+1)=\ln8
+$$
 
 定义域要求 $x-1>0$ 且 $x+1>0$，即 $x>1$。左边合并为 $\ln[(x-1)(x+1)]=\ln(x^2-1)$，于是
 
-$$x^2-1=8\ \Longrightarrow\ x=\pm3$$
+$$
+x^2-1=8\ \Longrightarrow\ x=\pm3
+$$
 
 结合 $x>1$，只有 $x=3$ 合法；$x=-3$ 是增根。
 
@@ -294,7 +362,9 @@ $$x^2-1=8\ \Longrightarrow\ x=\pm3$$
 
 **对数不等式**同样分两种情况，并且要先写定义域：
 
-$$\log_a f(x)>\log_a g(x)$$
+$$
+\log_a f(x)>\log_a g(x)
+$$
 
 - $a>1$：$f(x)>g(x)>0$；
 - $0<a<1$：$0<f(x)<g(x)$。
@@ -309,15 +379,21 @@ $$\log_a f(x)>\log_a g(x)$$
 
 一年计息 $n$ 次、年利率 $r$、本金 $P$、存 $t$ 年：
 
-$$A=P\left(1+\frac rn\right)^{nt}$$
+$$
+A=P\left(1+\frac rn\right)^{nt}
+$$
 
 令 $n\to\infty$，用 $\lim_{n\to\infty}\left(1+\frac rn\right)^n=\mathrm e^r$，得到**连续复利**：
 
-$$\boxed{A=P\,\mathrm e^{rt}}$$
+$$
+\boxed{A=P\,\mathrm e^{rt}}
+$$
 
 **例**：本金 10000 元，年利率 5%，连续复利 10 年：
 
-$$A=10000\,\mathrm e^{0.05\times10}=10000\,\mathrm e^{0.5}\approx16487\ \text{元}$$
+$$
+A=10000\,\mathrm e^{0.05\times10}=10000\,\mathrm e^{0.5}\approx16487\ \text{元}
+$$
 
 **翻倍时间**：令 $2P=P\mathrm e^{rt}$，得 $t=\frac{\ln2}{r}$。年利率 5% 时约 $13.86$ 年翻倍——这就是金融里"72 法则"的来源（$\ln2\approx0.693$，近似为 69.3 或 72）。
 
@@ -325,11 +401,15 @@ $$A=10000\,\mathrm e^{0.05\times10}=10000\,\mathrm e^{0.5}\approx16487\ \text{�
 
 半衰期 $T$ 表示每过 $T$ 时间剩余一半：
 
-$$N(t)=N_0\left(\frac12\right)^{t/T}=N_0\,\mathrm e^{-\frac{\ln2}{T}t}$$
+$$
+N(t)=N_0\left(\frac12\right)^{t/T}=N_0\,\mathrm e^{-\frac{\ln2}{T}t}
+$$
 
 **例**：碳-14 半衰期约 5730 年。若样本中碳-14 剩余原来的 30%，则
 
-$$0.3=\left(\frac12\right)^{t/5730}\ \Longrightarrow\ t=5730\cdot\frac{\ln0.3}{\ln0.5}\approx9953\ \text{年}$$
+$$
+0.3=\left(\frac12\right)^{t/5730}\ \Longrightarrow\ t=5730\cdot\frac{\ln0.3}{\ln0.5}\approx9953\ \text{年}
+$$
 
 ### 11.3 对数尺度
 
@@ -345,17 +425,23 @@ $$0.3=\left(\frac12\right)^{t/5730}\ \Longrightarrow\ t=5730\cdot\frac{\ln0.3}{\
 
 等学完导数，可以证明：
 
-$$\frac{\mathrm d}{\mathrm dx}\mathrm e^x=\mathrm e^x,\qquad \frac{\mathrm d}{\mathrm dx}a^x=a^x\ln a,\qquad \frac{\mathrm d}{\mathrm dx}\ln x=\frac1x$$
+$$
+\frac{\mathrm d}{\mathrm dx}\mathrm e^x=\mathrm e^x,\qquad \frac{\mathrm d}{\mathrm dx}a^x=a^x\ln a,\qquad \frac{\mathrm d}{\mathrm dx}\ln x=\frac1x
+$$
 
 先看第一条的雏形。按导数定义：
 
-$$\frac{\mathrm e^{x+h}-\mathrm e^x}{h}=\mathrm e^x\cdot\frac{\mathrm e^h-1}{h}$$
+$$
+\frac{\mathrm e^{x+h}-\mathrm e^x}{h}=\mathrm e^x\cdot\frac{\mathrm e^h-1}{h}
+$$
 
 而 $\lim_{h\to0}\frac{\mathrm e^h-1}{h}=1$（这正是 $\mathrm e$ 的定义方式带来的性质），所以 $(\mathrm e^x)'=\mathrm e^x$。
 
 第二条由 $a^x=\mathrm e^{x\ln a}$ 求导得到：
 
-$$(a^x)'=(\mathrm e^{x\ln a})'=\mathrm e^{x\ln a}\cdot\ln a=a^x\ln a$$
+$$
+(a^x)'=(\mathrm e^{x\ln a})'=\mathrm e^{x\ln a}\cdot\ln a=a^x\ln a
+$$
 
 第三条由反函数求导法则得到：$y=\ln x\iff x=\mathrm e^y$，两边对 $x$ 求导，$1=\mathrm e^y\cdot y'$，故 $y'=\frac1{\mathrm e^y}=\frac1x$。
 
@@ -365,25 +451,37 @@ $$(a^x)'=(\mathrm e^{x\ln a})'=\mathrm e^{x\ln a}\cdot\ln a=a^x\ln a$$
 
 指数与三角函数看似无关，其实在复数处汇合。用幂级数定义（收敛性属于分析内容）：
 
-$$\mathrm e^z=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\cdots$$
+$$
+\mathrm e^z=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\cdots
+$$
 
-$$\cos z=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots,\qquad \sin z=z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots$$
+$$
+\cos z=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots,\qquad \sin z=z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots
+$$
 
 令 $z=\mathrm i\theta$，利用 $\mathrm i^2=-1,\ \mathrm i^3=-\mathrm i,\ \mathrm i^4=1$，把 $\mathrm e^{\mathrm i\theta}$ 的级数按实部、虚部分组：
 
-$$\mathrm e^{\mathrm i\theta}=\left(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\right)+\mathrm i\left(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots\right)$$
+$$
+\mathrm e^{\mathrm i\theta}=\left(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\right)+\mathrm i\left(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots\right)
+$$
 
-$$\boxed{\mathrm e^{\mathrm i\theta}=\cos\theta+\mathrm i\sin\theta}$$
+$$
+\boxed{\mathrm e^{\mathrm i\theta}=\cos\theta+\mathrm i\sin\theta}
+$$
 
 这就是**欧拉公式**。代 $\theta=\pi$ 得
 
-$$\mathrm e^{\mathrm i\pi}+1=0$$
+$$
+\mathrm e^{\mathrm i\pi}+1=0
+$$
 
 把 $0,1,\mathrm i,\pi,\mathrm e$ 五个基本常数连在一起。
 
 由欧拉公式还能立刻得到棣莫弗公式：
 
-$$(\cos\theta+\mathrm i\sin\theta)^n=(\mathrm e^{\mathrm i\theta})^n=\mathrm e^{\mathrm i n\theta}=\cos n\theta+\mathrm i\sin n\theta$$
+$$
+(\cos\theta+\mathrm i\sin\theta)^n=(\mathrm e^{\mathrm i\theta})^n=\mathrm e^{\mathrm i n\theta}=\cos n\theta+\mathrm i\sin n\theta
+$$
 
 > **定义批注：** 这一步解释了为什么三角函数的导数和指数函数的导数长得像：$\sin,\cos$ 就是 $\mathrm e^{\mathrm i\theta}$ 的实部与虚部。上一篇三角函数的整条链，到这里与指数函数合流；再往前就是傅里叶分析——任何周期信号都能写成 $\mathrm e^{\mathrm i n\theta}$ 的叠加。
 

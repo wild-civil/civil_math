@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">用面积图理解分数乘法</title>
+  <desc id="desc">把矩形纵向四等分并涂出四分之三，再横向三等分并区分其中三分之二；交叠的六格占总共十二格的一半。</desc>
+  <rect width="900" height="350" rx="24" fill="#f5f8ff"/>
+  <text x="40" y="42" fill="#20314d" font-family="sans-serif" font-size="22" font-weight="700">“四分之三的三分之二”是交叠的面积</text>
+  <g transform="translate(150 82)" stroke="#416fae" stroke-width="2">
+    <rect width="360" height="192" fill="#fff"/>
+    <rect width="360" height="144" fill="#dce9ff" stroke="none"/>
+    <rect width="240" height="144" fill="#8cb6ea" stroke="none"/>
+    <path d="M120 0v192M240 0v192M0 48h360M0 96h360M0 144h360" fill="none"/>
+    <rect width="360" height="192" fill="none" stroke="#416fae" stroke-width="3"/>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle">
+    <text x="330" y="300" fill="#52647f" font-size="17">横向取三分之二</text>
+    <text x="105" y="185" fill="#52647f" font-size="17" transform="rotate(-90 105 185)">纵向取四分之三</text>
+    <text x="700" y="130" fill="#20314d" font-size="20">总格数：3 × 4 = 12</text>
+    <text x="700" y="171" fill="#2459a6" font-size="20">交叠：2 × 3 = 6 格</text>
+    <text x="700" y="224" fill="#2459a6" font-size="25" font-weight="700">6/12 = 1/2</text>
+  </g>
+  <text x="450" y="337" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="16">因此 2/3 × 3/4 = 6/12 = 1/2</text>
+</svg>

@@ -33,7 +33,9 @@ recommendedReading:
 
 有限集合可以逐个列出元素：$A=\{2,4,6,8\}$。如果集合有规律，可以用描述法：
 
-$$A=\{x\in\mathbb Z: 2\le x\le 8,\ x\text{ 是偶数}\}.$$
+$$
+A=\{x\in\mathbb Z: 2\le x\le 8,\ x\text{ 是偶数}\}.
+$$
 
 竖线或冒号读作“满足……条件的”。描述法必须给出清楚的条件；“比较大的偶数”不是一个定义明确的集合，因为“比较大”没有确定标准。
 
@@ -78,7 +80,9 @@ $x\in A$ 说的是一个元素属于集合。$B\subseteq A$ 说的是一个集�
 
 否定量词时，全称和存在互换：
 
-$$\neg(\forall x\in A\ P(x))\iff \exists x\in A\ \neg P(x).$$
+$$
+\neg(\forall x\in A\ P(x))\iff \exists x\in A\ \neg P(x).
+$$
 
 也就是说，“不是每一个都成立”只需找到一个反例；而要证明“每一个都成立”，必须覆盖定义域中的所有对象。
 

@@ -1,29 +1,156 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-export async function getStaticPaths(){const entries=await getCollection('knowledge',({data})=>data.status==='ready'||data.status==='checked');return entries.map((entry)=>({params:{slug:entry.id},props:{entry}}))}
-const {entry}=Astro.props;
-const {Content,headings}=await render(entry);
-const allEntries=await getCollection('knowledge',({data})=>data.status==='ready'||data.status==='checked');
-const previous=entry.data.previousArticle?allEntries.find((item)=>item.id===entry.data.previousArticle):undefined;
-const nextArticle=entry.data.nextArticle?allEntries.find((item)=>item.id===entry.data.nextArticle):undefined;
+import { curriculum } from '../../data/curriculum';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const allEntries = await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked');
+const publishedIds = new Set(allEntries.map((item) => item.id));
+const previous = entry.data.previousArticle ? allEntries.find((item) => item.id === entry.data.previousArticle) : undefined;
+const nextArticle = entry.data.nextArticle ? allEntries.find((item) => item.id === entry.data.nextArticle) : undefined;
+const learningPath = curriculum.flatMap((stage) =>
+  stage.modules.map((module) => ({ stage, module })).filter(({ stage, module }) =>
+    entry.data.stages.includes(stage.name) && module.lessons.some((lesson) => lesson.article === entry.id),
+  ),
+)[0];
+const learningStageIndex = learningPath ? curriculum.findIndex((stage) => stage.name === learningPath.stage.name) : -1;
+const tocHeadings = headings.filter((heading) => heading.depth <= 3);
 ---
+
 <BaseLayout title={entry.data.title} description={entry.data.description}>
-  <article class="content-wrap">
-    <div class="meta">{entry.data.stages.join(' · ')}　/　{entry.data.branches.join(' · ')}　/　{entry.data.level}{entry.data.studyTime&&`　/　约 ${entry.data.studyTime}`}</div>
+  <article class="content-wrap article-page" id="top" data-reading-width="comfortable">
+    <div class="meta">{entry.data.stages.join(' · ')}　/　{entry.data.branches.join(' · ')}　/　{entry.data.level}{entry.data.studyTime && `　/　约 ${entry.data.studyTime}`}</div>
     <h1>{entry.data.title}</h1>
     <p class="intro">{entry.data.description}</p>
-    {entry.data.prerequisites.length>0&&<p class="meta">读这篇前，建议熟悉：{entry.data.prerequisites.join('、')}</p>}
-    <div class="article-layout">
-      {headings.filter((heading)=>heading.depth<=3).length>1&&<nav class="article-toc" aria-label="本文目录"><strong>本文目录</strong><ol>{headings.filter((heading)=>heading.depth<=3).map((heading)=><li class:list={{subheading:heading.depth===3}}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav>}
-      <div class="prose"><Content /></div>
+    {entry.data.prerequisites.length > 0 && <p class="meta">读这篇前，建议熟悉：{entry.data.prerequisites.join('、')}</p>}
+
+    <div class="reading-toolbar" aria-label="阅读设置">
+      <span>正文宽度</span>
+      <div class="reading-width-options" role="group" aria-label="调整正文宽度">
+        <button type="button" data-width-choice="compact" aria-pressed="false">窄</button>
+        <button type="button" data-width-choice="comfortable" aria-pressed="true">标准</button>
+        <button type="button" data-width-choice="wide" aria-pressed="false">宽</button>
+      </div>
+      <a class="home-shortcut" href="/">回到数学主页</a>
     </div>
-    {entry.data.next.length>0&&<section class="reading-panel"><h2>后续主题线索</h2><div class="reading-links">{entry.data.next.map((topic)=><span class="pill">{topic}</span>)}</div></section>}
-    {entry.data.recommendedReading.length>0&&<section class="reading-panel"><h2>推荐阅读</h2><ul>{entry.data.recommendedReading.map((item)=><li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a><span>{item.note}</span></li>)}</ul></section>}
-    {entry.data.references.length>0&&<section class="reading-panel references"><h2>参考资料</h2><ol>{entry.data.references.map((item)=><li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>{item.note&&<span>{item.note}</span>}</li>)}</ol></section>}
-    {(entry.data.previousArticle||entry.data.nextArticle)&&<nav class="article-pagination" aria-label="上一篇和下一篇">
-      {previous?<a class="page-turn previous" href={`/knowledge/${previous.id}/`}><span>← 上一篇</span><strong>{previous.data.title}</strong><small>{previous.data.description}</small></a>:<span></span>}
-      {nextArticle?<a class="page-turn next" href={`/knowledge/${nextArticle.id}/`}><span>下一篇 →</span><strong>{nextArticle.data.title}</strong><small>{nextArticle.data.description}</small></a>:<span></span>}
+
+    <div class="article-layout">
+      {tocHeadings.length > 1 && <nav class="article-toc" aria-label="本文目录">
+        <strong>本文目录</strong>
+        <ol>{tocHeadings.map((heading) => <li class:list={{ subheading: heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol>
+      </nav>}
+
+      <div class="prose"><Content /></div>
+
+      <aside class="article-context" aria-label="学段与分支导航">
+        {learningPath ? <>
+          <p class="context-kicker">学习路线</p>
+          <h2><a href={`/stages/#stage-${learningStageIndex}`}>{learningPath.stage.name}</a></h2>
+          <p class="context-module">{learningPath.module.title}</p>
+          <ol class="context-lessons">
+            {learningPath.module.lessons.map((lesson) => {
+              const isCurrent = lesson.article === entry.id;
+              const isPublished = publishedIds.has(lesson.article);
+              return <li class:current={isCurrent}>
+                {isPublished
+                  ? <a href={`/knowledge/${lesson.article}/`} aria-current={isCurrent ? 'page' : undefined}>{lesson.title}</a>
+                  : <span>{lesson.title}<small>计划中</small></span>}
+              </li>;
+            })}
+          </ol>
+          <details class="context-more">
+            <summary>其他学段主题</summary>
+            <ul>{learningPath.stage.modules.filter((module) => module.title !== learningPath.module.title).map((module) =>
+              <li><strong>{module.title}</strong><ul>{module.lessons.map((lesson) => <li>
+                {publishedIds.has(lesson.article)
+                  ? <a href={`/knowledge/${lesson.article}/`}>{lesson.title}</a>
+                  : <span>{lesson.title}（计划中）</span>}
+              </li>)}</ul></li>,
+            )}</ul>
+          </details>
+        </> : <>
+          <p class="context-kicker">数学分支</p>
+          {entry.data.branches.map((branch) => <h2 class="branch-heading"><a href={`/branches/#${encodeURIComponent(branch)}`}>{branch}</a></h2>)}
+          <ul class="branch-related">{allEntries.filter((item) => item.id !== entry.id && item.data.branches.some((branch) => entry.data.branches.includes(branch))).slice(0, 8).map((item) =>
+            <li><a href={`/knowledge/${item.id}/`}>{item.data.title}</a></li>,
+          )}</ul>
+          <a class="stage-map-link" href="/stages/">打开完整学段路线 →</a>
+        </>}
+      </aside>
+    </div>
+
+    {entry.data.next.length > 0 && <section class="reading-panel"><h2>后续主题线索</h2><div class="reading-links">{entry.data.next.map((topic) => <span class="pill">{topic}</span>)}</div></section>}
+    {entry.data.recommendedReading.length > 0 && <section class="reading-panel"><h2>推荐阅读</h2><ul>{entry.data.recommendedReading.map((item) => <li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a><span>{item.note}</span></li>)}</ul></section>}
+    {entry.data.references.length > 0 && <section class="reading-panel references"><h2>参考资料</h2><ol>{entry.data.references.map((item) => <li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>{item.note && <span>{item.note}</span>}</li>)}</ol></section>}
+    {(entry.data.previousArticle || entry.data.nextArticle) && <nav class="article-pagination" aria-label="上一篇和下一篇">
+      {previous ? <a class="page-turn previous" href={`/knowledge/${previous.id}/`}><span>← 上一篇</span><strong>{previous.data.title}</strong><small>{previous.data.description}</small></a> : <span></span>}
+      {nextArticle ? <a class="page-turn next" href={`/knowledge/${nextArticle.id}/`}><span>下一篇 →</span><strong>{nextArticle.data.title}</strong><small>{nextArticle.data.description}</small></a> : <span></span>}
     </nav>}
   </article>
+
+  <nav class="floating-reading-nav" aria-label="快速导航">
+    <a href="#top" aria-label="返回页面顶端" title="返回顶部">↑ <span>顶部</span></a>
+    <a href="/" aria-label="返回数学主页" title="返回主页">⌂ <span>主页</span></a>
+  </nav>
 </BaseLayout>
+
+<script>
+  const page = document.querySelector<HTMLElement>('.article-page');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-width-choice]');
+
+  if (page && buttons.length) {
+    const setWidth = (width: string) => {
+      page.dataset.readingWidth = width;
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.widthChoice === width)));
+      try { localStorage.setItem('math-reading-width', width); } catch { /* Storage can be disabled by the browser. */ }
+    };
+
+    try {
+      const saved = localStorage.getItem('math-reading-width');
+      if (saved && ['compact', 'comfortable', 'wide'].includes(saved)) setWidth(saved);
+    } catch { /* Keep the default width when storage is unavailable. */ }
+
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      if (button.dataset.widthChoice) setWidth(button.dataset.widthChoice);
+    }));
+  }
+
+  const articleBody = page?.querySelector<HTMLElement>('.prose');
+  if (articleBody) {
+    let sectionNumber = 0;
+    let subsectionNumber = 0;
+    const tocLinks = Array.from(page?.querySelectorAll<HTMLAnchorElement>('.article-toc a') ?? []);
+
+    articleBody.querySelectorAll<HTMLElement>('h2, h3').forEach((heading) => {
+      const isSection = heading.tagName === 'H2';
+      if (isSection) {
+        sectionNumber += 1;
+        subsectionNumber = 0;
+      } else {
+        subsectionNumber += 1;
+      }
+
+      const hasNumber = /^\s*\d+(?:\.\d+)*(?:[.、])?\s/.test(heading.textContent ?? '');
+      if (hasNumber) return;
+
+      const number = isSection ? `${sectionNumber}.` : `${sectionNumber}.${subsectionNumber}`;
+      const addNumber = (target: HTMLElement) => {
+        const marker = document.createElement('span');
+        marker.className = 'heading-number';
+        marker.setAttribute('aria-hidden', 'true');
+        marker.textContent = `${number} `;
+        target.prepend(marker);
+      };
+
+      addNumber(heading);
+      const matchingLink = tocLinks.find((link) => link.getAttribute('href') === `#${heading.id}`);
+      if (matchingLink) addNumber(matchingLink);
+    });
+  }
+</script>

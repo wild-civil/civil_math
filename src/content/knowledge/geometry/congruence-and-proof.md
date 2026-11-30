@@ -42,7 +42,9 @@ recommendedReading:
 
 写 $\triangle ABC\cong\triangle DEF$，顺序表示 $A\leftrightarrow D$、$B\leftrightarrow E$、$C\leftrightarrow F$。因此
 
-$$AB=DE,\quad BC=EF,\quad AC=DF,$$
+$$
+AB=DE,\quad BC=EF,\quad AC=DF,
+$$
 
 且 $\angle A=\angle D$、$\angle B=\angle E$、$\angle C=\angle F$。若把顶点次序写错，即使三角形本身确实全等，也会导出错误的“对应边”。可以先把图形叠合或按已知等边、等角标记建立对应关系，再写全等符号。
 
