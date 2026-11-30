@@ -8,6 +8,7 @@ studyTime: 6–8 小时
 prerequisites: [导数, 极限初步, 函数, 指数与对数, 三角函数]
 next: [微分中值定理, 常微分方程, 多元微积分, 级数]
 previousArticle: calculus/derivative-intuition
+nextArticle: calculus/mean-value-theorems
 order: 40
 status: ready
 references:
@@ -42,7 +43,7 @@ recommendedReading:
 
 这一篇从面积问题出发，建立定积分，证明这条桥梁，再把求导法则逐条"倒过来"变成积分方法。
 
-## 一、面积问题与黎曼和
+## 面积问题与黎曼和
 
 设 $f$ 在 $[a,b]$ 上连续且非负。把区间等分为 $n$ 份，每份宽度
 
@@ -70,7 +71,7 @@ $$\boxed{\int_a^b f(x)\,\mathrm dx=\lim_{\Delta x\to0}\sum_{i=1}^{n}f(\xi_i)\Del
 
 > **定义批注：** 为什么取点方式不影响结果？直观上，当每个小段缩到很窄时，$f$ 在小段内几乎不变，取左端、右端还是中点，差别被 $\Delta x$ 压到趋于 0。严格证明要用到一致连续性（闭区间上的连续函数必然一致连续），属于分析内容。这里先接受："连续函数一定可积"。有有限个间断点的有界函数也可积。
 
-## 二、定积分的基本性质
+## 定积分的基本性质
 
 这些性质大多直接从定义读出：
 
@@ -87,9 +88,9 @@ $$m(b-a)\le\int_a^b f(x)\,\mathrm dx\le M(b-a)$$
 
 > **定义批注：** $\int_a^b f$ 是一个**数**，不是函数；$\int f\,\mathrm dx$ 是一族函数。符号长得像，含义完全不同。另外 $b<a$ 时积分定义为负的反向积分，不是"面积为负"——面积本身仍非负。
 
-## 三、微积分基本定理：导数和积分合流
+## 微积分基本定理：导数和积分合流
 
-### 3.1 第一基本定理：变上限积分求导
+### 第一基本定理：变上限积分求导
 
 设 $f$ 在 $[a,b]$ 上连续，定义
 
@@ -115,7 +116,7 @@ $$\boxed{F'(x)=\frac{\mathrm d}{\mathrm dx}\int_a^x f(t)\,\mathrm dt=f(x)}$$
 
 > **定义批注：** 关键一步是"小段上 $f$ 的最大最小值都趋于 $f(x)$"，这来自连续性。若 $f$ 在某点剧烈振荡，结论可能失效。这个证明没有借用微分中值定理，只用了估值定理与夹逼，因此不依赖后面才学的内容。
 
-### 3.2 第二基本定理：牛顿-莱布尼茨公式
+### 第二基本定理：牛顿-莱布尼茨公式
 
 若 $F'=f$，那么
 
@@ -133,7 +134,7 @@ $$\int_a^b f(x)\,\mathrm dx=\Big[F(x)\Big]_a^b=F(b)-F(a)$$
 
 > **定义批注：** 原函数不唯一（相差任意常数 $C$），但代入上下限相减时 $C$ 抵消，所以结果唯一。第二基本定理之所以叫"基本"，是因为它把**局部**的求导运算和**整体**的面积计算连在一起：求面积不再需要无限求和，只要找到原函数。
 
-## 四、不定积分：把导数表倒过来
+## 不定积分：把导数表倒过来
 
 定义
 
@@ -159,7 +160,7 @@ $$\int\big[\alpha f(x)+\beta g(x)\big]\mathrm dx=\alpha\int f(x)\,\mathrm dx+\be
 
 > **定义批注：** $\int\frac1x\,\mathrm dx=\ln\lvert x\rvert+C$ 而不是 $\ln x+C$。因为当 $x<0$ 时 $\ln x$ 无定义，而 $(\ln(-x))'=\frac1x$。绝对值保证定义域覆盖 $x\ne0$ 的两侧。$n=-1$ 必须单独处理，否则分母 $n+1$ 为零。
 
-## 五、换元积分法：链式法则倒过来
+## 换元积分法：链式法则倒过来
 
 链式法则说 $[f(g(x))]'=f'(g(x))g'(x)$。把它倒过来读：
 
@@ -189,7 +190,7 @@ $$\int_a^b f(g(x))g'(x)\,\mathrm dx=\int_{g(a)}^{g(b)}f(u)\,\mathrm du$$
 
 > **定义批注：** 换元分两种用法："凑微分"是把 $g'(x)\mathrm dx$ 认成一个整体；"代入"是把 $x$ 换成 $t$（如三角代换）。后者必须同时改 $\mathrm dx$、被积函数和上下限。忘记改限是定积分换元最常见的错误。
 
-## 六、分部积分法：乘积求导倒过来
+## 分部积分法：乘积求导倒过来
 
 乘积求导：$(uv)'=u'v+uv'$。移项并积分：
 
@@ -219,9 +220,9 @@ $$I=\mathrm e^x\sin x-\mathrm e^x\cos x-I\ \Longrightarrow\ I=\frac{\mathrm e^x(
 
 > **定义批注：** 选 $u$ 的经验法则：优先选"求导后变简单"的函数（对数、反三角、多项式），把"积分后不变复杂"的部分留给 $\mathrm dv$（指数、三角）。常用口诀 LIATE：对数、反三角、代数、三角、指数，靠前的优先做 $u$。这只是经验，不是定理。
 
-## 七、有理函数与三角函数积分
+## 有理函数与三角函数积分
 
-### 7.1 有理函数：部分分式
+### 有理函数：部分分式
 
 形如 $\frac{P(x)}{Q(x)}$ 的函数，若分子次数不低于分母，先做多项式除法；再按分母因式分解拆成部分分式。
 
@@ -235,7 +236,7 @@ $$\int\frac{\mathrm dx}{x^2-1}=\frac12\ln|x-1|-\frac12\ln|x+1|+C=\frac12\ln\left
 
 若分母含重因式 $(x-a)^k$ 或不可约二次式 $x^2+px+q$，拆法相应增加项数，原理相同。
 
-### 7.2 三角函数积分
+### 三角函数积分
 
 $\displaystyle\int\cos^2x\,\mathrm dx$ 用降幂公式（来自三角篇）：
 
@@ -245,9 +246,9 @@ $$\int\cos^2x\,\mathrm dx=\int\frac{1+\cos2x}{2}\mathrm dx=\frac x2+\frac{\sin2x
 
 > **定义批注：** 不是所有初等函数都有初等原函数。$\int\mathrm e^{-x^2}\mathrm dx$（正态分布密度）、$\int\frac{\sin x}{x}\mathrm dx$ 都无法用有限次初等运算表示——它们的原函数要用新函数（误差函数 $\mathrm{erf}$、正弦积分 $\mathrm{Si}$）定义。这是刘维尔定理的结论，也说明"积分法"不像求导那样有万能算法。
 
-## 八、定积分的应用
+## 定积分的应用
 
-### 8.1 平面图形面积
+### 平面图形面积
 
 若 $f(x)\ge g(x)$ 在 $[a,b]$ 上成立，两曲线之间的面积为
 
@@ -259,7 +260,7 @@ $$A=\int_0^1(x-x^2)\,\mathrm dx=\left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1=\fr
 
 若上下关系在区间内变化，要分段积分，或写成 $\int_a^b|f-g|\,\mathrm dx$。
 
-### 8.2 旋转体体积
+### 旋转体体积
 
 曲线 $y=f(x)$ 与 $x$ 轴之间的区域绕 $x$ 轴旋转，用**圆盘法**：
 
@@ -271,7 +272,7 @@ $$V=\pi\int_0^1x^4\,\mathrm dx=\pi\left[\frac{x^5}{5}\right]_0^1=\frac\pi5$$
 
 若区域是两条曲线之间，用**圆环法**：$V=\pi\int_a^b\big(f^2-g^2\big)\mathrm dx$。绕 $y$ 轴旋转时也可用**壳层法**：$V=2\pi\int_a^b x f(x)\,\mathrm dx$。
 
-### 8.3 弧长
+### 弧长
 
 若 $f'$ 连续，曲线 $y=f(x)$ 从 $a$ 到 $b$ 的弧长为
 
@@ -279,18 +280,18 @@ $$L=\int_a^b\sqrt{1+[f'(x)]^2}\,\mathrm dx$$
 
 推导思路：把曲线分成小段，每段用直线近似，长度 $\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{1+(f'(\xi))^2}\,\Delta x$，求和取极限。
 
-### 8.4 物理应用
+### 物理应用
 
 - **变力做功**：$W=\int_a^b F(x)\,\mathrm dx$；
 - **液体压力**：压强随深度线性变化，$P=\int \rho g h\,\mathrm dA$；
 - **质心**：$\bar x=\frac1m\int x\,\mathrm dm$，均匀细杆 $\bar x=\frac1{b-a}\int_a^b x f(x)\,\mathrm dx$；
 - **平均值**：$\bar f=\frac1{b-a}\int_a^b f(x)\,\mathrm dx$——把区间上所有函数值"平均"成一个数。
 
-## 九、广义积分
+## 广义积分
 
 普通定积分要求区间有限、被积函数有界。突破这两点就是广义积分。
 
-### 9.1 无穷区间
+### 无穷区间
 
 $$\int_a^{+\infty}f(x)\,\mathrm dx=\lim_{t\to+\infty}\int_a^t f(x)\,\mathrm dx$$
 
@@ -302,7 +303,7 @@ $$\int_1^{+\infty}\frac{\mathrm dx}{x^p}\begin{cases}\text{收敛},&p>1\\[2pt]\t
 
 证明：$p\ne1$ 时 $\int_1^t x^{-p}\mathrm dx=\frac{t^{1-p}-1}{1-p}$，$t\to\infty$ 时只有 $1-p<0$ 即 $p>1$ 才收敛；$p=1$ 时为 $\ln t\to\infty$。
 
-### 9.2 无界函数（瑕积分）
+### 无界函数（瑕积分）
 
 若 $f$ 在 $b$ 附近无界：
 
@@ -310,7 +311,7 @@ $$\int_a^b f(x)\,\mathrm dx=\lim_{t\to b^-}\int_a^t f(x)\,\mathrm dx$$
 
 **例**：$\displaystyle\int_0^1\frac{\mathrm dx}{x^p}$ 当 $p<1$ 时收敛、$p\ge1$ 时发散（与无穷区间情形正好相反，因为奇点在 0 端）。
 
-### 9.3 比较判别法
+### 比较判别法
 
 若 $0\le f(x)\le g(x)$ 且 $\int g$ 收敛，则 $\int f$ 也收敛；若 $\int f$ 发散，则 $\int g$ 也发散。
 
@@ -318,7 +319,7 @@ $$\int_a^b f(x)\,\mathrm dx=\lim_{t\to b^-}\int_a^t f(x)\,\mathrm dx$$
 
 > **定义批注：** 广义积分收敛是"极限存在"，不是"函数值有限"。$\int_{-1}^1\frac1x\,\mathrm dx$ 的柯西主值可能为零，但按通常定义它发散（两侧分别发散），不能随便抵消。
 
-## 十、常见误区
+## 常见误区
 
 - 把 $\int f(x)\mathrm dx$ 和 $\int_a^b f(x)\mathrm dx$ 混为一谈：前者是函数族，后者是数。
 - 不定积分漏写 $+C$；$\int\frac1x\mathrm dx$ 写成 $\ln x$ 而漏绝对值。
@@ -328,7 +329,7 @@ $$\int_a^b f(x)\,\mathrm dx=\lim_{t\to b^-}\int_a^t f(x)\,\mathrm dx$$
 - 以为所有函数都有初等原函数：$\mathrm e^{-x^2}$、$\frac{\sin x}{x}$ 都不是。
 - 把 $\int_1^\infty\frac{\mathrm dx}{x^p}$ 与 $\int_0^1\frac{\mathrm dx}{x^p}$ 的收敛条件记反。
 
-## 十一、知识脉络
+## 知识脉络
 
 1. 黎曼和：分割 → 近似 → 求和 → 取极限，得到定积分（有向面积）；
 2. 定积分的线性性、可加性、估值定理；
@@ -340,7 +341,7 @@ $$\int_a^b f(x)\,\mathrm dx=\lim_{t\to b^-}\int_a^t f(x)\,\mathrm dx$$
 
 **导数是局部变化率，积分是整体累积量；基本定理把两者缝合成同一个理论。**
 
-## 十二、练习
+## 练习
 
 1. 计算 $\displaystyle\int x\sqrt{x+1}\,\mathrm dx$。
 2. 计算 $\displaystyle\int_0^{\pi/2}\sin^3x\cos x\,\mathrm dx$。
@@ -358,7 +359,7 @@ $$\int_a^b f(x)\,\mathrm dx=\lim_{t\to b^-}\int_a^t f(x)\,\mathrm dx$$
 
 </details>
 
-## 十三、向前连接
+## 向前连接
 
 这篇把微积分闭环合上了。下一步三条路：
 
