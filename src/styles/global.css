@@ -116,3 +116,41 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}
 /* Keep all bottom reading panels centered under the article. */
 .reading-panel,.article-pagination{margin-left:auto;margin-right:auto}
 .heading-number{display:inline-block;margin-right:.35em;color:#78937b;font-size:.78em;font-weight:700;font-variant-numeric:tabular-nums;vertical-align:.08em}
+
+/* Admonitions: remark-admonitions.mjs turns labelled blockquotes into typed cards. */
+.prose .admonition{--adm:#546e7a;position:relative;margin:24px 0;border:1px solid color-mix(in srgb,var(--adm) 30%,#dfe5dc);border-left:4px solid var(--adm);border-radius:12px;background:color-mix(in srgb,var(--adm) 4%,#fbfcf8);box-shadow:0 5px 18px #263d2a0a;overflow:hidden}
+.prose .admonition.sky{--adm:#2f78a8}
+.prose .admonition.amber{--adm:#b57a15}
+.prose .admonition.mint{--adm:#2d7a57}
+.prose .admonition.violet{--adm:#7653a6}
+.prose .admonition.rose{--adm:#b64a4a}
+.prose .admonition.ink{--adm:#5f7168}
+.prose .admonition-title{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:10px 16px;background:color-mix(in srgb,var(--adm) 12%,#f7faf5);border-bottom:1px solid color-mix(in srgb,var(--adm) 22%,#dfe5dc);color:color-mix(in srgb,var(--adm) 82%,#1f3328);font-size:15px;font-weight:700;line-height:1.45}
+.prose .admonition-title>strong:first-child{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--adm);color:#fff;font-size:12px;line-height:1}
+.prose .admonition>:not(.admonition-title){margin-left:16px;margin-right:16px}
+.prose .admonition>:not(.admonition-title):first-of-type{margin-top:14px}
+.prose .admonition>:last-child{margin-bottom:16px}
+.prose .admonition p:last-child{margin-bottom:0}
+.prose .admonition .katex-display{margin:10px 0}
+.prose .admonition .katex-display:last-child{margin-bottom:0}
+
+/* Admonitions: remark-admonitions.mjs turns labelled blockquotes into typed cards. */
+.prose .admonition{--adm:#546e7a;position:relative;margin:24px 0;border:1px solid color-mix(in srgb,var(--adm) 30%,#dfe5dc);border-left:4px solid var(--adm);border-radius:12px;background:color-mix(in srgb,var(--adm) 4%,#fbfcf8);box-shadow:0 5px 18px #263d2a0a;overflow:hidden}
+.prose .admonition.sky{--adm:#2f78a8}
+.prose .admonition.amber{--adm:#b57a15}
+.prose .admonition.mint{--adm:#2d7a57}
+.prose .admonition.violet{--adm:#7653a6}
+.prose .admonition.rose{--adm:#b64a4a}
+.prose .admonition.ink{--adm:#5f7168}
+.prose .admonition-title{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:10px 16px;background:color-mix(in srgb,var(--adm) 12%,#f7faf5);border-bottom:1px solid color-mix(in srgb,var(--adm) 22%,#dfe5dc);color:color-mix(in srgb,var(--adm) 82%,#1f3328);font-size:15px;font-weight:700;line-height:1.45}
+.prose .admonition-title>strong:first-child{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--adm);color:#fff;font-size:12px;line-height:1}
+.prose .admonition>:not(.admonition-title){margin-left:16px;margin-right:16px}
+.prose .admonition>:not(.admonition-title):first-of-type{margin-top:14px}
+.prose .admonition>:last-child{margin-bottom:16px}
+.prose .admonition p:last-child{margin-bottom:0}
+.prose .admonition .katex-display{margin:10px 0}
+.prose .admonition .katex-display:last-child{margin-bottom:0}
+.prose figure.figure-narrow{max-width:380px;margin-left:auto;margin-right:auto}
+.prose figure.figure-narrow img{width:100%;max-width:100%}
+.prose figure.figure-narrow{max-width:380px;margin-left:auto;margin-right:auto}
+.prose figure.figure-narrow img{width:100%;max-width:100%}

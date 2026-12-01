@@ -39,6 +39,12 @@ references:
   - title: "Paul's Online Math Notes, Algebra — Hyperbolas"
     url: https://tutorial.math.lamar.edu/Classes/Alg/Hyperbolas.aspx
     note: 双曲线标准方程、渐近线与共轭轴。
+  - title: "PPLATO / FLAP, University of Reading — PHYS 3.2: Gravitation and orbits"
+    url: http://met.reading.ac.uk/pplato2/h-flap/phys3_2.html
+    note: 用户指定参考页；用圆锥截面解释轨道类型，正文图示对照引用了它的截面图。
+  - title: "University of Reading — 圆锥截面原图 phys3_2f_4.png"
+    url: http://met.reading.ac.uk/pplato2/h-flap/phys3_2f_4.png
+    note: 用户指定图片；已下载到本地并在图示对照小节展示。
 recommendedReading:
   - title: "OpenStax, Precalculus 2e, 10.1 The Ellipse"
     url: https://openstax.org/books/precalculus-2e/pages/10-1-the-ellipse
@@ -52,11 +58,25 @@ recommendedReading:
   - title: "OpenStax, Precalculus 2e, 10.5 Conic Sections in Polar Coordinates"
     url: https://openstax.org/books/precalculus-2e/pages/10-5-conic-sections-in-polar-coordinates
     note: 把三条曲线写成一个极坐标公式，是通向前连接中「天体轨道」的桥。
+  - title: "PPLATO / FLAP, University of Reading — PHYS 3.2: Gravitation and orbits"
+    url: http://met.reading.ac.uk/pplato2/h-flap/phys3_2.html
+    note: 用圆锥截面解释轨道类型；其附图 phys3_2f_4.png 同时标出圆、椭圆、抛物线与双曲线。
 ---
+
+<!-- 页面底部“参考资料”和“推荐阅读”在本文件最上方的 frontmatter 中：references / recommendedReading。 -->
 
 ## 引子：一张平面切过圆锥
 
-<figure><img src="/images/geometry/conic-sections-overview.svg" alt="四个独立小图分别显示圆、椭圆、抛物线、双曲线的切面与截口，避免切面互相遮挡。"/><figcaption>每格只看一张切面：左侧用彩色直线表示切面与轴、母线的关系，右侧画出真正截口。截面角 β 与半顶角 α 的比较，等价于离心率 e=cosβ/cosα 与 1 的比较。</figcaption></figure>
+<figure><img src="/images/geometry/conic-sections-3d.svg" alt="三维圆锥截面示意图，以椭圆截交为例展示母线、轴、半顶角 α、截面与轴夹角 β 和截口；右侧列出四类曲线的条件、方程与离心率。"/><figcaption>三维直观图先建立空间感：半顶角 α 与截面角 β 的大小关系决定截口类型。图中以椭圆截交为例；双曲线的两支要回到双圆锥整体来看。</figcaption></figure>
+
+<figure><img src="/images/geometry/conic-sections-formula-overview.svg" alt="四类圆锥曲线概览：圆、椭圆、双曲线、抛物线的标准方程、焦点、准线、渐近线与离心率。"/><figcaption>四类曲线的公式总览：圆是椭圆特例；椭圆与双曲线围绕两个焦点，抛物线围绕一个焦点与一条准线。</figcaption></figure>
+
+**图示对照一：同一锥面与分格画法**
+
+![四种圆锥截面画法对照](/images/geometry/conic-sections-cut-comparison.png)
+
+左图把四类切面叠在同一锥面上，适合看整体关系；右图把四种情形拆开，适合逐一核对切面与轴、母线的夹角。
+
 
 
 先不讲坐标，也不讲方程。取一个**双圆锥**：一条直线（母线）绕着与它相交的轴线旋转一周，形成上下两个顶点相接的锥面。设母线与轴线的夹角为 $\alpha$（半顶角，$0<\alpha<\frac\pi2$）。现在用一张平面去截这个锥面，截面与轴线的夹角记作 $\beta$。只改变 $\beta$，截出来的曲线就分成了三种：
@@ -75,6 +95,12 @@ recommendedReading:
 $$
 e=\frac{\cos\beta}{\cos\alpha}
 $$
+
+**图示对照二：University of Reading 原图**
+
+<figure class="figure-narrow"><img src="/images/geometry/conic-sections-reading-uk.png" alt="University of Reading 圆锥截面原图" width="360" /><figcaption>原图为竖幅扫描图，这里按较窄宽度显示，避免撑开正文。</figcaption></figure>
+
+图源：[PHYS 3.2: Gravitation and orbits](http://met.reading.ac.uk/pplato2/h-flap/phys3_2.html)，原图地址：[phys3_2f_4.png](http://met.reading.ac.uk/pplato2/h-flap/phys3_2f_4.png)。这张图用同一张双圆锥同时标出圆、椭圆、抛物线和双曲线，适合核对「四类曲线来自同一锥面」。
 
 逐项检验：$\beta=90^\circ$ 时 $\cos\beta=0$，$e=0$，圆；$\alpha<\beta<90^\circ$ 时 $0<\cos\beta<\cos\alpha$，$0<e<1$，椭圆；$\beta=\alpha$ 时 $e=1$，抛物线；$\beta<\alpha$ 时 $\cos\beta>\cos\alpha$，$e>1$，双曲线。一张图式的角度比较，把三类曲线排成了一条连续的谱。这个公式不是本文推标准方程的起点，但它预告了一件重要的事：**三类曲线本来就是同一个东西，只是一个参数 $e$ 在变**。
 

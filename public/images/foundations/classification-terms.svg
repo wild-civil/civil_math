@@ -1,1 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-labelledby="title desc"><title id="title">齐次、线性、次幂与阶的分类地图</title><desc id="desc">上半部分用 2×2 表格区分线性与非线性、齐次与非齐次；下半部分分别解释次、幂、阶三个容易混淆的词。</desc><rect width="760" height="500" rx="18" fill="#f5f7f1"/><text x="34" y="38" fill="#344c3f" font-family="sans-serif" font-size="20" font-weight="600">术语分类地图：先问对象，再问维度</text><text x="34" y="70" fill="#68776f" font-family="sans-serif" font-size="14">「线性 / 齐次」描述方程结构；「次 / 幂 / 阶」描述表达式、乘方或层级，不能混成一组。</text><rect x="30" y="88" width="700" height="190" rx="14" fill="#ffffff" stroke="#dce6da" stroke-width="2"/><text x="52" y="115" fill="#344c3f" font-family="sans-serif" font-size="16" font-weight="600">线性方程的四象限</text><path d="M230 125V260M380 125H730" fill="none" stroke="#cbd8cc" stroke-width="2"/><text x="305" y="150" fill="#405347" font-family="sans-serif" font-size="14" text-anchor="middle">齐次：L(y)=0</text><text x="555" y="150" fill="#405347" font-family="sans-serif" font-size="14" text-anchor="middle">非齐次：L(y)=f</text><text x="135" y="195" fill="#405347" font-family="sans-serif" font-size="14" text-anchor="middle">线性</text><text x="135" y="235" fill="#405347" font-family="sans-serif" font-size="14" text-anchor="middle">非线性</text><g fill="#405347" font-family="sans-serif" font-size="13"><text x="250" y="190">y′+2y=0</text><text x="250" y="212">Ax=0</text><text x="250" y="240">齐次解成向量空间</text><text x="400" y="190">y′+2y=x</text><text x="400" y="212">Ax=b, b≠0</text><text x="400" y="240">通解 = 特解 + 齐次通解</text><text x="250" y="255">齐次多项式：x²+xy+y²</text><text x="400" y="255">y′=y²+x</text></g><text x="52" y="302" fill="#344c3f" font-family="sans-serif" font-size="16" font-weight="600">三个「数级词」各自回答不同问题</text><g><rect x="30" y="320" width="220" height="145" rx="12" fill="#eef4eb" stroke="#77917c" stroke-width="2"/><text x="140" y="348" fill="#2d5d45" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="middle">次 degree</text><text x="50" y="378" fill="#405347" font-family="sans-serif" font-size="14">问：最高次数是多少？</text><text x="50" y="402" fill="#405347" font-family="sans-serif" font-size="14">例：3x²y+2xy³ 总次数 4</text><text x="50" y="426" fill="#405347" font-family="sans-serif" font-size="14">例：x²+y=1 是二次方程</text><text x="50" y="450" fill="#68776f" font-family="sans-serif" font-size="13">看多项式 / 方程的项</text></g><g><rect x="270" y="320" width="220" height="145" rx="12" fill="#f7e9df" stroke="#c6774f" stroke-width="2"/><text x="380" y="348" fill="#a95937" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="middle">幂 power</text><text x="290" y="378" fill="#405347" font-family="sans-serif" font-size="14">问：重复乘了几次？</text><text x="290" y="402" fill="#405347" font-family="sans-serif" font-size="14">例：aⁿ 中 n 是指数</text><text x="290" y="426" fill="#405347" font-family="sans-serif" font-size="14">例：x^a 是幂函数</text><text x="290" y="450" fill="#68776f" font-family="sans-serif" font-size="13">看乘方表达式本身</text></g><g><rect x="510" y="320" width="220" height="145" rx="12" fill="#e4ede1" stroke="#6e9472" stroke-width="2"/><text x="620" y="348" fill="#2d5d45" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="middle">阶 order</text><text x="530" y="378" fill="#405347" font-family="sans-serif" font-size="14">问：层级 / 依赖几步？</text><text x="530" y="402" fill="#405347" font-family="sans-serif" font-size="14">例：y″+y=0 是二阶 ODE</text><text x="530" y="426" fill="#405347" font-family="sans-serif" font-size="14">例：RK4 全局误差 O(h⁴)</text><text x="530" y="450" fill="#68776f" font-family="sans-serif" font-size="13">看导数、递推或精度</text></g><text x="380" y="490" fill="#68776f" font-family="sans-serif" font-size="13" text-anchor="middle">一句话：次看表达式，幂看乘方，阶看层级；齐次看是否有外力项，线性看未知量是否一次且不相乘。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 510" width="100%" height="100%" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, &#39;PingFang SC&#39;, &#39;Microsoft YaHei&#39;, sans-serif">
+  <rect width="780" height="510" rx="16" fill="#f5f7f1" />
+
+
+  <text x="32" y="38" fill="#344c3f" font-size="20" font-weight="700">齐次 · 线性 · 次 · 幂 · 阶：先定对象，再看维度</text>
+  <text x="32" y="60" fill="#68776f" font-size="13">上：方程结构（齐次 / 线性）  下：数级维度（次 / 幂 / 阶）</text>
+
+
+  <rect x="32" y="76" width="716" height="196" rx="14" fill="#ffffff" stroke="#dce6da" stroke-width="1.5" />
+  <text x="52" y="102" fill="#344c3f" font-size="15" font-weight="700">方程结构矩阵</text>
+
+  <line x1="175" y1="114" x2="175" y2="256" stroke="#cbd8cc" stroke-width="1.5" />
+  <line x1="52" y1="142" x2="728" y2="142" stroke="#cbd8cc" stroke-width="1.5" />
+  <line x1="52" y1="199" x2="728" y2="199" stroke="#e5ede3" stroke-width="1.2" />
+  <line x1="452" y1="114" x2="452" y2="256" stroke="#cbd8cc" stroke-width="1.5" />
+
+
+  <text x="313" y="133" fill="#2d5d45" font-size="13.5" font-weight="700" text-anchor="middle">齐次（无自由项 / 各项同次）</text>
+  <text x="590" y="133" fill="#a95937" font-size="13.5" font-weight="700" text-anchor="middle">非齐次（有外加项 / 次数不一）</text>
+
+  <text x="113" y="176" fill="#344c3f" font-size="14" font-weight="700" text-anchor="middle">线性</text>
+  <text x="113" y="233" fill="#68776f" font-size="14" font-weight="700" text-anchor="middle">非线性</text>
+
+
+  <text x="192" y="167" fill="#405347" font-size="13">ODE：<tspan font-weight="700" fill="#2d5d45">y′ + 2y = 0</tspan> 代数：<tspan font-weight="700" fill="#2d5d45">Ax = 0</tspan></text>
+  <text x="192" y="188" fill="#68776f" font-size="12">解集构成线性/向量空间</text>
+
+  <text x="469" y="167" fill="#405347" font-size="13">ODE：<tspan font-weight="700" fill="#a95937">y′ + 2y = x</tspan> 代数：<tspan font-weight="700" fill="#a95937">Ax = b (b≠0)</tspan></text>
+  <text x="469" y="188" fill="#68776f" font-size="12">通解 = 齐次通解 + 特解</text>
+
+  <text x="192" y="224" fill="#405347" font-size="13">齐次多项式：<tspan font-weight="700" fill="#2d5d45">x² + xy + y²</tspan>（全 2 次）</text>
+  <text x="192" y="245" fill="#68776f" font-size="12">存在乘方或交叉乘积，不满足叠加性</text>
+
+  <text x="469" y="224" fill="#405347" font-size="13">非线性方程：<tspan font-weight="700" fill="#a95937">y′ = y² + x</tspan>、sin(y)</text>
+  <text x="469" y="245" fill="#68776f" font-size="12">既有非线性项，又有外加/非齐次项</text>
+
+
+  <g transform="translate(32, 290)">
+    <rect x="0" y="0" width="226" height="156" rx="12" fill="#eef4eb" stroke="#77917c" stroke-width="1.5" />
+    <text x="113" y="28" fill="#2d5d45" font-size="16" font-weight="700" text-anchor="middle">次 · degree</text>
+    <text x="16" y="56" fill="#405347" font-size="13" font-weight="600">变量相乘的指数和</text>
+    <text x="16" y="82" fill="#405347" font-size="12.5">• 3x²y³ → 5 次</text>
+    <text x="16" y="104" fill="#405347" font-size="12.5">• x³ + xy → 最高 3 次</text>
+    <text x="16" y="136" fill="#2d5d45" font-size="12" font-weight="600">看「多项式/项的次数」</text>
+  </g>
+
+  <g transform="translate(277, 290)">
+    <rect x="0" y="0" width="226" height="156" rx="12" fill="#f7e9df" stroke="#c6774f" stroke-width="1.5" />
+    <text x="113" y="28" fill="#a95937" font-size="16" font-weight="700" text-anchor="middle">幂 · power</text>
+    <text x="16" y="56" fill="#405347" font-size="13" font-weight="600">乘方运算 / 自乘次数</text>
+    <text x="16" y="82" fill="#405347" font-size="12.5">• aⁿ 中 n 为指数，aⁿ 为幂</text>
+    <text x="16" y="104" fill="#405347" font-size="12.5">• (y′)² → 导数的 2 次幂</text>
+    <text x="16" y="136" fill="#a95937" font-size="12" font-weight="600">看「单一乘方表达式」</text>
+  </g>
+
+  <g transform="translate(522, 290)">
+    <rect x="0" y="0" width="226" height="156" rx="12" fill="#e4ede1" stroke="#6e9472" stroke-width="1.5" />
+    <text x="113" y="28" fill="#2d5d45" font-size="16" font-weight="700" text-anchor="middle">阶 · order</text>
+    <text x="16" y="56" fill="#405347" font-size="13" font-weight="600">求导深度 / 矩阵维数</text>
+    <text x="16" y="82" fill="#405347" font-size="12.5">• y″ + (y′)³ = 0 → 2 阶</text>
+    <text x="16" y="104" fill="#405347" font-size="12.5">• 3×3 矩阵 → 3 阶方阵</text>
+    <text x="16" y="136" fill="#2d5d45" font-size="12" font-weight="600">看「导数/矩阵/递推层级」</text>
+  </g>
+
+
+  <text x="390" y="482" fill="#68776f" font-size="12.5" text-anchor="middle">齐次看“零/同次”，线性看“一次无交叉”；次看乘积次数，幂看自乘，阶看层级。</text>
+</svg>

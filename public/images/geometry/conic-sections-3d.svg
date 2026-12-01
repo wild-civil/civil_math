@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, &#39;PingFang SC&#39;, &#39;Microsoft YaHei&#39;, sans-serif">
+  <title id="title">三维圆锥曲线概览图</title>
+  <desc id="desc">展示三维圆锥面被不同倾斜角度平面截出圆、椭圆、抛物线与双曲线的空间几何示意图及核心特征。</desc>
+
+  <defs>
+    
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#eef2f6" />
+    </linearGradient>
+
+    
+    <linearGradient id="cone-body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#e2e8f0" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.78" />
+    </linearGradient>
+
+    
+    <linearGradient id="cone-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.9" />
+    </linearGradient>
+
+    
+    <linearGradient id="plane-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.10" />
+    </linearGradient>
+
+    
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  
+  <rect x="8" y="8" width="944" height="564" rx="18" fill="url(#bg-grad)" stroke="#cbd5e1" stroke-width="1.4" />
+
+  
+  <text x="36" y="44" fill="#0f172a" font-size="22" font-weight="700">三维圆锥曲线：平面截圆锥 (3D Conic Sections)</text>
+  <text x="36" y="66" fill="#475569" font-size="13">设圆锥半顶角为 α，截平面与轴线夹角为 β：比较 β 与 α 的大小即可决定截线类型</text>
+
+  
+  <g filter="url(#card-shadow)" transform="translate(36, 86)">
+    <rect width="510" height="456" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+    <text x="10" y="30" fill="#1e293b" font-size="15" font-weight="700">空间截交示意图（以椭圆截交为例）</text>
+    <text x="250" y="22" fill="#64748b" font-size="12">当 α &lt; β &lt; 90° 时，平面斜截圆锥形成封闭椭圆</text>
+    <text x="243" y="40" fill="#64748b" font-size="12">（β = 90° 为圆，β = α 为抛物线，β &lt; α 为双曲线）</text>
+
+    
+    <g>
+      
+      <path d="M 100 375 A 155 42 0 0 1 410 375" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" />
+
+      
+      <polygon points="255,105 100,375 410,375" fill="url(#cone-body)" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" />
+
+      
+      <path d="M 100 375 A 155 42 0 0 0 410 375" fill="url(#cone-base)" stroke="#475569" stroke-width="2" />
+
+      
+      <line x1="255" y1="78" x2="255" y2="412" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" />
+      <line x1="255" y1="375" x2="410" y2="375" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3" />
+
+      
+      <path d="M 255 142 A 37 37 0 0 1 275 136" fill="none" stroke="#ea580c" stroke-width="1.8" />
+      <text x="268" y="133" fill="#c2410c" font-size="12" font-weight="700">α</text>
+
+      
+      <polygon points="118,225 362,178 408,298 164,345" fill="url(#plane-grad)" stroke="#0284c7" stroke-width="1.6" stroke-linejoin="round" />
+
+      
+      <ellipse cx="263" cy="261" rx="84" ry="26" transform="rotate(-11 263 261)" fill="#22c55e" fill-opacity="0.22" stroke="#15803d" stroke-width="2.5" />
+
+      
+      <line x1="263" y1="261" x2="263" y2="195" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="3 3" />
+      <line x1="263" y1="261" x2="338" y2="218" stroke="#0284c7" stroke-width="1.6" />
+      <path d="M 263 222 A 39 39 0 0 1 296 242" fill="none" stroke="#0284c7" stroke-width="1.8" />
+      <text x="285" y="218" fill="#0369a1" font-size="12" font-weight="700">β</text>
+
+      
+      <circle cx="255" cy="105" r="3.5" fill="#1e293b" />
+      <text x="242" y="98" fill="#0f172a" font-size="13" font-weight="700">V（顶点）</text>
+
+      <circle cx="255" cy="375" r="3" fill="#475569" />
+      <text x="234" y="393" fill="#334155" font-size="12" font-weight="600">O</text>
+      <text x="325" y="390" fill="#475569" font-size="12">底面半径 r</text>
+
+      <text x="366" y="196" fill="#0369a1" font-size="12" font-weight="700">截平面 π</text>
+      <text x="292" y="294" fill="#15803d" font-size="13" font-weight="700">交线：椭圆</text>
+    </g>
+
+    
+    <rect x="18" y="420" width="474" height="28" rx="7" fill="#f1f5f9" />
+    <text x="255" y="438" text-anchor="middle" fill="#334155" font-size="12" font-weight="600">
+      记忆核心：α 为圆锥半顶角，β 为截平面与轴夹角 → 
+    </text>
+    <rect x="18" y="440" width="474" height="28" rx="7" fill="#f1f5f9" />
+    <text x="255" y="458" text-anchor="middle" fill="#334155" font-size="12" font-weight="600">
+       → 平面越“平”（β 越大）越闭合成圆/椭圆；越“陡”（β 越小）越开口成双曲线
+    </text>
+  </g>
+
+  
+  <g transform="translate(566, 86)">
+    
+    <g filter="url(#card-shadow)" transform="translate(0, 0)">
+      <rect width="358" height="104" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <rect x="0" y="0" width="8" height="104" rx="4" fill="#2563eb" />
+      <text x="22" y="26" fill="#1e40af" font-size="15" font-weight="700">1. 圆 (Circle)</text>
+      <text x="340" y="26" text-anchor="end" fill="#2563eb" font-size="13" font-weight="700">e = 0</text>
+      <text x="22" y="48" fill="#0f172a" font-size="13" font-weight="600">截角条件：β = 90°（平面垂直于圆锥轴线）</text>
+      <text x="22" y="68" fill="#475569" font-size="12">方程：x² + y² = r²（各向对称，无离心率偏离）</text>
+      <text x="22" y="88" fill="#64748b" font-size="12">3D 直观：水平刀切圆锥，截面是正圆</text>
+    </g>
+
+    
+    <g filter="url(#card-shadow)" transform="translate(0, 117)">
+      <rect width="358" height="104" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <rect x="0" y="0" width="8" height="104" rx="4" fill="#16a34a" />
+      <text x="22" y="26" fill="#166534" font-size="15" font-weight="700">2. 椭圆 (Ellipse)</text>
+      <text x="340" y="26" text-anchor="end" fill="#16a34a" font-size="13" font-weight="700">0 &lt; e &lt; 1</text>
+      <text x="22" y="48" fill="#0f172a" font-size="13" font-weight="600">截角条件：α &lt; β &lt; 90°（平面斜截且贯穿圆锥两侧母线）</text>
+      <text x="22" y="68" fill="#475569" font-size="12">方程：x²/a² + y²/b² = 1（a &gt; b &gt; 0，c² = a² - b²）</text>
+      <text x="22" y="88" fill="#64748b" font-size="12">3D 直观：斜切圆锥形成封闭扁圆，β 越接近 α 越扁</text>
+    </g>
+
+    
+    <g filter="url(#card-shadow)" transform="translate(0, 234)">
+      <rect width="358" height="104" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <rect x="0" y="0" width="8" height="104" rx="4" fill="#9333ea" />
+      <text x="22" y="26" fill="#6b21a8" font-size="15" font-weight="700">3. 抛物线 (Parabola)</text>
+      <text x="340" y="26" text-anchor="end" fill="#9333ea" font-size="13" font-weight="700">e = 1</text>
+      <text x="22" y="48" fill="#0f172a" font-size="13" font-weight="600">截角条件：β = α（截平面平行于圆锥的一条母线）</text>
+      <text x="22" y="68" fill="#475569" font-size="12">方程：y² = 2px（p &gt; 0，到焦点与准线距离相等）</text>
+      <text x="22" y="88" fill="#64748b" font-size="12">3D 直观：与母线平行切开，交线不闭合且只有一支</text>
+    </g>
+
+    
+    <g filter="url(#card-shadow)" transform="translate(0, 351)">
+      <rect width="358" height="105" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <rect x="0" y="0" width="8" height="105" rx="4" fill="#ea580c" />
+      <text x="22" y="26" fill="#9a3412" font-size="15" font-weight="700">4. 双曲线 (Hyperbola)</text>
+      <text x="340" y="26" text-anchor="end" fill="#ea580c" font-size="13" font-weight="700">e &gt; 1</text>
+      <text x="22" y="48" fill="#0f172a" font-size="13" font-weight="600">截角条件：0 ≤ β &lt; α（平面比母线更陡，截上下双锥）</text>
+      <text x="22" y="68" fill="#475569" font-size="12">方程：x²/a² - y²/b² = 1（c² = a² + b²，渐近线 y = ±(b/a)x）</text>
+      <text x="22" y="88" fill="#64748b" font-size="12">3D 直观：竖直或陡峭切开圆锥，得到两支开口曲线</text>
+    </g>
+  </g>
+</svg>

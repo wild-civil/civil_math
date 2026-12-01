@@ -1,0 +1,153 @@
+---
+title: 函数实验室迁移与 3D 圆锥截面方案
+tags:
+  - Astro
+  - 函数实验室
+  - GeoGebra
+  - 圆锥曲线
+---
+
+# 函数实验室迁移与 3D 圆锥截面方案
+
+> 目标：把 `civil_wiki` 里的「函数实验室」迁到 `civil_math`，再补一个 3D「平面截圆锥」交互，类似 GeoGebra 教材 `https://www.geogebra.org/m/ua7tksvx` 的第一章。
+
+## 一、现状判断
+
+源文件：
+
+```text
+D:\WorkSpace\Note\wild-civil\civil_wiki\docs\数学基础\00_数学语言\assets\函数实验室.html
+```
+
+- 约 67 KB，单个 HTML；
+- CSS、JavaScript 全部内联；
+- 没有 `src="https://..."`、没有 `fetch(`、没有外部依赖；
+- 核心是两块 canvas：函数图像 `#plot` 与单位圆 `#circle`；
+- 自己实现了表达式解析、求导、缩放平移、曲线排序、标记点、预设函数、明暗主题。
+
+**结论：迁移难度低。** 它不是 MkDocs 插件产物，而是独立网页，最适合原样放入 `public/`，不要改写内部逻辑。
+
+## 二、推荐迁移路径
+
+### 1. 放入 public
+
+```text
+public/tools/function-lab.html
+```
+
+这样 Astro 构建后地址为：
+
+```text
+https://math.hanvon.top/tools/function-lab.html
+```
+
+`public/` 下的文件原样复制，不会被 Astro 的 Markdown 或组件系统改写，最稳。
+
+### 2. 加一个入口页
+
+新建：
+
+```text
+src/pages/tools/index.astro
+```
+
+或直接在首页、导航、相关文章中加链接：
+
+```html
+<a href="/tools/function-lab.html">打开函数实验室</a>
+```
+
+若希望它被站点外壳包裹，可新建 Astro 页面并用 iframe：
+
+```astro
+<iframe
+  src="/tools/function-lab.html"
+  title="函数实验室"
+  style="width:100%; height:78vh; border:0"
+></iframe>
+```
+
+但 iframe 会多一层高度和滚动问题；**更推荐直接链接打开**，交互体验接近原版。
+
+### 3. 同步策略
+
+短期最稳：以 `civil_math/public/tools/function-lab.html` 为准，两边各自维护。
+
+如果后续要长期同步，可写一个小脚本：
+
+```bash
+cp "D:/WorkSpace/Note/wild-civil/civil_wiki/docs/数学基础/00_数学语言/assets/函数实验室.html" \
+   "D:/WorkSpace/Note/wild-civil/civil_math/public/tools/function-lab.html"
+```
+
+不要做成构建时自动复制：源文件在另一个仓库，构建依赖外部路径会破坏可复现性。
+
+## 三、3D 圆锥截面交互方案
+
+GeoGebra 教材 `https://www.geogebra.org/m/ua7tksvx` 的结构：
+
+- 平面截圆锥面：material `nnzgb3qr`
+- 椭圆的定义：`nrz77vd6`
+- 双曲线定义：`rvmqtczj`
+- 抛物线定义：`dtagz7wr`
+
+### 方案 A：直接嵌入 GeoGebra（推荐先做）
+
+正文链接可用：
+
+```text
+https://www.geogebra.org/m/nnzgb3qr
+```
+
+注意：
+
+- 教材页 `ua7tksvx` 是目录，不是单个 applet；
+- 官方 iframe 形式 `https://www.geogebra.org/material/iframe/id/nnzgb3qr/...` 在本机网络测试返回 410，**不要把它写死**；
+- 最稳做法是在浏览器打开 `https://www.geogebra.org/m/nnzgb3qr`，用 GeoGebra 页面上的 Share → Embed 生成当前可用 iframe 代码。
+
+适合：快速上线、交互质量高、开发量最低。
+
+缺点：依赖外网、无法完全定制皮肤、离线不可用。
+
+### 方案 B：本地 Three.js 实现（后期）
+
+做一个 `public/tools/conic-3d.html`：
+
+- Three.js 画双圆锥；
+- 一个可拖拽/可旋转的切面；
+- 滑块控制切面与轴夹角 β；
+- 实时画出截口曲线；
+- 侧栏显示 e=cosβ/cosα 与分类结果。
+
+优点：完全本地、风格可控、可与本站浅色主题统一。
+
+缺点：开发量大；要处理三维交线的数值计算、遮挡、曲面材质、移动端交互。
+
+### 方案 C：混合方案（最务实）
+
+先用 GeoGebra 提供成熟 3D 交互；本站自己做一个轻量 2D 控制面板：
+
+- 滑块调 β；
+- 文本显示 e 与分类；
+- 「打开 3D 演示」按钮跳到 GeoGebra material。
+
+这样既不用立刻写 Three.js，也能和文章的知识脉络对齐。
+
+## 四、和圆锥曲线文章的关系
+
+文章里已有三张核心图：
+
+1. `conic-sections-overview.svg`：2×2 中文分格图，讲角度关系；
+2. `conic-sections-cut-comparison.jpg`：用户提供的整体图 + 分格图对照；
+3. `conic-sections-reading-uk.png`：University of Reading 原图，核对四类截面来自同一锥面。
+
+3D 工具页不应替代这三张图，而是让它们「动起来」：拖动切面时，读者能看到闭合截面如何变成抛物线，再变成双曲线。
+
+## 五、建议顺序
+
+1. 原样迁移函数实验室，先让 2D 工具可用；
+2. 在圆锥曲线文章「向前连接」加工具入口；
+3. 用 GeoGebra material `nnzgb3qr` 做 3D 入口；
+4. 等确认需求稳定后，再考虑本地 Three.js 版本。
+
+这一步目前只做方案记录，未改站点页面。
