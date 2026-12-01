@@ -7,23 +7,54 @@ function textOf(node) {
   return '';
 }
 
+const DIRECTIVE_META = {
+  note: { kind: 'note', color: 'amber', icon: '!', label: '备注' },
+  definition: { kind: 'definition', color: 'sky', icon: 'D', label: '定义' },
+  info: { kind: 'info', color: 'sky', icon: 'i', label: '信息' },
+  tip: { kind: 'tip', color: 'mint', icon: '✓', label: '提示' },
+  success: { kind: 'success', color: 'mint', icon: '✓', label: '结论' },
+  warning: { kind: 'warning', color: 'rose', icon: '!', label: '注意' },
+  danger: { kind: 'danger', color: 'rose', icon: '!', label: '危险' },
+  failure: { kind: 'failure', color: 'rose', icon: '×', label: '反例' },
+  question: { kind: 'question', color: 'violet', icon: 'Q', label: '问题' },
+  example: { kind: 'example', color: 'violet', icon: 'Q', label: '例' },
+  abstract: { kind: 'abstract', color: 'ink', icon: 'i', label: '摘要' },
+  quote: { kind: 'quote', color: 'ink', icon: 'i', label: '引文' },
+  bug: { kind: 'bug', color: 'amber', icon: '?', label: '待修正' },
+  details: { kind: 'tip', color: 'mint', icon: '✓', label: '详细信息' },
+  fold: { kind: 'tip', color: 'mint', icon: '✓', label: '提示' },
+};
+
 function parseLabel(raw) {
-  const label = (raw || '').trim();
+  let label = (raw || '').trim();
   if (!label) return null;
-  if (/^定义批注/.test(label)) return { kind: 'note', color: 'amber', icon: '!' };
-  if (/^引子批注|^过渡/.test(label)) return { kind: 'quote', color: 'ink', icon: 'i' };
-  if (/^定义/.test(label)) return { kind: 'definition', color: 'sky', icon: 'D' };
-  if (/^总原则|^读法提示|^关键提醒|^关键|^提示/.test(label)) return { kind: 'tip', color: 'mint', icon: '✓' };
-  if (/^注意|^警告|^误区|^危险|^别踩/.test(label)) return { kind: 'warning', color: 'rose', icon: '!' };
-  if (/^例|^自问|^追问|^问题/.test(label)) return { kind: 'example', color: 'violet', icon: 'Q' };
-  return { kind: 'note', color: 'ink', icon: 'i' };
+
+  let collapsible = false;
+  if (/^折叠/.test(label)) {
+    collapsible = true;
+    label = label.replace(/^折叠/, '').trim();
+  }
+
+  let meta;
+  if (/^定义批注/.test(label)) meta = { kind: 'note', color: 'amber', icon: '!' };
+  else if (/^引子批注|^过渡|^摘要|^点睛/.test(label)) meta = { kind: 'quote', color: 'ink', icon: 'i' };
+  else if (/^定义/.test(label)) meta = { kind: 'definition', color: 'sky', icon: 'D' };
+  else if (/^信息|^说明|^注/.test(label)) meta = { kind: 'info', color: 'sky', icon: 'i' };
+  else if (/^成功|^结论|^总原则|^读法提示|^关键提醒|^关键|^提示/.test(label)) meta = { kind: 'tip', color: 'mint', icon: '✓' };
+  else if (/^注意|^警告|^误区|^危险|^别踩|^失败|^反例/.test(label)) meta = { kind: 'warning', color: 'rose', icon: '!' };
+  else if (/^待修正|^错误|^bug/.test(label)) meta = { kind: 'bug', color: 'amber', icon: '?' };
+  else if (/^例|^自问|^追问|^问题/.test(label)) meta = { kind: 'example', color: 'violet', icon: 'Q' };
+  else meta = { kind: 'note', color: 'ink', icon: 'i' };
+
+  return { ...meta, collapsible, displayLabel: label };
 }
 
 function makeTitleNode(labelNode, meta) {
+  const label = meta.displayLabel || (labelNode ? textOf(labelNode) : '') || meta.label || '';
   return {
     type: 'paragraph',
     data: {
-      hName: 'div',
+      hName: meta.collapsible ? 'summary' : 'div',
       hProperties: {
         className: ['admonition-title'],
         'data-kind': meta.kind,
@@ -33,7 +64,7 @@ function makeTitleNode(labelNode, meta) {
     children: [
       { type: 'strong', children: [{ type: 'text', value: meta.icon }] },
       { type: 'text', value: ' ' },
-      ...(labelNode.children || [{ type: 'text', value: textOf(labelNode) }]),
+      { type: 'text', value: label },
     ],
   };
 }
@@ -41,15 +72,18 @@ function makeTitleNode(labelNode, meta) {
 function makeAdmonition(labelNode, meta, body, original) {
   const previous = (original && original.data) || {};
   const previousProps = previous.hProperties || {};
+  const className = ['admonition', meta.kind, meta.color];
+  if (meta.collapsible) className.push('admonition-collapsible');
   return {
     type: 'blockquote',
     data: {
       ...previous,
-      hName: 'div',
+      hName: meta.collapsible ? 'details' : 'div',
       hProperties: {
         ...previousProps,
-        className: ['admonition', meta.kind, meta.color],
+        className,
         'data-kind': meta.kind,
+        ...(meta.open ? { open: true } : {}),
       },
     },
     children: [makeTitleNode(labelNode, meta), ...body],
@@ -71,6 +105,27 @@ function bodyFromParagraph(paragraph) {
     rest[0] = { ...rest[0], value: rest[0].value.replace(/^[\s\u3000]+/, '') };
   }
   return rest.length ? [{ ...paragraph, children: rest }] : [];
+}
+
+function hasAttr(attributes, name) {
+  return Object.prototype.hasOwnProperty.call(attributes || {}, name);
+}
+
+function transformDirective(node) {
+  const name = (node.name || 'note').toLowerCase();
+  const attrs = node.attributes || {};
+  const base = DIRECTIVE_META[name] || DIRECTIVE_META.note;
+  const collapsible = name === 'details' || name === 'fold' || hasAttr(attrs, 'fold') || hasAttr(attrs, 'collapsed');
+  const open = hasAttr(attrs, 'open');
+  const meta = { ...base, collapsible, open };
+
+  const children = [...(node.children || [])];
+  if (children[0] && children[0].data && children[0].data.directiveLabel) {
+    const label = textOf(children.shift()).trim();
+    if (label) meta.displayLabel = label;
+  }
+
+  return makeAdmonition(null, meta, transformChildren(children), node);
 }
 
 function transformChildren(nodes) {
@@ -114,6 +169,7 @@ function transformBlockquote(node) {
 
 function transformNode(node) {
   if (!node || typeof node !== 'object') return node;
+  if (node.type === 'containerDirective') return transformDirective(node);
   if (node.type === 'blockquote') return transformBlockquote(node);
   if (Array.isArray(node.children)) node.children = transformChildren(node.children);
   return node;

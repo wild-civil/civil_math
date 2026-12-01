@@ -41,10 +41,7 @@ references:
     note: 双曲线标准方程、渐近线与共轭轴。
   - title: "PPLATO / FLAP, University of Reading — PHYS 3.2: Gravitation and orbits"
     url: http://met.reading.ac.uk/pplato2/h-flap/phys3_2.html
-    note: 用户指定参考页；用圆锥截面解释轨道类型，正文图示对照引用了它的截面图。
-  - title: "University of Reading — 圆锥截面原图 phys3_2f_4.png"
-    url: http://met.reading.ac.uk/pplato2/h-flap/phys3_2f_4.png
-    note: 用户指定图片；已下载到本地并在图示对照小节展示。
+    note: 我百度搜图搜到的；用圆锥截面解释轨道类型，正文图示对照引用了它的截面图。
 recommendedReading:
   - title: "OpenStax, Precalculus 2e, 10.1 The Ellipse"
     url: https://openstax.org/books/precalculus-2e/pages/10-1-the-ellipse
