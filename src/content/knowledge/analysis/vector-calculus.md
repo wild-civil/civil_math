@@ -63,7 +63,19 @@ recommendedReading:
 
 贯穿全部的主线只有一句：**用线性映射局部逼近非线性对象**。在一元是切线，在多元是切平面，在向量场是雅可比矩阵。
 
-> **与[矩阵求导](/knowledge/linear-algebra/matrix-calculus/)有什么区别？** 那篇关心"导数结果的形状与代数运算"：列向量梯度、雅可比维度、海森矩阵、矩阵微分、反向传播与 EKF 线性化。本篇关心"导数与积分在空间中的意义"：方向导数、等值面、散度旋度、通量环量与三大积分定理。两篇共享梯度、海森、雅可比与链式法则：那篇把它们当作矩阵来算，这篇把它们当作场来解读。
+## 与矩阵求导有什么区别？
+
+[矩阵求导与矩阵微分](/knowledge/linear-algebra/matrix-calculus/)与本篇共享梯度、雅可比、海森和链式法则，但关注点不同：那篇回答"导数结果长什么样、怎么算"，本篇回答"导数与积分在空间里意味着什么、怎么累积"。
+
+| 对比 | 矩阵求导与矩阵微分 | 向量分析 |
+| --- | --- | --- |
+| 研究对象 | 标量/向量/矩阵之间的映射 | 标量场与向量场 |
+| 核心对象 | 梯度列向量、雅可比、海森、矩阵微分 | 偏导、全微分、方向导数、梯度、散度、旋度 |
+| 主要工具 | 布局约定、维度规则、链式法则的矩阵乘法 | 参数化曲线/曲面、线积分、面积分、三大定理 |
+| 典型应用 | 最小二乘、梯度下降、牛顿法、反向传播、EKF | 电磁场、流体、热方程、微分几何 |
+| 风格 | 偏代数与计算 | 偏几何与物理 |
+
+两篇的交叉点是**梯度、海森、雅可比与链式法则**：那篇把它们当作矩阵来算，本篇把它们当作场来解读。
 
 ## 偏导数
 
@@ -277,33 +289,30 @@ $$\iint_S\mathbf F\cdot\mathrm d\mathbf S=\iiint_V(\nabla\cdot\mathbf F)\,\mathr
 
 ## 练习
 
-<details><summary>参考答案</summary>
-
 1. $f=x^2y+e^{xy}$，求两个偏导。
-   $f_x=2xy+ye^{xy}$，$f_y=x^2+xe^{xy}$。
-
 2. $F(x,y,z)=x^2+y^2+z^2-1$，求 $\partial z/\partial x$。
-   $-F_x/F_z=-2x/(2z)=-x/z$。
-
 3. $\mathbf F=(y,-x,0)$，求散度与旋度。
-   $\nabla\cdot\mathbf F=0$；$\nabla\times\mathbf F=(0,0,-2)$。
-
 4. 说明为什么保守场线积分与路径无关。
-   $\mathbf F=\nabla f$ 时 $\int_C\mathbf F\cdot\mathrm d\mathbf r=f(B)-f(A)$，只依赖端点。
-
 5. 写出散度定理并解释含义。
-   $\iint_{\partial V}\mathbf F\cdot\mathrm d\mathbf S=\iiint_V\nabla\cdot\mathbf F\,\mathrm dV$：穿出边界的净流量等于体积内所有源的总和。
+
+<details><summary>查看答案</summary>
+
+1. $f_x=2xy+ye^{xy}$，$f_y=x^2+xe^{xy}$。
+
+2. $-F_x/F_z=-2x/(2z)=-x/z$。
+
+3. $\nabla\cdot\mathbf F=0$；$\nabla\times\mathbf F=(0,0,-2)$。
+
+4. $\mathbf F=\nabla f$ 时 $\int_C\mathbf F\cdot\mathrm d\mathbf r=f(B)-f(A)$，只依赖端点。
+
+5. $\iint_{\partial V}\mathbf F\cdot\mathrm d\mathbf S=\iiint_V\nabla\cdot\mathbf F\,\mathrm dV$：穿出边界的净流量等于体积内所有源的总和。
 
 </details>
 
 ## 向前连接
 
+- **术语辨析**：「齐次/非齐次」「线性/非线性」「次/幂/阶」的统一说明，见[概念辨析：齐次、线性、次、幂与阶](/knowledge/foundations/classification-terms/)。
+
 - **偏微分方程**：热方程与波动方程的推导直接依赖散度定理；
 - **微分几何**：第一、第二基本形式把梯度与曲率推广到曲面；
 - **电磁场理论**：麦克斯韦方程组的积分形式与微分形式，正是斯托克斯与散度定理的应用。
-
-<details><summary>脚注：与矩阵求导的分工</summary>
-
-矩阵求导回答"导数结果长什么样、怎么算"；向量分析回答"导数与积分在空间里意味着什么、怎么累积"。
-
-</details>

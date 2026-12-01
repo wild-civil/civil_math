@@ -50,6 +50,7 @@ export const curriculum = [
         { title: '多项式、方程与零点', article: 'algebra/polynomials-and-zeros' },
         { title: '指数与对数函数', article: 'functions/exponential-and-logarithmic' },
         { title: '数列与递推', article: 'algebra/sequences' },
+        { title: '术语辨析：齐次、线性、次幂与阶', article: 'foundations/classification-terms' },
       ]},
       { title: '几何与三角', lessons: [
         { title: '三角函数与单位圆', article: 'geometry/trigonometric-functions' },
@@ -70,7 +71,11 @@ export const curriculum = [
       { title: '分析基础', lessons: [
         { title: '数列与函数极限', article: 'analysis/limits' },
         { title: '连续性与完备性', article: 'analysis/continuity' },
-        { title: '微分与积分', article: 'analysis/differential-and-integral-calculus' },
+        { title: '导数的定义与性质', article: 'calculus/derivative-intuition' },
+        { title: '积分学与基本定理', article: 'calculus/integrals' },
+        { title: '微分中值定理与泰勒余项', article: 'calculus/mean-value-theorems' },
+        { title: '向量分析', article: 'analysis/vector-calculus' },
+        { title: '术语辨析：齐次、线性、次幂与阶', article: 'foundations/classification-terms' },
       ]},
       { title: '代数与结构', lessons: [
         { title: '向量与线性组合', article: 'linear-algebra/vectors-and-linear-combinations' },

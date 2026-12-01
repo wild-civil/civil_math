@@ -8,7 +8,7 @@ studyTime: 6–8 小时
 prerequisites: [函数与映射, 幂与根式, 三角函数与单位圆]
 next: [三角函数与导数, 欧拉公式, 复利与增长模型, 积分换元法]
 previousArticle: geometry/trigonometric-functions
-nextArticle: calculus/derivative-intuition
+nextArticle: analysis/limits
 order: 36
 status: ready
 references:
@@ -498,6 +498,8 @@ $$
 - 把 $\log_a a^n$ 与 $(\log_a a)^n$ 混为一谈：前者是 $n$，后者是 $1$。
 
 ## 向前连接
+
+- **术语辨析**：「齐次/非齐次」「线性/非线性」「次/幂/阶」的统一说明，见[概念辨析：齐次、线性、次、幂与阶](/knowledge/foundations/classification-terms/)。
 
 指数与对数是三条主线的交汇点：
 
