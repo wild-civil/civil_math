@@ -17,7 +17,21 @@ const pageTitle = title === '数学慢慢学' ? title : `${title}｜数学慢慢
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
     <title>{pageTitle}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('math-theme');
+          const theme = stored === 'dark' || stored === 'light'
+            ? stored
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -28,9 +42,70 @@ const pageTitle = title === '数学慢慢学' ? title : `${title}｜数学慢慢
         <a href="/topics/">概念速查</a>
         <a href="/search/">搜索</a>
         <a href="/about/">关于</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+          <span class="theme-toggle-label">深色</span>
+        </button>
       </nav>
     </header>
     <main><slot /></main>
     <footer>把数学讲清楚，也把好奇心留下来。<span>内容持续整理中</span></footer>
   </body>
+  <script>
+    const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    const label = themeButton?.querySelector<HTMLElement>('.theme-toggle-label');
+    const icon = themeButton?.querySelector<HTMLElement>('.theme-toggle-icon');
+
+    const syncThemeButton = () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      if (label) label.textContent = isDark ? '浅色' : '深色';
+      if (icon) icon.textContent = isDark ? '☀' : '◐';
+      themeButton?.setAttribute('aria-label', isDark ? '切换浅色模式' : '切换深色模式');
+      themeButton?.setAttribute('title', isDark ? '切换浅色模式' : '切换深色模式');
+      themeButton?.setAttribute('aria-pressed', String(isDark));
+    };
+
+    syncThemeButton();
+    themeButton?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('math-theme', next); } catch { /* Storage can be disabled by the browser. */ }
+      syncThemeButton();
+    });
+
+    const header = document.querySelector<HTMLElement>('.site-header');
+    if (header) {
+      let lastY = window.scrollY;
+      let ticking = false;
+
+      const updateHeader = () => {
+        const y = window.scrollY;
+        const delta = y - lastY;
+        header.classList.toggle('is-scrolled', y > 8);
+
+        if (Math.abs(delta) > 4) {
+          if (y > 120 && delta > 0) header.classList.add('is-hidden');
+          else header.classList.remove('is-hidden');
+          lastY = y;
+        }
+        ticking = false;
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      header.addEventListener('mouseenter', () => header.classList.remove('is-hidden'));
+      header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+      window.addEventListener('hashchange', () => header.classList.remove('is-hidden'));
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', () => header.classList.remove('is-hidden'));
+      });
+
+      updateHeader();
+    }
+  </script>
 </html>
