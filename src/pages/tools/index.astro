@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const tools = [
+  {
+    href: '/tools/function-lab/',
+    kicker: '通用函数',
+    title: '函数实验室',
+    desc: '2D 多函数图像与 3D 曲面观察，支持参数 a、范围、网格、预设与暗色模式。',
+    tags: ['2D', '3D', 'z=f(x,y)', '多函数'],
+  },
+  {
+    href: '/tools/conic-sections-3d/',
+    kicker: '专题几何',
+    title: '圆锥截面 3D 实验室',
+    desc: '拖动圆锥半顶角、截面角与平面位置，实时看圆、椭圆、抛物线、双曲线如何出现。',
+    tags: ['α / β / d', '双圆锥', '交线分类', '离心率'],
+  },
+];
+---
+
+<BaseLayout title="工具中心" description="函数实验室、圆锥截面 3D 实验室等本站交互数学工具。">
+  <section class="tools-page">
+    <header class="tools-header">
+      <p class="eyebrow">交互工具</p>
+      <h1>工具中心</h1>
+      <p>这里放可以直接动手的数学工具。它们和正文分开，但都服务于同一件事：把抽象关系变成看得见、调得动的对象。</p>
+    </header>
+
+    <div class="tool-grid">
+      {tools.map((tool) => <a class="tool-card" href={tool.href}>
+        <span class="tool-kicker">{tool.kicker}</span>
+        <h2>{tool.title}</h2>
+        <p>{tool.desc}</p>
+        <div class="tool-tags">{tool.tags.map((tag) => <span>{tag}</span>)}</div>
+        <span class="tool-enter">打开工具 →</span>
+      </a>)}
+    </div>
+
+    <section class="tools-note">
+      <h2>为什么要分开放？</h2>
+      <p>函数实验室回答「函数长什么样」，圆锥截面实验室回答「平面怎样切出四类曲线」。它们都涉及 3D，但变量、控件和提问方式不同。与其塞成一个复杂页面，不如并列放置、互相链接，让每个工具保持清楚。</p>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .tools-page{max-width:1080px;margin:0 auto;padding:56px 24px 90px}
+  .tools-header h1{margin:8px 0 10px;font-size:40px}
+  .tools-header>p:last-child{max-width:720px;color:var(--muted)}
+  .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:32px}
+  .tool-card{display:block;padding:24px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+  .tool-card:hover{transform:translateY(-2px);border-color:#9fbea6;box-shadow:0 10px 28px #263d2a12}
+  .tool-kicker{color:var(--green);font-size:12px;font-weight:700;letter-spacing:.08em}
+  .tool-card h2{margin:8px 0 10px;font-size:22px}
+  .tool-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+  .tool-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+  .tool-tags span{padding:2px 8px;border-radius:99px;background:var(--pale);color:var(--green);font-size:11px}
+  .tool-enter{display:block;margin-top:18px;color:var(--green);font-size:13px;font-weight:700}
+  .tools-note{margin-top:34px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:#f7faf5}
+  .tools-note h2{margin:0 0 8px;font-size:20px}
+  .tools-note p{margin:0;color:var(--muted);line-height:1.8}
+  html[data-theme="dark"] .tool-card{background:#182019}
+  html[data-theme="dark"] .tools-note{background:#151c17;border-color:var(--line)}
+  html[data-theme="dark"] .tools-note p{color:#a4b2a8}
+</style>

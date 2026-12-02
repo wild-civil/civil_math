@@ -20,6 +20,11 @@ const learningPath = curriculum.flatMap((stage) =>
   ),
 )[0];
 const learningStageIndex = learningPath ? curriculum.findIndex((stage) => stage.name === learningPath.stage.name) : -1;
+const stageLinks = entry.data.stages.map((stage) => {
+  const index = curriculum.findIndex((item) => item.name === stage);
+  return { label: stage, href: index >= 0 ? `/stages/#stage-${index}` : '/stages/' };
+});
+const branchLinks = entry.data.branches.map((branch) => ({ label: branch, href: `/branches/#${encodeURIComponent(branch)}` }));
 const tocHeadings = headings.filter((heading) => heading.depth <= 3);
 const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[number]; subsections: typeof tocHeadings }>>((groups, heading) => {
   if (heading.depth === 2) {
@@ -35,7 +40,12 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
   <article class="content-wrap article-page" id="top" data-reading-width="comfortable">
-    <div class="meta">{entry.data.stages.join(' · ')}　/　{entry.data.branches.join(' · ')}　/　{entry.data.level}{entry.data.studyTime && `　/　约 ${entry.data.studyTime}`}</div>
+    <div class="meta">
+      {stageLinks.map((link, index) => <><a href={link.href}>{link.label}</a>{index < stageLinks.length - 1 && ' · '}</>)}
+      　/　
+      {branchLinks.map((link, index) => <><a href={link.href}>{link.label}</a>{index < branchLinks.length - 1 && ' · '}</>)}
+      　/　{entry.data.level}{entry.data.studyTime && `　/　约 ${entry.data.studyTime}`}
+    </div>
     <h1>{entry.data.title}</h1>
     <p class="intro">{entry.data.description}</p>
     {entry.data.prerequisites.length > 0 && <p class="meta">读这篇前，建议熟悉：{entry.data.prerequisites.join('、')}</p>}

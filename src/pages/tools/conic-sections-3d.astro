@@ -1,0 +1,459 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InlineMath from '../../components/InlineMath.astro';
+
+const scenarios = [
+  { label: '圆', alpha: 35, beta: 90, offset: 2.6, spin: 0 },
+  { label: '椭圆', alpha: 35, beta: 62, offset: 2.6, spin: 0 },
+  { label: '抛物线', alpha: 35, beta: 35, offset: 2.6, spin: 0 },
+  { label: '双曲线', alpha: 35, beta: 20, offset: 2.6, spin: 0 },
+  { label: '斜切椭圆', alpha: 45, beta: 70, offset: 3.2, spin: 35 },
+  { label: '负角椭圆', alpha: 35, beta: -62, offset: 2.6, spin: 0 },
+  { label: '负角双曲线', alpha: 35, beta: -20, offset: 2.6, spin: 0 },
+  { label: '下锥椭圆', alpha: 35, beta: 62, offset: -2.6, spin: -35 },
+];
+---
+
+<BaseLayout title="圆锥截面 3D 实验室" description="在本地 Three.js 场景中拖动半顶角、截面角与偏移，实时观察圆、椭圆、抛物线和双曲线的形成。">
+  <section class="conic-page" id="lab-top">
+    <header class="lab-header">
+      <div>
+        <p class="eyebrow"><a href="/tools/">交互工具</a> · 圆锥曲线</p>
+        <h1>圆锥截面 3D 实验室</h1>
+        <p>调整圆锥半顶角 <InlineMath tex={String.raw`\alpha`} />、截面角 <InlineMath tex={String.raw`\beta`} /> 与平面位置，观察哪一张平面切出哪一类曲线。</p>
+      </div>
+      <a class="lab-back" href="/knowledge/geometry/conic-sections/">← 回到圆锥曲线</a>
+    </header>
+
+    <div class="conic-layout">
+      <aside class="lab-panel" aria-label="截面设置">
+        <div class="panel-section">
+          <label>快速情境</label>
+          <div class="preset-grid">
+            {scenarios.map((item) => <button type="button" class="preset" data-alpha={item.alpha} data-beta={item.beta} data-offset={item.offset} data-spin={item.spin}>{item.label}</button>)}
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="slider-row"><label for="alpha-input">圆锥半顶角 <InlineMath tex={String.raw`\alpha`} /></label><output id="alpha-output">35°</output></div>
+          <input id="alpha-input" type="range" min="5" max="80" step="1" value="35" />
+          <p class="field-hint"><InlineMath tex={String.raw`\alpha`} /> 决定圆锥张口大小；过大时圆锥会非常扁。</p>
+        </div>
+
+        <div class="panel-section">
+          <div class="slider-row"><label for="beta-input">截面角 <InlineMath tex={String.raw`\beta`} /></label><output id="beta-output">62°</output></div>
+          <input id="beta-input" type="range" min="-90" max="90" step="1" value="62" />
+          <p class="field-hint"><InlineMath tex={String.raw`\beta`} /> 是截平面与圆锥轴线的有向夹角；分类只看 <InlineMath tex={String.raw`|\beta|`} />，负号表示上下镜像。</p>
+        </div>
+
+        <div class="panel-section">
+          <div class="slider-row"><label for="offset-input">平面位置 <InlineMath tex={String.raw`d`} /></label><output id="offset-output">2.6</output></div>
+          <input id="offset-input" type="range" min="-4.5" max="4.5" step="0.1" value="2.6" />
+        </div>
+
+        <div class="panel-section">
+          <div class="slider-row"><label for="spin-input">绕轴旋转 <InlineMath tex={String.raw`\varphi`} /></label><output id="spin-output">0°</output></div>
+          <input id="spin-input" type="range" min="-180" max="180" step="1" value="0" />
+        </div>
+
+        <div class="panel-section check-grid">
+          <label><input id="upper-cone-input" type="checkbox" checked /> 显示上锥</label>
+          <label><input id="lower-cone-input" type="checkbox" checked /> 显示下锥</label>
+          <label><input id="plane-input" type="checkbox" checked /> 显示截平面</label>
+          <label><input id="curve-input" type="checkbox" checked /> 显示截线</label>
+          <label><input id="axes-input" type="checkbox" checked /> 显示坐标轴</label>
+          <label><input id="auto-input" type="checkbox" /> 自动旋转</label>
+        </div>
+
+        <div class="panel-section">
+          <label>视角预设</label>
+          <div class="preset-grid">
+            <button type="button" class="view-preset" data-view="perspective">斜视</button>
+            <button type="button" class="view-preset" data-view="front">正视</button>
+            <button type="button" class="view-preset" data-view="top">俯视</button>
+          </div>
+        </div>
+
+        <div class="panel-section action-row">
+          <button type="button" id="reset-button">重置视角</button>
+          <button type="button" id="fullscreen-button">全屏</button>
+        </div>
+
+        <div class="panel-section status" id="status" aria-live="polite"></div>
+        <div class="panel-section readout" id="readout"></div>
+        <div class="panel-section error" id="error-box" hidden></div>
+      </aside>
+
+      <div class="lab-stage" id="lab-stage">
+        <canvas id="scene-canvas" aria-label="圆锥截面三维场景"></canvas>
+        <div class="stage-badge">拖动旋转 · 滚轮缩放 · 右键平移</div>
+        <div class="legend">
+          <span><i class="dot dot-cone"></i>圆锥面</span>
+          <span><i class="dot dot-plane"></i>截平面</span>
+          <span><i class="dot dot-curve"></i>截线</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .conic-page{max-width:1600px;margin:0 auto;padding:34px 24px 60px}
+  .lab-header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}
+  .lab-header h1{margin:6px 0;font-size:36px;line-height:1.2}
+  .lab-header p{margin:0;color:var(--muted)}
+  .lab-back{color:var(--green);font-weight:600;font-size:13px}
+  .conic-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:stretch}
+  .lab-panel{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 6px 20px #23352f08;max-height:calc(100vh - 150px);overflow-y:auto;scrollbar-width:thin}
+  .panel-section{padding:12px 0;border-bottom:1px solid var(--line)}
+  .panel-section:first-child{padding-top:0}
+  .panel-section:last-child{border-bottom:0;padding-bottom:0}
+  .panel-section>label{display:block;margin-bottom:7px;font-size:13px;font-weight:700}
+  .lab-panel input[type="range"]{width:100%;accent-color:#3d7652}
+  .field-hint{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+  .preset-grid{display:flex;flex-wrap:wrap;gap:6px}
+  .preset,#reset-button,#fullscreen-button{padding:6px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+  .preset:hover,#reset-button:hover,#fullscreen-button:hover{border-color:#83a58a;background:#f1f6ef}
+  .slider-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+  .slider-row output{font-family:ui-monospace,Consolas,monospace;color:var(--green)}
+  .check-grid{display:grid;gap:7px;font-size:12px;color:var(--muted)}
+  .check-grid label{display:flex;align-items:center;gap:7px}
+  .action-row{display:flex;gap:6px}
+  .status{padding:12px;border-radius:8px;background:#edf5ed;color:#24583a;font-weight:700;font-size:14px}
+  .status[data-kind="ellipse"]{background:#edf5ed;color:#24583a}
+  .status[data-kind="parabola"]{background:#fff4e5;color:#8a5414}
+  .status[data-kind="hyperbola"]{background:#f3edfa;color:#68408e}
+  .status[data-kind="circle"]{background:#e9f1fa;color:#285985}
+  .readout{font-size:12px;color:var(--muted);line-height:1.7}
+  .error{padding:10px;border:1px solid #e6a3a3;border-radius:7px;background:#fff3f3;color:#9d2b2b;font-size:12px;line-height:1.6}
+  .lab-stage{position:relative;min-height:calc(100vh - 180px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f7faf5;box-shadow:0 6px 20px #23352f08}
+  #scene-canvas{display:block;width:100%;height:100%;min-height:calc(100vh - 182px)}
+  .stage-badge,.legend{position:absolute;z-index:2;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#ffffffdd;color:var(--muted);font-size:11px;pointer-events:none;backdrop-filter:blur(6px)}
+  .stage-badge{top:12px;left:12px}
+  .legend{right:12px;bottom:12px;display:flex;gap:12px}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .dot-cone{background:#91a7a0}.dot-plane{background:#4da3d8}.dot-curve{background:#2f7d53}
+  html[data-theme="dark"] .lab-panel,html[data-theme="dark"] .stage-badge,html[data-theme="dark"] .legend{background:#182019;border-color:var(--line);color:#d9e2db}
+  html[data-theme="dark"] .lab-stage{background:#101713;border-color:var(--line)}
+  html[data-theme="dark"] .preset,html[data-theme="dark"] #reset-button,html[data-theme="dark"] #fullscreen-button{background:#121a14;border-color:var(--line);color:#e6ece6}
+  html[data-theme="dark"] .status[data-kind="ellipse"]{background:#20382a;color:#bfe4c9}
+  html[data-theme="dark"] .status[data-kind="parabola"]{background:#3b2c16;color:#ffd79a}
+  html[data-theme="dark"] .status[data-kind="hyperbola"]{background:#30243f;color:#dfc6f5}
+  html[data-theme="dark"] .status[data-kind="circle"]{background:#1e3040;color:#bcdcf5}
+  @media(max-width:900px){.conic-page{padding:26px 14px 44px}.conic-layout{grid-template-columns:1fr}.lab-panel{max-height:none;order:2}.lab-stage{order:1;min-height:58vh}#scene-canvas{min-height:58vh}.lab-header{align-items:flex-start;flex-direction:column}.lab-header h1{font-size:30px}.legend{display:none}}
+</style>
+
+<script>
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+  const alphaInput = document.querySelector<HTMLInputElement>('#alpha-input')!;
+  const betaInput = document.querySelector<HTMLInputElement>('#beta-input')!;
+  const offsetInput = document.querySelector<HTMLInputElement>('#offset-input')!;
+  const spinInput = document.querySelector<HTMLInputElement>('#spin-input')!;
+  const alphaOutput = document.querySelector<HTMLOutputElement>('#alpha-output')!;
+  const betaOutput = document.querySelector<HTMLOutputElement>('#beta-output')!;
+  const offsetOutput = document.querySelector<HTMLOutputElement>('#offset-output')!;
+  const spinOutput = document.querySelector<HTMLOutputElement>('#spin-output')!;
+  const upperConeInput = document.querySelector<HTMLInputElement>('#upper-cone-input')!;
+  const lowerConeInput = document.querySelector<HTMLInputElement>('#lower-cone-input')!;
+  const planeInput = document.querySelector<HTMLInputElement>('#plane-input')!;
+  const curveInput = document.querySelector<HTMLInputElement>('#curve-input')!;
+  const axesInput = document.querySelector<HTMLInputElement>('#axes-input')!;
+  const autoInput = document.querySelector<HTMLInputElement>('#auto-input')!;
+  const resetButton = document.querySelector<HTMLButtonElement>('#reset-button')!;
+  const fullscreenButton = document.querySelector<HTMLButtonElement>('#fullscreen-button')!;
+  const statusEl = document.querySelector<HTMLElement>('#status')!;
+  const readout = document.querySelector<HTMLElement>('#readout')!;
+  const errorBox = document.querySelector<HTMLElement>('#error-box')!;
+  const stage = document.querySelector<HTMLElement>('#lab-stage')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('#scene-canvas')!;
+
+  const scene = new THREE.Scene();
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 1000);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.target.set(0, 0, 0);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+  keyLight.position.set(8, 12, 10);
+  scene.add(keyLight);
+
+  const root = new THREE.Group();
+  scene.add(root);
+
+  const coneMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xa9c0b4, transparent: true, opacity: 0.24, roughness: 0.45, metalness: 0.05,
+    side: THREE.DoubleSide, depthWrite: false,
+  });
+  const planeMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x4da3d8, transparent: true, opacity: 0.2, roughness: 0.35,
+    side: THREE.DoubleSide, depthWrite: false,
+  });
+  const curveMaterial = new THREE.MeshStandardMaterial({
+    color: 0x2f7d53, emissive: 0x143a26, roughness: 0.35, metalness: 0.12,
+  });
+
+  let coneTop: THREE.Mesh | null = null;
+  let coneBottom: THREE.Mesh | null = null;
+  let planeMesh: THREE.Mesh | null = null;
+  let planeEdge: THREE.LineSegments | null = null;
+  let curveMeshes: THREE.Mesh[] = [];
+  let curveMaterials: THREE.MeshStandardMaterial[] = [];
+  let axes: THREE.AxesHelper | null = null;
+  let intersectionInfo = { upper: 0, lower: 0, minY: 0, maxY: 0, segments: 0 };
+
+  const radians = (deg: number) => deg * Math.PI / 180;
+  const coneHeight = 8.5;
+
+  function clearGroup() {
+    for (const child of [...root.children]) {
+      root.remove(child);
+      const mesh = child as THREE.Mesh;
+      if (mesh.geometry) mesh.geometry.dispose();
+    }
+    curveMeshes = [];
+    curveMaterials.forEach((material) => material.dispose());
+    curveMaterials = [];
+  }
+
+  function styleScene() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    renderer.setClearColor(dark ? 0x101713 : 0xf7faf5, 1);
+    coneMaterial.color.set(dark ? 0x7f9a8c : 0xa9c0b4);
+    planeMaterial.color.set(dark ? 0x4da3d8 : 0x4da3d8);
+    curveMaterial.color.set(dark ? 0x8bd6a7 : 0x2f7d53);
+    curveMaterial.emissive.set(dark ? 0x245739 : 0x143a26);
+  }
+
+  function addCones(alpha: number) {
+    const radius = coneHeight * Math.tan(radians(alpha));
+    const topGeo = new THREE.ConeGeometry(radius, coneHeight, 80, 1, true);
+    topGeo.scale(1, -1, 1);
+    topGeo.translate(0, coneHeight / 2, 0);
+    coneTop = new THREE.Mesh(topGeo, coneMaterial);
+
+    const bottomGeo = new THREE.ConeGeometry(radius, coneHeight, 80, 1, true);
+    bottomGeo.translate(0, -coneHeight / 2, 0);
+    coneBottom = new THREE.Mesh(bottomGeo, coneMaterial);
+
+    root.add(coneTop, coneBottom);
+  }
+
+  function addPlane(alpha: number, beta: number, d: number) {
+    const n = new THREE.Vector3(Math.cos(radians(beta)), Math.sin(radians(beta)), 0);
+    const radius = coneHeight * Math.tan(radians(alpha));
+    const size = Math.max(14, radius * 2.4 + Math.abs(d) * 2);
+    const geometry = new THREE.PlaneGeometry(size, size, 1, 1);
+    planeMesh = new THREE.Mesh(geometry, planeMaterial);
+    planeMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+    planeMesh.position.copy(n.clone().multiplyScalar(d));
+    root.add(planeMesh);
+
+    const edges = new THREE.EdgesGeometry(geometry);
+    planeEdge = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x2878a8, transparent: true, opacity: 0.8 }));
+    planeEdge.quaternion.copy(planeMesh.quaternion);
+    planeEdge.position.copy(planeMesh.position);
+    root.add(planeEdge);
+  }
+
+  function curvePoints(alpha: number, beta: number, d: number): THREE.Vector3[][] {
+    const a = radians(alpha), b = radians(beta);
+    const tanA = Math.tan(a);
+    const cb = Math.cos(b), sb = Math.sin(b);
+    const A = cb * cb * tanA * tanA - sb * sb;
+    const B = 2 * d * sb * cb * (tanA * tanA + 1);
+    const C = d * d * (sb * sb * tanA * tanA - cb * cb);
+    const discriminant = B * B - 4 * A * C;
+    const roots = Math.abs(A) < 1e-5 || discriminant < 0 ? [] : [
+      (-B - Math.sqrt(discriminant)) / (2 * A),
+      (-B + Math.sqrt(discriminant)) / (2 * A),
+    ].sort((x, y) => x - y);
+
+    // y = d sinβ + s cosβ, so finite cone height gives an exact s-window.
+    const sWindow: [number, number] = Math.abs(cb) < 1e-5
+      ? [-d * tanA * 3 - 4, d * tanA * 3 + 4]
+      : [(-coneHeight - d * sb) / cb, (coneHeight - d * sb) / cb].sort((x, y) => x - y) as [number, number];
+
+    const intervals: Array<[number, number]> = [];
+    const clip = (from: number, to: number) => {
+      const lo = Math.max(from, sWindow[0]);
+      const hi = Math.min(to, sWindow[1]);
+      if (hi - lo > 1e-4) intervals.push([lo, hi]);
+    };
+
+    if (roots.length === 2) {
+      if (A < 0) clip(roots[0], roots[1]);
+      else { clip(sWindow[0], roots[0]); clip(roots[1], sWindow[1]); }
+    } else {
+      clip(sWindow[0], sWindow[1]);
+    }
+
+    const branches: THREE.Vector3[][] = [];
+    for (const [from, to] of intervals) {
+      for (const sign of [1, -1]) {
+        let points: THREE.Vector3[] = [];
+        const steps = Math.max(260, Math.min(900, Math.ceil((to - from) * 60)));
+        for (let i = 0; i <= steps; i += 1) {
+          const s = from + (to - from) * i / steps;
+          const q = A * s * s + B * s + C;
+          const y = d * sb + s * cb;
+          if (!Number.isFinite(q) || q < -1e-4 || Math.abs(y) > coneHeight) {
+            if (points.length > 2) branches.push(points);
+            points = [];
+            continue;
+          }
+          const t = sign * Math.sqrt(Math.max(0, q));
+          const x = d * cb - s * sb;
+          points.push(new THREE.Vector3(x, y, t));
+        }
+        if (points.length > 2) branches.push(points);
+      }
+    }
+    return branches;
+  }
+
+  function addCurve(alpha: number, beta: number, d: number) {
+    const branches = curvePoints(alpha, beta, d);
+    const color = beta > alpha + 1 ? 0x2f7d53 : Math.abs(beta - alpha) < 1 ? 0xd88b2f : 0x8b5cc4;
+    const material = curveMaterial.clone();
+    material.color.setHex(color);
+    material.emissive.setHex(color).multiplyScalar(0.18);
+    curveMaterials.push(material);
+
+    let upper = 0, lower = 0;
+    let minY = Infinity, maxY = -Infinity;
+    for (const points of branches) {
+      const path = new THREE.CatmullRomCurve3(points, false, 'centripetal');
+      const geometry = new THREE.TubeGeometry(path, Math.min(420, points.length), 0.055, 8, false);
+      const mesh = new THREE.Mesh(geometry, material);
+      curveMeshes.push(mesh);
+      root.add(mesh);
+
+      const midY = points[Math.floor(points.length / 2)].y;
+      if (midY >= 0) upper += 1; else lower += 1;
+      points.forEach((p) => { minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); });
+    }
+    intersectionInfo = {
+      upper,
+      lower,
+      minY: Number.isFinite(minY) ? minY : 0,
+      maxY: Number.isFinite(maxY) ? maxY : 0,
+      segments: branches.length,
+    };
+  }
+
+  function classify(alpha: number, beta: number) {
+    const absBeta = Math.abs(beta);
+    if (Math.abs(absBeta - 90) < 1) return { kind: 'circle', label: '圆', text: '|β| = 90°：平面垂直轴线，截口是圆。' };
+    if (Math.abs(absBeta - alpha) < 1) return { kind: 'parabola', label: '抛物线', text: '|β| = α：平面平行于一条母线，截口不再闭合。' };
+    if (absBeta < alpha) return { kind: 'hyperbola', label: '双曲线', text: '|β| < α：平面同时切到上下两个锥面，得到两支双曲线。' };
+    return { kind: 'ellipse', label: '椭圆', text: 'α < |β| < 90°：平面只切一个锥面，截口是闭合椭圆。' };
+  }
+
+  function update() {
+    errorBox.hidden = true;
+    const alpha = Number(alphaInput.value), beta = Number(betaInput.value);
+    const d = Number(offsetInput.value), spin = Number(spinInput.value);
+    [alpha, beta, d, spin].forEach((value) => {
+      if (!Number.isFinite(value)) throw new Error('参数无效');
+    });
+    alphaOutput.textContent = `${alpha}°`;
+    betaOutput.textContent = `${beta}°`;
+    offsetOutput.textContent = d.toFixed(1);
+    spinOutput.textContent = `${spin}°`;
+
+    clearGroup();
+    addCones(alpha);
+    addPlane(alpha, beta, d);
+    addCurve(alpha, beta, d);
+    axes = new THREE.AxesHelper(coneHeight * 0.75);
+    root.add(axes);
+    root.rotation.y = radians(spin);
+
+    const type = classify(alpha, beta);
+    statusEl.dataset.kind = type.kind;
+    statusEl.textContent = `当前截线：${type.label}`;
+    const e = Math.abs(Math.cos(radians(beta))) / Math.cos(radians(alpha));
+    const coverage = intersectionInfo.upper > 0 && intersectionInfo.lower > 0
+      ? '截线同时穿过上下两个锥面'
+      : intersectionInfo.upper > 0
+        ? '截线只落在上锥'
+        : intersectionInfo.lower > 0
+          ? '截线只落在下锥'
+          : '当前参数下没有可见截线';
+    readout.innerHTML = `${type.text}<br />${coverage}。<br />离心率估计 e = ${e.toFixed(3)}；可见分段 ${intersectionInfo.segments} 段；高度范围 ${intersectionInfo.minY.toFixed(2)} ～ ${intersectionInfo.maxY.toFixed(2)}。`;
+
+    coneTop!.visible = upperConeInput.checked;
+    coneBottom!.visible = lowerConeInput.checked;
+    planeMesh!.visible = planeInput.checked;
+    planeEdge!.visible = planeInput.checked;
+    curveMeshes.forEach((mesh) => { mesh.visible = curveInput.checked; });
+    axes.visible = axesInput.checked;
+
+    styleScene();
+  }
+
+  function setView(kind: 'perspective' | 'front' | 'top') {
+    const alpha = Number(alphaInput.value) || 35;
+    const radius = coneHeight * Math.tan(radians(alpha));
+    const reach = Math.max(coneHeight, radius) * 1.25;
+    if (kind === 'front') camera.position.set(0, 0, reach * 1.8);
+    else if (kind === 'top') camera.position.set(0, reach * 1.8, 0.01);
+    else camera.position.set(reach, reach * 0.75, reach * 1.15);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  }
+
+  function resetView() { setView('perspective'); }
+
+  const scheduleUpdate = () => requestAnimationFrame(update);
+  [alphaInput, betaInput, offsetInput, spinInput].forEach((input) => input.addEventListener('input', scheduleUpdate));
+  [upperConeInput, lowerConeInput, planeInput, curveInput, axesInput].forEach((input) => input.addEventListener('change', scheduleUpdate));
+  autoInput.addEventListener('change', () => { controls.autoRotate = autoInput.checked; });
+  document.querySelectorAll<HTMLButtonElement>('.preset').forEach((button) => button.addEventListener('click', () => {
+    alphaInput.value = button.dataset.alpha ?? alphaInput.value;
+    betaInput.value = button.dataset.beta ?? betaInput.value;
+    offsetInput.value = button.dataset.offset ?? offsetInput.value;
+    spinInput.value = button.dataset.spin ?? spinInput.value;
+    scheduleUpdate();
+  }));
+  document.querySelectorAll<HTMLButtonElement>('.view-preset').forEach((button) => button.addEventListener('click', () => {
+    const view = button.dataset.view;
+    if (view === 'front' || view === 'top' || view === 'perspective') setView(view);
+  }));
+  resetButton.addEventListener('click', resetView);
+  fullscreenButton.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else stage.requestFullscreen?.();
+  });
+
+  const themeObserver = new MutationObserver(styleScene);
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  const resize = () => {
+    const width = stage.clientWidth, height = stage.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(stage);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
+  styleScene();
+  resize();
+  resetView();
+  update();
+  animate();
+</script>
