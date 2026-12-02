@@ -1,0 +1,47 @@
+<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title>极坐标网格：同心圆与放射线</title>
+  <desc>极坐标网格由以极点为圆心的同心圆（r 为常数）和从极点出发的射线（theta 为常数）组成，点 P 标在 r 等于 2、theta 等于 30 度的位置。</desc>
+  <rect x="0" y="0" width="560" height="420" fill="#ffffff"/>
+
+  <circle cx="200" cy="220" r="40" fill="none" stroke="#D3D1C7" stroke-width="1"/>
+  <circle cx="200" cy="220" r="80" fill="none" stroke="#B4B2A9" stroke-width="1"/>
+  <circle cx="200" cy="220" r="120" fill="none" stroke="#D3D1C7" stroke-width="1"/>
+  <circle cx="200" cy="220" r="160" fill="none" stroke="#D3D1C7" stroke-width="1"/>
+
+  <g stroke="#E6F1FB" stroke-width="1">
+    <line x1="200" y1="220" x2="360" y2="220"/>
+    <line x1="200" y1="220" x2="339" y2="141"/>
+    <line x1="200" y1="220" x2="280" y2="81"/>
+    <line x1="200" y1="220" x2="200" y2="60"/>
+    <line x1="200" y1="220" x2="120" y2="81"/>
+    <line x1="200" y1="220" x2="61" y2="141"/>
+    <line x1="200" y1="220" x2="40" y2="220"/>
+    <line x1="200" y1="220" x2="61" y2="299"/>
+    <line x1="200" y1="220" x2="120" y2="359"/>
+    <line x1="200" y1="220" x2="200" y2="380"/>
+  </g>
+
+  <path d="M320 220 L200 220" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="200" y1="220" x2="339" y2="141" stroke="#185FA5" stroke-width="2.5"/>
+  <circle cx="269" cy="180" r="5" fill="#185FA5"/>
+  <circle cx="200" cy="220" r="4" fill="#2C2C2A"/>
+
+  <path d="M244 220 A44 44 0 0 0 238 198" fill="none" stroke="#854F0B" stroke-width="1.5"/>
+  <text x="250" y="212" fill="#854F0B" font-size="14">θ</text>
+  <text x="246" y="194" fill="#185FA5" font-size="14">P(2, π/6)</text>
+  <text x="252" y="242" fill="#5F5E5A" font-size="13">r</text>
+  <text x="366" y="224" fill="#2C2C2A" font-size="13">极轴</text>
+  <text x="188" y="238" fill="#2C2C2A" font-size="12">O</text>
+
+  <rect x="372" y="60" width="168" height="120" rx="8" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+  <text x="386" y="86" fill="#2C2C2A" font-size="14" font-weight="500">两套坐标</text>
+  <text x="386" y="112" fill="#185FA5" font-size="13">同心圆：r = 常数</text>
+  <text x="386" y="136" fill="#0F6E56" font-size="13">放射线：θ = 常数</text>
+  <text x="386" y="166" fill="#5F5E5A" font-size="12">直角网格是两组平行线</text>
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>

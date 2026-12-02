@@ -79,7 +79,7 @@ recommendedReading:
 
 6. **读图线索**　先看截面角 $\beta$ 与半顶角 $\alpha$ 的关系，再看 $e$；图给出空间直观，焦点—准线定义给出代数入口。
 
-7. **后续连接**　通向[极坐标](/knowledge/analysis/polar-coordinates/)、[二次型](/knowledge/linear-algebra/quadratic-forms/)、[天体轨道](/knowledge/applied-math/orbits/)与[抛物线天线应用](/knowledge/applied-math/parabolic-antennas/)。
+7. **后续连接**　通向[极坐标与参数方程](/knowledge/geometry/polar-coordinates/)、[二次型](/knowledge/linear-algebra/quadratic-forms/)、[天体轨道](/knowledge/applied-math/orbits/)与[抛物线天线应用](/knowledge/applied-math/parabolic-antennas/)。
 
 :::
 
@@ -914,7 +914,7 @@ $$
 - **术语辨析**：「齐次/非齐次」「线性/非线性」「次/幂/阶」的统一说明，见[概念辨析：齐次、线性、次、幂与阶](/knowledge/foundations/classification-terms/)。
 
 - **二次型**：把 $Ax^2+Bxy+Cy^2$ 写成 $\mathbf{x}^T\!M\mathbf{x}$，矩阵 $M$ 的特征值给出主轴方向与半轴长，判别式 $B^2-4AC=-4\det M$（差一个常数倍）统一了本文所有分类；正定/不定对应椭圆型/双曲型。这是把"配方与旋转"升级为线性代数的语言。
-- **极坐标**：本文的 $r=\frac{l}{1+e\cos\theta}$ 是极坐标里最漂亮的方程之一；换向 $\theta$、换极点、把圆锥曲线族画成一张图，会自然引出极坐标下的面积与弧长计算。
+- **极坐标与参数方程**：本文的 $r=\frac{l}{1+e\cos\theta}$ 是极坐标里最漂亮的方程之一；换向 $\theta$、换极点、把圆锥曲线族画成一张图，会自然引出极坐标下的面积与弧长计算。完整坐标互化、微元与曲线族见[极坐标与参数方程](/knowledge/geometry/polar-coordinates/)（本文只讲焦点—准线定义与直角标准方程，不重复）。
 - **天体轨道**：从开普勒三定律到万有引力、二体问题、能量与角动量守恒、宇宙速度、引力弹弓与轨道转移（霍曼转移是两段椭圆），本文的 $a,c,e,p$ 都是轨道六根数的基础。
 - **向量分析**：用梯度 $\nabla(r_1+r_2)$ 证明法线平分夹角、用曲率解释"为什么反射性质在每一点都成立"，把几何直观变成可计算的向量场；进一步可谈曲面的法向量与三维二次曲面。
 - **其余支线**：参数方程（$x=a\cos t,y=b\sin t$ 与 $x=a\cosh t,y=b\sinh t$）、仿射与射影变换下圆锥曲线的统一（射影几何把所有非退化圆锥曲线视为同一类）、双曲函数与复数、以及数值拟合中"最小二乘拟合椭圆"的代数背景。

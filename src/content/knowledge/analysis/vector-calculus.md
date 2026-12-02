@@ -215,6 +215,12 @@ $$\nabla\times(\nabla f)=\mathbf 0,\qquad \nabla\cdot(\nabla\times\mathbf F)=0$$
 
 即"梯度的旋度为零，旋度的散度为零"——混合偏导可交换的直接后果。
 
+:::info[换坐标系后的算子]
+
+上面三个算子都在直角坐标下写出。换到柱坐标或球坐标后它们的样子，见[柱坐标与球坐标](/knowledge/analysis/cylindrical-and-spherical/)——那里从尺度因子统一推出梯度、散度与拉普拉斯，本文不重复。
+
+:::
+
 ## 线积分与面积分
 
 ### 标量线积分

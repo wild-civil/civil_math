@@ -1,0 +1,41 @@
+<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title>大地纬度与地心纬度的区别</title>
+  <desc>参考椭球上一点 P，大地纬度 B 由法线定义、地心纬度 phi_c 由向径定义，法线不穿过地心，两者不等；大地高 H 沿法线量取。</desc>
+  <rect x="0" y="0" width="680" height="400" fill="#ffffff"/>
+
+  <line x1="40" y1="215" x2="365" y2="215" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="46" y="231" fill="#5F5E5A" font-size="12">赤道面</text>
+  <ellipse cx="210" cy="215" rx="145" ry="116" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.5"/>
+
+  <path d="M210 215 L321.1 140.4" fill="none" stroke="#185FA5" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M321.1 140.4 L352.2 108.8" fill="none" stroke="#854F0B" stroke-width="2" marker-end="url(#ar)"/>
+
+  <line x1="315" y1="140.4" x2="368" y2="140.4" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M252 215 A42 42 0 0 0 244.8 191.6" fill="none" stroke="#185FA5" stroke-width="1.5"/>
+  <path d="M359.1 140.4 A38 38 0 0 0 347.3 112.9" fill="none" stroke="#854F0B" stroke-width="1.5"/>
+
+  <circle cx="210" cy="215" r="4" fill="#2C2C2A"/>
+  <text x="194" y="235" fill="#2C2C2A" font-size="12">地心 O</text>
+  <circle cx="321.1" cy="140.4" r="4" fill="#2C2C2A"/>
+  <text x="300" y="136" fill="#2C2C2A" font-size="13">P</text>
+  <text x="252" y="201" fill="#185FA5" font-size="13">φc</text>
+  <text x="354" y="129" fill="#854F0B" font-size="13">B</text>
+  <text x="338" y="122" fill="#854F0B" font-size="13">H</text>
+
+  <rect x="400" y="70" width="252" height="256" rx="10" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+  <text x="416" y="98" fill="#2C2C2A" font-size="14" font-weight="500">三个"纬度"不是一回事</text>
+  <text x="416" y="128" fill="#854F0B" font-size="13">B 大地纬度：法线与赤道面夹角</text>
+  <text x="416" y="156" fill="#185FA5" font-size="13">φc 地心纬度：向径与赤道面夹角</text>
+  <text x="416" y="184" fill="#5F5E5A" font-size="13">Φ 天文纬度：铅垂线定义</text>
+  <line x1="416" y1="204" x2="636" y2="204" stroke="#D3D1C7" stroke-width="1"/>
+  <text x="416" y="230" fill="#2C2C2A" font-size="12">tan φc = (1 − e²) tan B</text>
+  <text x="416" y="256" fill="#2C2C2A" font-size="12">B = 40° → φc ≈ 39.8106°</text>
+  <text x="416" y="282" fill="#5F5E5A" font-size="12">相差约 11.4′，最大约 0.192°</text>
+  <text x="416" y="310" fill="#854F0B" font-size="12">H 沿法线，不是 |r| − R</text>
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>

@@ -372,7 +372,7 @@ $$ar^2+br+c=0$$
 - **重根** $r$：$y=(C_1+C_2x)e^{rx}$（第二个解由降阶法得到）；
 - **共轭复根** $r=\alpha\pm i\beta$：$y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$。
 
-复根情形用欧拉公式 $e^{\mathrm i\beta x}=\cos\beta x+\mathrm i\sin\beta x$ 把复值解化为实值解——这是指数对数篇里欧拉公式的实际用途。
+复根情形用欧拉公式 $e^{\mathrm i\beta x}=\cos\beta x+\mathrm i\sin\beta x$ 把复值解化为实值解——这是指数对数篇里欧拉公式的实际用途；复根为什么成对出现、$\alpha$ 与 $\beta$ 的几何含义，见[复数篇](/knowledge/algebra/complex-numbers/)（本文只讲求解流程，不重复复数基础）。
 
 **重根情形的降阶法推导**：已知一个解 $y_1=e^{rx}$，设第二个解为 $y_2=u(x)y_1$。代入 $ay''+by'+cy=0$：
 

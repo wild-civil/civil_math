@@ -1,0 +1,45 @@
+<svg viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title>四类常见极坐标曲线</title>
+  <desc>并排画出四类极坐标曲线：圆 r 等于 2cosθ、四瓣玫瑰线 r 等于 3cos2θ、心形线 r 等于 1 加 cosθ、阿基米德螺线 r 等于 θ，各标注方程。</desc>
+  <rect x="0" y="0" width="680" height="430" fill="#ffffff"/>
+
+  <g transform="translate(85,175)">
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+    <circle cx="27.5" cy="0" r="27.5" fill="none" stroke="#185FA5" stroke-width="2"/>
+    <line x1="-60" y1="0" x2="60" y2="0" stroke="#5F5E5A" stroke-width="1"/>
+    <line x1="0" y1="-60" x2="0" y2="60" stroke="#5F5E5A" stroke-width="1"/>
+    <text x="0" y="82" fill="#2C2C2A" font-size="13" text-anchor="middle">圆</text>
+    <text x="0" y="100" fill="#185FA5" font-size="12" text-anchor="middle">r = 2cosθ</text>
+  </g>
+
+  <g transform="translate(255,175)">
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+    <path d="M0 0 C 20 -15 38 -38 55 -55 C 38 -38 15 -20 0 0 C -15 -20 -38 -38 -55 -55 C -38 -38 -20 -15 0 0 C -20 15 -38 38 -55 55 C -38 38 -15 20 0 0 C 15 20 38 38 55 55 C 38 38 20 15 0 0 Z" fill="none" stroke="#0F6E56" stroke-width="2"/>
+    <line x1="-60" y1="0" x2="60" y2="0" stroke="#5F5E5A" stroke-width="1"/>
+    <line x1="0" y1="-60" x2="0" y2="60" stroke="#5F5E5A" stroke-width="1"/>
+    <text x="0" y="82" fill="#2C2C2A" font-size="13" text-anchor="middle">玫瑰线</text>
+    <text x="0" y="100" fill="#0F6E56" font-size="12" text-anchor="middle">r = 3cos2θ</text>
+  </g>
+
+  <g transform="translate(425,175)">
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+    <path d="M0 0 C 18 -6 40 -32 47 -50 C 40 -32 18 -18 0 0 C -18 -18 -40 -32 -47 -50 C -40 -32 -18 -6 0 0 C 18 6 40 32 47 50 C 40 32 18 18 0 0 C -18 18 -40 32 -47 50 C -40 32 -18 6 0 0 Z" fill="none" stroke="#BA7517" stroke-width="2"/>
+    <line x1="-60" y1="0" x2="60" y2="0" stroke="#5F5E5A" stroke-width="1"/>
+    <line x1="0" y1="-60" x2="0" y2="60" stroke="#5F5E5A" stroke-width="1"/>
+    <text x="0" y="82" fill="#2C2C2A" font-size="13" text-anchor="middle">心形线</text>
+    <text x="0" y="100" fill="#BA7517" font-size="12" text-anchor="middle">r = 1 + cosθ</text>
+  </g>
+
+  <g transform="translate(595,175)">
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+    <path d="M0 0 C 8 -2 14 -10 18 -18 C 23 -30 26 -42 30 -55 C 34 -42 31 -28 26 -16 C 22 -6 14 4 6 8 C -2 12 -12 10 -18 4 C -24 -2 -26 -12 -24 -20 C -22 -12 -18 -4 -10 2 C -2 8 8 6 14 0" fill="none" stroke="#993556" stroke-width="2"/>
+    <line x1="-60" y1="0" x2="60" y2="0" stroke="#5F5E5A" stroke-width="1"/>
+    <line x1="0" y1="-60" x2="0" y2="60" stroke="#5F5E5A" stroke-width="1"/>
+    <text x="0" y="82" fill="#2C2C2A" font-size="13" text-anchor="middle">螺线</text>
+    <text x="0" y="100" fill="#993556" font-size="12" text-anchor="middle">r = aθ</text>
+  </g>
+
+  <rect x="40" y="340" width="600" height="58" rx="8" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+  <text x="56" y="364" fill="#2C2C2A" font-size="14">极坐标的强项：旋转对称的曲线，一行方程就能描述</text>
+  <text x="56" y="386" fill="#5F5E5A" font-size="12">同一条曲线换成直角坐标，方程往往长得多</text>
+</svg>

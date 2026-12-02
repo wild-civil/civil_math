@@ -49,6 +49,7 @@ export const curriculum = [
       { title: '代数与函数', lessons: [
         { title: '多项式、方程与零点', article: 'algebra/polynomials-and-zeros' },
         { title: '指数与对数函数', article: 'functions/exponential-and-logarithmic' },
+        { title: '复数：从二次方程的"没解"到平面上的旋转', article: 'algebra/complex-numbers' },
         { title: '数列与递推', article: 'algebra/sequences' },
         { title: '术语辨析：齐次、线性、次幂与阶', article: 'foundations/classification-terms' },
       ]},
@@ -56,6 +57,7 @@ export const curriculum = [
         { title: '三角函数与单位圆', article: 'geometry/trigonometric-functions' },
         { title: '向量与坐标', article: 'linear-algebra/vectors-and-linear-combinations' },
         { title: '圆锥曲线', article: 'geometry/conic-sections' },
+        { title: '极坐标与参数方程', article: 'geometry/polar-coordinates' },
       ]},
       { title: '变化与数据', lessons: [
         { title: '导数的直观意义', article: 'calculus/derivative-intuition' },
@@ -75,17 +77,21 @@ export const curriculum = [
         { title: '积分学与基本定理', article: 'calculus/integrals' },
         { title: '微分中值定理与泰勒余项', article: 'calculus/mean-value-theorems' },
         { title: '向量分析', article: 'analysis/vector-calculus' },
+        { title: '极坐标与参数方程', article: 'geometry/polar-coordinates' },
+        { title: '柱坐标与球坐标', article: 'analysis/cylindrical-and-spherical' },
         { title: '术语辨析：齐次、线性、次幂与阶', article: 'foundations/classification-terms' },
       ]},
       { title: '代数与结构', lessons: [
         { title: '向量与线性组合', article: 'linear-algebra/vectors-and-linear-combinations' },
         { title: '矩阵与线性方程组', article: 'linear-algebra/matrices-and-systems' },
+        { title: '复数与复平面', article: 'algebra/complex-numbers' },
         { title: '群、环与域入门', article: 'algebra/abstract-algebra' },
       ]},
       { title: '概率、计算与证明', lessons: [
         { title: '概率空间与条件概率', article: 'probability/probability-spaces' },
         { title: '离散数学与图论', article: 'discrete-mathematics/graph-theory' },
         { title: '常微分方程与数值方法', article: 'applied-math/ode-and-numerics' },
+        { title: '地球坐标系与惯导坐标框架', article: 'applied-math/earth-coordinate-frames' },
       ]},
     ],
   },
