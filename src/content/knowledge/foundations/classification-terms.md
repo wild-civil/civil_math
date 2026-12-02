@@ -55,6 +55,24 @@ recommendedReading:
 
 <!-- 页面底部“参考资料”和“推荐阅读”在本文件最上方的 frontmatter 中：references / recommendedReading。 -->
 
+:::tip[本文概览]{fold}
+
+1. **这篇解决什么问题**　把「次 / 幂 / 阶」和「齐次 / 线性」拆成彼此独立的分类维度，避免把「二阶」「二次」「二次幂」「线性齐次」混成一句话。
+
+2. **核心定义**　次看多项式项的最高总次数；幂看乘方表达式；阶看层级（导数、递推、数值方法、矩阵）；线性看叠加原理；齐次要先看语境。
+
+3. **关键公式**　多元单项式总次数 $\alpha_1+\cdots+\alpha_n$；线性算子 $L[\alpha u+\beta v]=\alpha L[u]+\beta L[v]$；非齐次通解 $y=y_p+y_h$。
+
+4. **一条小例子**　$y''+3y'+2y=e^x$ 是二阶、线性、非齐次、常系数 ODE；其中「二阶」看 $y''$，「非齐次」看右端 $e^x$。
+
+5. **常见误区**　二阶不等于二次；非齐次不等于非线性；$y'=F(y/x)$ 的「齐次」不是 $L[y]=0$ 的齐次；RK4 的四阶不是四次方程。
+
+6. **判别流程**　先问对象，再问维度；再看未知量是否一次且不相乘；最后才判断齐次、阶数与精度阶。
+
+7. **后续连接**　通向[常微分方程与数值方法](/knowledge/applied-math/ode-and-numerics/)、[矩阵求导与矩阵微分](/knowledge/linear-algebra/matrix-calculus/)、[向量分析](/knowledge/analysis/vector-calculus/)与[极限](/knowledge/analysis/limits/)。
+
+:::
+
 ## 引子：为什么这些词总被混在一起
 
 先看几个一眼很像、其实完全不在同一个维度上的说法：

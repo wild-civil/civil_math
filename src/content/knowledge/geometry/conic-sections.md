@@ -62,6 +62,24 @@ recommendedReading:
 
 <!-- 页面底部“参考资料”和“推荐阅读”在本文件最上方的 frontmatter 中：references / recommendedReading。 -->
 
+:::tip[本文速览]{fold}
+
+1. **这篇解决什么问题**　把「平面截圆锥」的几何图像、焦点—准线定义、标准方程和判别式串起来，说明三类圆锥曲线为什么是同一个参数 $e$ 的不同状态。
+
+2. **核心定义**　圆锥曲线是平面截双圆锥得到的曲线；统一定义是到焦点与到准线距离之比为常数 $e$；椭圆是 $e<1$，抛物线是 $e=1$，双曲线是 $e>1$。
+
+3. **关键公式**　$e=\cos\beta/\cos\alpha$；椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ 且 $c^2=a^2-b^2$；双曲线 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ 且 $c^2=a^2+b^2$；抛物线 $y^2=2px$。
+
+4. **一条小例子**　若截面垂直轴线，$\beta=90^\circ$，则 $e=0$，截口是圆；若 $\beta=\alpha$，则 $e=1$，截口刚好开放成抛物线。
+
+5. **常见误区**　圆是椭圆的特例；非退化二次曲线中 $B^2-4AC<0$ 对应椭圆、$=0$ 对应抛物线、$>0$ 对应双曲线；三维局部图只画一个锥面，双曲线的两支要看双圆锥。
+
+6. **读图线索**　先看截面角 $\beta$ 与半顶角 $\alpha$ 的关系，再看 $e$；图给出空间直观，焦点—准线定义给出代数入口。
+
+7. **后续连接**　通向[极坐标](/knowledge/analysis/polar-coordinates/)、[二次型](/knowledge/linear-algebra/quadratic-forms/)、[天体轨道](/knowledge/applied-math/orbits/)与[抛物线天线应用](/knowledge/applied-math/parabolic-antennas/)。
+
+:::
+
 ## 引子：一张平面切过圆锥
 
 <figure><img src="/images/geometry/conic-sections-3d.svg" alt="三维圆锥截面示意图，以椭圆截交为例展示母线、轴、半顶角 α、截面与轴夹角 β 和截口；右侧列出四类曲线的条件、方程与离心率。"/><figcaption>三维直观图先建立空间感：半顶角 α 与截面角 β 的大小关系决定截口类型。图中以椭圆截交为例；双曲线的两支要回到双圆锥整体来看。</figcaption></figure>

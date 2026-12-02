@@ -1,0 +1,329 @@
+---
+title: 内容编辑指南：frontmatter、提示块、插图与校验
+tags:
+  - Astro
+  - 内容规范
+  - Markdown
+  - 写作流程
+---
+
+# 内容编辑指南
+
+这份指南说明本站文章怎么写、图片放哪、参考资料和推荐阅读怎么填、提示块怎么用，以及提交前跑什么检查。
+
+## 一、文章文件放哪
+
+文章统一放在：
+
+```text
+src/content/knowledge/
+```
+
+按分支分目录，例如：
+
+```text
+src/content/knowledge/foundations/classification-terms.md
+src/content/knowledge/geometry/conic-sections.md
+src/content/knowledge/applied-math/ode-and-numerics.md
+```
+
+文件名就是文章 ID。文章链接形如：
+
+```text
+/knowledge/foundations/classification-terms/
+```
+
+## 二、frontmatter 怎么填
+
+文章最上方用 `---` 包住 YAML frontmatter。
+
+```yaml
+---
+title: 文章标题
+description: 一两句话说清这篇文章解决什么问题。
+stages: [高中, 本科]
+branches: [代数, 数学语言]
+level: 进阶
+studyTime: 5–7 小时
+prerequisites: [函数与映射, 多项式]
+next: [常微分方程与数值方法, 线性代数]
+previousArticle: algebra/polynomials-and-zeros
+nextArticle: applied-math/ode-and-numerics
+order: 53
+status: ready
+references:
+  - title: "OpenStax, College Algebra 2e, 1.4 Polynomials"
+    url: https://openstax.org/books/college-algebra-2e/pages/1-4-polynomials
+    note: 多项式、单项式次数与按降幂排列的定义。
+recommendedReading:
+  - title: "OpenStax, Precalculus 2e, 10.1 The Ellipse"
+    url: https://openstax.org/books/precalculus-2e/pages/10-1-the-ellipse
+    note: 从距离和定义推椭圆方程的另一套完整例题。
+---
+```
+
+字段说明：
+
+| 字段 | 作用 |
+| --- | --- |
+| `title` | 页面标题 |
+| `description` | 页面顶部简介与 SEO 描述 |
+| `stages` | 学段：小学 / 初中 / 高中 / 本科 / 硕士 |
+| `branches` | 数学分支，用于分类页 |
+| `level` | 入门 / 基础 / 进阶 / 专业 |
+| `studyTime` | 预计阅读时间 |
+| `prerequisites` | 建议先读的主题名 |
+| `next` | 后续主题线索，纯文本 |
+| `previousArticle` | 上一篇文章 ID |
+| `nextArticle` | 下一篇文章 ID |
+| `order` | 排序用，越小越靠前 |
+| `status` | outline / draft / ready / checked |
+| `references` | 页面底部「参考资料」 |
+| `recommendedReading` | 页面底部「推荐阅读」 |
+
+### 参考资料与推荐阅读的区别
+
+- `references`：**正文实际用到**的权威出处；
+- `recommendedReading`：读者下一步可以读的材料。
+
+页面底部两块分别来自这两个数组，渲染位置在：
+
+```text
+src/pages/knowledge/[...slug].astro
+```
+
+### 文章 ID 怎么填
+
+`previousArticle` 和 `nextArticle` 填的是文章 ID，不是标题。
+
+例如：
+
+```text
+foundations/classification-terms
+algebra/polynomials-and-zeros
+geometry/conic-sections
+```
+
+## 三、标题层级
+
+正文用 Markdown 标题：
+
+```markdown
+## 一级章节标题
+
+正文。
+
+### 二级小节标题
+
+正文。
+```
+
+页面会：
+
+- 自动给没有编号的 H2/H3 加章节号；
+- 自动生成左侧目录；
+- H3 会收进对应 H2 的子目录；
+- 当前章节会自动展开并高亮。
+
+不要手写 `## 1. xxx` 这样的编号，交给页面脚本处理。
+
+## 四、admonition 提示块
+
+推荐写法是容器指令。
+
+### 普通提示块
+
+```markdown
+:::tip[小提示]
+这里写正文，可以继续使用 Markdown 与 KaTeX，例如 $y'=F(y/x)$。
+:::
+```
+
+### 折叠提示块
+
+```markdown
+:::tip[提示]{fold}
+默认收起，点击标题展开。
+:::
+```
+
+### 默认展开
+
+```markdown
+:::tip[提示]{fold open}
+默认展开，但仍可点击折叠。
+:::
+```
+
+### 可用类型
+
+| 指令 | 默认标题 | 用途 |
+| --- | --- | --- |
+| `definition` | 定义 | 严格定义 |
+| `info` | 信息 | 背景信息 |
+| `tip` | 提示 | 解题提示 |
+| `success` | 结论 | 阶段性结论 |
+| `warning` | 注意 | 易错点 |
+| `danger` | 危险 | 严重警告 |
+| `question` | 问题 | 提问 |
+| `example` | 例 | 例子 |
+| `abstract` | 摘要 | 提炼 |
+| `quote` | 引文 | 引用 |
+| `bug` | 待修正 | 疑点 |
+
+旧写法 `> **提示**` 仍然兼容，但新文章请优先使用 `:::tip[...]`。
+
+## 五、题目与折叠解析
+
+用户偏好是：**题目显示在外，只折叠解析**。
+
+正确写法：
+
+```markdown
+**题目**　判断 $y'=y^2$ 是否线性。
+
+<details><summary>查看解析</summary>
+
+$y$ 被平方，所以非线性。
+
+</details>
+```
+
+不要写成：
+
+```markdown
+<details><summary>题目与答案</summary>
+
+题目：判断 $y'=y^2$ 是否线性。
+答案：非线性。
+
+</details>
+```
+
+## 六、长文开头折叠速览
+
+长文开头建议放 5–8 条折叠速览，格式：
+
+```markdown
+:::tip[折叠速览]{fold}
+
+1. **这篇解决什么问题**　...
+2. **核心定义**　...
+3. **关键公式**　...
+4. **一条小例子**　...
+5. **常见误区**　...
+6. **后续连接**　...
+
+:::
+```
+
+目前用于：
+
+- `foundations/classification-terms.md`
+- `geometry/conic-sections.md`
+- `applied-math/ode-and-numerics.md`
+
+## 七、插图怎么放
+
+图片放：
+
+```text
+public/images/<分支>/
+```
+
+例如：
+
+```text
+public/images/foundations/classification-terms.svg
+public/images/geometry/conic-sections-3d.svg
+public/images/probability/random-variable-map.svg
+```
+
+正文引用：
+
+```markdown
+![图片说明](/images/geometry/conic-sections-3d.svg)
+
+图注写在这里。
+```
+
+或用 figure：
+
+```html
+<figure><img src="/images/geometry/conic-sections-3d.svg" alt="图片说明" /><figcaption>图注。</figcaption></figure>
+```
+
+竖幅长图加：
+
+```html
+<figure class="figure-narrow"><img src="/images/geometry/conic-sections-reading-uk.png" alt="说明" width="360" /><figcaption>图注。</figcaption></figure>
+```
+
+## 八、SVG 图要求
+
+- 使用浅色背景；
+- 文字使用深色；
+- 给 `<svg>` 加 `<title>` 和 `<desc>`；
+- 形状都要显式 `fill` 或 `stroke`；
+- 不要依赖 CSS 类名实现颜色；
+- 同一张图里的几何关系要能自洽。
+
+提示块图标是独立 SVG：
+
+```text
+public/images/foundations/admonition-toggle.svg
+```
+
+## 九、写作流程建议
+
+1. 先写 frontmatter；
+2. 写 3–5 句引子；
+3. 长文加折叠速览；
+4. 先给基础概念和小例子；
+5. 再展开定义、推导和算例；
+6. 加常见误区；
+7. 加知识脉络；
+8. 加练习题，题目在外、解析折叠；
+9. 加向前连接；
+10. 补 references 和 recommendedReading。
+
+## 十、提交前检查
+
+运行：
+
+```bash
+npm run check:content
+npm run build
+```
+
+`check:content` 会检查：
+
+- frontmatter 是否完整；
+- ready/checked 文章是否至少有 2 条参考资料、1 条推荐阅读；
+- URL 是否是合法 http/https；
+- 推荐阅读是否写 note；
+- URL 是否重复；
+- `previousArticle` / `nextArticle` 是否存在；
+- `/images/...` 引用的本地图片是否存在；
+- `/knowledge/...` 内部链接目标是否存在。
+
+如需检查 URL 是否还能访问：
+
+```bash
+npm run check:content -- --urls
+```
+
+如需只检查某几篇文章：
+
+```bash
+npm run check:content -- --only=classification-terms
+```
+
+## 十一、不要做的事
+
+- 不要把整道题和答案一起折叠；
+- 不要手写章节编号；
+- 不要把图片直接放进 `src/`，除非要由 Astro 处理；
+- 不要把参考链接只写进正文，frontmatter 也要有；
+- 不要使用四个反引号当提示块，那是代码围栏；
+- 不要在 SVG 里用外部字体或远程资源。

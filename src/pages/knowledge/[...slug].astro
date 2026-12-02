@@ -41,6 +41,7 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
     {entry.data.prerequisites.length > 0 && <p class="meta">读这篇前，建议熟悉：{entry.data.prerequisites.join('、')}</p>}
 
     <div class="reading-toolbar" aria-label="阅读设置">
+      {tocHeadings.length > 1 && <button class="toc-toggle" type="button" data-toc-toggle aria-controls="article-toc" aria-expanded="false"><span aria-hidden="true">☰</span> 目录</button>}
       <span>正文宽度</span>
       <div class="reading-width-options" role="group" aria-label="调整正文宽度">
         <button type="button" data-width-choice="compact" aria-pressed="false">窄</button>
@@ -51,8 +52,11 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
     </div>
 
     <div class="article-layout">
-      {tocHeadings.length > 1 && <nav class="article-toc" aria-label="本文目录">
-        <strong>本文目录</strong>
+      {tocHeadings.length > 1 && <nav class="article-toc" id="article-toc" aria-label="本文目录">
+        <div class="toc-heading">
+          <strong>本文目录</strong>
+          <button class="toc-close" type="button" data-toc-close aria-label="关闭目录" title="关闭目录">×</button>
+        </div>
         <ol class="toc-groups">
           {tocGroups.map((group) => <li class="toc-group">
             <a href={`#${group.section.slug}`}>{group.section.text}</a>
@@ -112,6 +116,8 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
     </nav>}
   </article>
 
+  {tocHeadings.length > 1 && <div class="toc-overlay" data-toc-overlay hidden></div>}
+
   <nav class="floating-reading-nav" aria-label="快速导航">
     <a href="#top" aria-label="返回页面顶端" title="返回顶部">↑ <span>顶部</span></a>
     <a href="/" aria-label="返回数学主页" title="返回主页">⌂ <span>主页</span></a>
@@ -169,6 +175,114 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
       addNumber(heading);
       const matchingLink = tocLinks.find((link) => link.getAttribute('href') === `#${heading.id}`);
       if (matchingLink) addNumber(matchingLink);
+    });
+  }
+
+  const toc = page?.querySelector<HTMLElement>('.article-toc');
+  const tocToggle = page?.querySelector<HTMLButtonElement>('[data-toc-toggle]');
+  const tocClose = page?.querySelector<HTMLButtonElement>('[data-toc-close]');
+  const tocOverlay = page?.querySelector<HTMLElement>('[data-toc-overlay]');
+
+  if (toc && tocToggle && tocClose && tocOverlay) {
+    const setTocOpen = (open: boolean) => {
+      toc.classList.toggle('is-open', open);
+      tocOverlay.hidden = !open;
+      tocToggle.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('toc-open', open);
+    };
+
+    tocToggle.addEventListener('click', () => setTocOpen(!toc.classList.contains('is-open')));
+    tocClose.addEventListener('click', () => setTocOpen(false));
+    tocOverlay.addEventListener('click', () => setTocOpen(false));
+    toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => setTocOpen(false));
+    });
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setTocOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) setTocOpen(false);
+    });
+  }
+
+  if (articleBody && toc) {
+    const headingElements = Array.from(articleBody.querySelectorAll<HTMLElement>('h2[id], h3[id]'));
+    const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+    const groups = Array.from(toc.querySelectorAll<HTMLDetailsElement>('.toc-subs'));
+    let activeId = '';
+    let activeSection = '';
+    let tickingToc = false;
+
+    const updateActiveToc = () => {
+      const threshold = 140;
+      let activeHeading: HTMLElement | undefined;
+      let sectionId = '';
+
+      for (const heading of headingElements) {
+        if (heading.getBoundingClientRect().top <= threshold) {
+          activeHeading = heading;
+          if (heading.tagName === 'H2') sectionId = heading.id;
+          if (heading.tagName === 'H3') {
+            const index = headingElements.indexOf(heading);
+            for (let i = index - 1; i >= 0; i -= 1) {
+              if (headingElements[i].tagName === 'H2') {
+                sectionId = headingElements[i].id;
+                break;
+              }
+            }
+          }
+        } else {
+          break;
+        }
+      }
+
+      if (!activeHeading && headingElements.length) {
+        activeHeading = headingElements[0];
+        if (activeHeading.tagName === 'H2') sectionId = activeHeading.id;
+      }
+      if (!activeHeading) return;
+
+      links.forEach((link) => {
+        const href = link.getAttribute('href');
+        const isActive = href === `#${activeHeading?.id}`;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+
+      if (sectionId !== activeSection) {
+        groups.forEach((group) => {
+          const groupLink = group.parentElement?.querySelector<HTMLAnchorElement>('a[href^="#"]');
+          group.open = groupLink?.getAttribute('href') === `#${sectionId}`;
+        });
+        activeSection = sectionId;
+      }
+      activeId = activeHeading.id;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (tickingToc) return;
+      tickingToc = true;
+      window.requestAnimationFrame(() => {
+        updateActiveToc();
+        tickingToc = false;
+      });
+    }, { passive: true });
+    window.addEventListener('resize', updateActiveToc);
+    updateActiveToc();
+
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        const id = link.getAttribute('href')?.slice(1);
+        if (!id) return;
+        activeId = id;
+        links.forEach((item) => {
+          const isActive = item === link;
+          item.classList.toggle('is-active', isActive);
+          if (isActive) item.setAttribute('aria-current', 'location');
+          else item.removeAttribute('aria-current');
+        });
+      });
     });
   }
 </script>
