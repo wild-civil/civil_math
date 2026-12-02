@@ -42,6 +42,9 @@ references:
   - title: "PPLATO / FLAP, University of Reading — PHYS 3.2: Gravitation and orbits"
     url: http://met.reading.ac.uk/pplato2/h-flap/phys3_2.html
     note: 我百度搜图搜到的；用圆锥截面解释轨道类型，正文图示对照引用了它的截面图。
+  - title: "GeoGebra — 平面截圆锥面（蔡永志）"
+    url: https://www.geogebra.org/m/nnzgb3qr
+    note: 可拖动截平面与圆锥的 3D 交互演示，正文内嵌同一 material。
 recommendedReading:
   - title: "OpenStax, Precalculus 2e, 10.1 The Ellipse"
     url: https://openstax.org/books/precalculus-2e/pages/10-1-the-ellipse
@@ -85,6 +88,10 @@ recommendedReading:
 <figure><img src="/images/geometry/conic-sections-3d.svg" alt="三维圆锥截面示意图，以椭圆截交为例展示母线、轴、半顶角 α、截面与轴夹角 β 和截口；右侧列出四类曲线的条件、方程与离心率。"/><figcaption>三维直观图先建立空间感：半顶角 α 与截面角 β 的大小关系决定截口类型。图中以椭圆截交为例；双曲线的两支要回到双圆锥整体来看。</figcaption></figure>
 
 <figure><img src="/images/geometry/conic-sections-formula-overview.svg" alt="四类圆锥曲线概览：圆、椭圆、双曲线、抛物线的标准方程、焦点、准线、渐近线与离心率。"/><figcaption>四类曲线的公式总览：圆是椭圆特例；椭圆与双曲线围绕两个焦点，抛物线围绕一个焦点与一条准线。</figcaption></figure>
+
+**交互演示：GeoGebra 平面截圆锥**
+
+<figure class="geogebra-embed"><iframe src="https://www.geogebra.org/m/nnzgb3qr?embed" title="GeoGebra：平面截圆锥面" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption>可拖动截平面，观察圆、椭圆、抛物线与双曲线如何随截面角度变化。若 iframe 未加载，可用<a href="https://www.geogebra.org/m/nnzgb3qr" target="_blank" rel="noreferrer">新标签页打开</a>。本站的<a href="/tools/function-lab-3d/">3D 函数实验室</a>则可以自己输入 $z=f(x,y)$，观察一般曲面。</figcaption></figure>
 
 **图示对照一：同一锥面与分格画法**
 

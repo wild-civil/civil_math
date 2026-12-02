@@ -293,3 +293,19 @@ html[data-theme="dark"] .article-toc a.is-current-section:not(.is-active){color:
   .article-toc strong{font-size:14px}
   .toc-overlay[hidden]{display:none}
 }
+
+/* GeoGebra applets embedded inside article content. */
+.prose figure.geogebra-embed{margin:28px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.prose figure.geogebra-embed iframe{display:block;width:100%;height:520px;border:0;border-radius:8px;background:#f5f7f1}
+.prose figure.geogebra-embed figcaption{margin-top:10px;padding:0 4px}
+html[data-theme="dark"] .prose figure.geogebra-embed{background:#182019;border-color:var(--line)}
+html[data-theme="dark"] .prose figure.geogebra-embed iframe{background:#f5f7f1}
+@media(max-width:620px){.prose figure.geogebra-embed{padding:8px}.prose figure.geogebra-embed iframe{height:420px}}
+
+/* GeoGebra applets embedded inside article content. */
+.prose figure.geogebra-embed{margin:28px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.prose figure.geogebra-embed iframe{display:block;width:100%;height:520px;border:0;border-radius:8px;background:#f5f7f1}
+.prose figure.geogebra-embed figcaption{margin-top:10px;padding:0 4px}
+html[data-theme="dark"] .prose figure.geogebra-embed{background:#182019;border-color:var(--line)}
+html[data-theme="dark"] .prose figure.geogebra-embed iframe{background:#f5f7f1}
+@media(max-width:620px){.prose figure.geogebra-embed{padding:8px}.prose figure.geogebra-embed iframe{height:420px}}

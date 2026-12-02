@@ -1,0 +1,487 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const presets = [
+  { label: '波纹', expr: 'a * sin(sqrt(x^2 + y^2))', a: 1 },
+  { label: '马鞍', expr: 'x^2 - y^2', a: 1 },
+  { label: '抛物面', expr: 'x^2 + y^2', a: 1 },
+  { label: '正弦波', expr: 'a * sin(x) * cos(y)', a: 1 },
+  { label: '高斯钟', expr: 'a * exp(-(x^2 + y^2))', a: 2 },
+];
+---
+
+<BaseLayout title="3D 函数实验室" description="在本地 3D 交互窗口中观察 z=f(x,y) 曲面，支持参数 a、范围、分辨率、线框与旋转缩放。">
+  <section class="lab-page" id="lab-top">
+    <header class="lab-header">
+      <div>
+        <p class="eyebrow">交互工具</p>
+        <h1>3D 函数实验室</h1>
+        <p>输入 $z=f(x,y)$，拖动旋转、滚轮缩放，观察曲面如何随参数变化。</p>
+      </div>
+      <a class="lab-back" href="/">← 回到数学主页</a>
+    </header>
+
+    <div class="lab-layout">
+      <aside class="lab-panel" aria-label="函数设置">
+        <div class="panel-section">
+          <label for="expr-input">函数 $z=f(x,y)$</label>
+          <input id="expr-input" type="text" spellcheck="false" value="a * sin(sqrt(x^2 + y^2))" />
+          <p class="field-hint">可用：<code>x</code>、<code>y</code>、<code>a</code>、<code>sin</code>、<code>cos</code>、<code>sqrt</code>、<code>exp</code>、<code>ln</code>、<code>abs</code>、<code>^</code>。</p>
+        </div>
+
+        <div class="panel-section">
+          <label for="preset-select">快速预设</label>
+          <div class="preset-grid">
+            {presets.map((preset) => <button type="button" class="preset" data-expr={preset.expr} data-a={preset.a}>{preset.label}</button>)}
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="slider-row">
+            <label for="a-input">参数 <em>a</em></label>
+            <output id="a-output">1.0</output>
+          </div>
+          <input id="a-input" type="range" min="-3" max="3" step="0.1" value="1" />
+        </div>
+
+        <div class="panel-section range-grid">
+          <label for="xmin-input">x 最小</label><input id="xmin-input" type="number" value="-5" step="0.5" />
+          <label for="xmax-input">x 最大</label><input id="xmax-input" type="number" value="5" step="0.5" />
+          <label for="ymin-input">y 最小</label><input id="ymin-input" type="number" value="-5" step="0.5" />
+          <label for="ymax-input">y 最大</label><input id="ymax-input" type="number" value="5" step="0.5" />
+        </div>
+
+        <div class="panel-section">
+          <div class="slider-row">
+            <label for="samples-input">采样密度</label>
+            <output id="samples-output">80</output>
+          </div>
+          <input id="samples-input" type="range" min="24" max="140" step="4" value="80" />
+        </div>
+
+        <div class="panel-section check-grid">
+          <label><input id="wire-input" type="checkbox" /> 显示网格线</label>
+          <label><input id="axes-input" type="checkbox" checked /> 显示坐标轴</label>
+          <label><input id="auto-input" type="checkbox" /> 自动旋转</label>
+        </div>
+
+        <div class="panel-section action-row">
+          <button type="button" id="render-button" class="primary">重新绘制</button>
+          <button type="button" id="reset-button">重置视角</button>
+          <button type="button" id="fullscreen-button">全屏</button>
+        </div>
+
+        <div class="panel-section readout" id="readout" aria-live="polite">准备绘制曲面。</div>
+        <div class="panel-section error" id="error-box" hidden></div>
+      </aside>
+
+      <div class="lab-stage" id="lab-stage">
+        <canvas id="scene-canvas" aria-label="3D 函数曲面"></canvas>
+        <div class="stage-badge">拖动旋转 · 滚轮缩放 · 右键平移</div>
+        <div class="axis-legend"><span class="axis-x">x</span><span class="axis-y">y</span><span class="axis-z">z=f(x,y)</span></div>
+        <div class="color-legend"><span>低</span><i></i><span>高</span></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lab-page{max-width:1600px;margin:0 auto;padding:34px 24px 60px}
+  .lab-header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}
+  .lab-header h1{margin:6px 0;font-size:36px;line-height:1.2}
+  .lab-header p{margin:0;color:var(--muted)}
+  .lab-back{color:var(--green);font-weight:600;font-size:13px}
+  .lab-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:stretch}
+  .lab-panel{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 6px 20px #23352f08;max-height:calc(100vh - 150px);overflow-y:auto;scrollbar-width:thin}
+  .panel-section{padding:12px 0;border-bottom:1px solid var(--line)}
+  .panel-section:first-child{padding-top:0}
+  .panel-section:last-child{border-bottom:0;padding-bottom:0}
+  .panel-section>label{display:block;margin-bottom:7px;font-size:13px;font-weight:700}
+  .lab-panel input[type="text"],.lab-panel input[type="number"]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fbfcf8;color:inherit;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  .lab-panel input[type="range"]{width:100%;accent-color:#3d7652}
+  .field-hint{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+  .field-hint code{padding:1px 4px;border-radius:4px;background:#eef3eb}
+  .preset-grid{display:flex;flex-wrap:wrap;gap:6px}
+  .preset,.panel-section action-row button,#render-button,#reset-button,#fullscreen-button{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+  .preset:hover,#reset-button:hover,#fullscreen-button:hover{border-color:#83a58a;background:#f1f6ef}
+  .slider-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+  .slider-row output{font-family:ui-monospace,Consolas,monospace;color:var(--green)}
+  .range-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .range-grid label{font-size:11px;color:var(--muted)}
+  .check-grid{display:grid;gap:7px;font-size:12px;color:var(--muted)}
+  .check-grid label{display:flex;align-items:center;gap:7px}
+  .action-row{display:flex;flex-wrap:wrap;gap:6px}
+  #render-button{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+  .readout{font-size:12px;color:var(--muted);line-height:1.7}
+  .error{padding:10px;border:1px solid #e6a3a3;border-radius:7px;background:#fff3f3;color:#9d2b2b;font-size:12px;line-height:1.6}
+  .lab-stage{position:relative;min-height:calc(100vh - 180px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f7faf5;box-shadow:0 6px 20px #23352f08}
+  #scene-canvas{display:block;width:100%;height:100%;min-height:calc(100vh - 182px)}
+  .stage-badge,.axis-legend,.color-legend{position:absolute;z-index:2;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#ffffffdd;color:var(--muted);font-size:11px;pointer-events:none;backdrop-filter:blur(6px)}
+  .stage-badge{top:12px;left:12px}
+  .axis-legend{top:12px;right:12px;display:flex;gap:10px}
+  .axis-x{color:#d66060}.axis-y{color:#5a8bd6}.axis-z{color:#3f8256}
+  .color-legend{bottom:12px;left:12px;display:flex;align-items:center;gap:7px}
+  .color-legend i{display:block;width:120px;height:8px;border-radius:999px;background:linear-gradient(90deg,#2c7fb8,#41ab5d,#ffffbf,#f46d43)}
+  html[data-theme="dark"] .lab-panel,html[data-theme="dark"] .stage-badge,html[data-theme="dark"] .axis-legend,html[data-theme="dark"] .color-legend{background:#182019;border-color:var(--line);color:#d9e2db}
+  html[data-theme="dark"] .lab-stage{background:#101713;border-color:var(--line)}
+  html[data-theme="dark"] .lab-panel input[type="text"],html[data-theme="dark"] .lab-panel input[type="number"]{background:#121a14;border-color:var(--line);color:#e6ece6}
+  html[data-theme="dark"] .field-hint code{background:#223027}
+  html[data-theme="dark"] .preset,html[data-theme="dark"] #reset-button,html[data-theme="dark"] #fullscreen-button{background:#121a14;border-color:var(--line);color:#e6ece6}
+  @media(max-width:900px){.lab-page{padding:26px 14px 44px}.lab-layout{grid-template-columns:1fr}.lab-panel{max-height:none;order:2}.lab-stage{order:1;min-height:58vh}#scene-canvas{min-height:58vh}.lab-header{align-items:flex-start;flex-direction:column}.lab-header h1{font-size:30px}.axis-legend{display:none}}
+</style>
+
+<script>
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+  const exprInput = document.querySelector<HTMLInputElement>('#expr-input')!;
+  const aInput = document.querySelector<HTMLInputElement>('#a-input')!;
+  const aOutput = document.querySelector<HTMLOutputElement>('#a-output')!;
+  const xminInput = document.querySelector<HTMLInputElement>('#xmin-input')!;
+  const xmaxInput = document.querySelector<HTMLInputElement>('#xmax-input')!;
+  const yminInput = document.querySelector<HTMLInputElement>('#ymin-input')!;
+  const ymaxInput = document.querySelector<HTMLInputElement>('#ymax-input')!;
+  const samplesInput = document.querySelector<HTMLInputElement>('#samples-input')!;
+  const samplesOutput = document.querySelector<HTMLOutputElement>('#samples-output')!;
+  const wireInput = document.querySelector<HTMLInputElement>('#wire-input')!;
+  const axesInput = document.querySelector<HTMLInputElement>('#axes-input')!;
+  const autoInput = document.querySelector<HTMLInputElement>('#auto-input')!;
+  const renderButton = document.querySelector<HTMLButtonElement>('#render-button')!;
+  const resetButton = document.querySelector<HTMLButtonElement>('#reset-button')!;
+  const fullscreenButton = document.querySelector<HTMLButtonElement>('#fullscreen-button')!;
+  const readout = document.querySelector<HTMLElement>('#readout')!;
+  const errorBox = document.querySelector<HTMLElement>('#error-box')!;
+  const stage = document.querySelector<HTMLElement>('#lab-stage')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('#scene-canvas')!;
+
+  type Expr = (x: number, y: number, a: number) => number;
+  type Token = { type: 'number' | 'identifier' | 'operator' | 'paren' | 'comma'; value: string };
+
+  const functions: Record<string, { arity: number; fn: (...args: number[]) => number }> = {
+    sin: { arity: 1, fn: Math.sin }, cos: { arity: 1, fn: Math.cos }, tan: { arity: 1, fn: Math.tan },
+    asin: { arity: 1, fn: Math.asin }, acos: { arity: 1, fn: Math.acos }, atan: { arity: 1, fn: Math.atan },
+    exp: { arity: 1, fn: Math.exp }, ln: { arity: 1, fn: Math.log }, log: { arity: 1, fn: Math.log10 },
+    sqrt: { arity: 1, fn: Math.sqrt }, abs: { arity: 1, fn: Math.abs }, floor: { arity: 1, fn: Math.floor },
+    ceil: { arity: 1, fn: Math.ceil }, round: { arity: 1, fn: Math.round }, sign: { arity: 1, fn: Math.sign },
+    min: { arity: 2, fn: Math.min }, max: { arity: 2, fn: Math.max }, pow: { arity: 2, fn: Math.pow },
+    atan2: { arity: 2, fn: Math.atan2 },
+  };
+
+  function tokenize(source: string): Token[] {
+    const raw = source.replace(/\bpi\b/g, 'PI').replace(/\be\b/g, 'E');
+    const tokens: Token[] = [];
+    let i = 0;
+    while (i < raw.length) {
+      const ch = raw[i];
+      if (/\s/.test(ch)) { i += 1; continue; }
+      if (/[0-9.]/.test(ch)) {
+        let value = '';
+        while (i < raw.length && /[0-9.]/.test(raw[i])) { value += raw[i]; i += 1; }
+        if ((raw[i] === 'e' || raw[i] === 'E') && /[0-9]/.test(raw[i + 1] ?? '')) {
+          value += raw[i]; i += 1;
+          while (i < raw.length && /[0-9]/.test(raw[i])) { value += raw[i]; i += 1; }
+        }
+        tokens.push({ type: 'number', value });
+        continue;
+      }
+      if (/[A-Za-z_]/.test(ch)) {
+        let value = '';
+        while (i < raw.length && /[A-Za-z0-9_]/.test(raw[i])) { value += raw[i]; i += 1; }
+        tokens.push({ type: 'identifier', value: value.toLowerCase() === 'pi' ? 'PI' : value.toLowerCase() === 'e' ? 'E' : value.toLowerCase() });
+        continue;
+      }
+      if ('+-*/^'.includes(ch)) { tokens.push({ type: 'operator', value: ch }); i += 1; continue; }
+      if (ch === '(' || ch === ')') { tokens.push({ type: 'paren', value: ch }); i += 1; continue; }
+      if (ch === ',') { tokens.push({ type: 'comma', value: ch }); i += 1; continue; }
+      throw new Error(`无法识别字符：${ch}`);
+    }
+
+    const out: Token[] = [];
+    const isValue = (token?: Token) => !!token && (token.type === 'number' || token.type === 'identifier' || (token.type === 'paren' && token.value === ')'));
+    const isFunctionFollowedByParen = (index: number) => {
+      const token = tokens[index];
+      return token?.type === 'identifier' && !!functions[token.value] && tokens[index + 1]?.value === '(';
+    };
+    for (let index = 0; index < tokens.length; index += 1) {
+      out.push(tokens[index]);
+      if (isValue(tokens[index]) && !isFunctionFollowedByParen(index)) {
+        const next = tokens[index + 1];
+        if (next && (next.type === 'number' || next.type === 'identifier' || (next.type === 'paren' && next.value === '('))) {
+          out.push({ type: 'operator', value: '*' });
+        }
+      }
+    }
+    return out;
+  }
+
+  function parseExpression(source: string): Expr {
+    const tokens = tokenize(source);
+    let pos = 0;
+    const peek = () => tokens[pos];
+    const eat = (value: string) => {
+      if (peek()?.value === value) { pos += 1; return true; }
+      return false;
+    };
+
+    const expression = (): Expr => {
+      let left = term();
+      while (peek()?.value === '+' || peek()?.value === '-') {
+        const op = tokens[pos++].value;
+        const right = term();
+        const previous = left;
+        left = op === '+'
+          ? (x, y, a) => previous(x, y, a) + right(x, y, a)
+          : (x, y, a) => previous(x, y, a) - right(x, y, a);
+      }
+      return left;
+    };
+
+    const term = (): Expr => {
+      let left = unary();
+      while (peek()?.value === '*' || peek()?.value === '/') {
+        const op = tokens[pos++].value;
+        const right = unary();
+        const previous = left;
+        left = op === '*'
+          ? (x, y, a) => previous(x, y, a) * right(x, y, a)
+          : (x, y, a) => previous(x, y, a) / right(x, y, a);
+      }
+      return left;
+    };
+
+    const unary = (): Expr => {
+      if (eat('+')) return unary();
+      if (eat('-')) { const inner = unary(); return (x, y, a) => -inner(x, y, a); }
+      return power();
+    };
+
+    const power = (): Expr => {
+      const base = primary();
+      if (eat('^')) { const exponent = unary(); return (x, y, a) => Math.pow(base(x, y, a), exponent(x, y, a)); }
+      return base;
+    };
+
+    const primary = (): Expr => {
+      const token = tokens[pos++];
+      if (!token) throw new Error('表达式不完整');
+      if (token.type === 'number') { const value = Number(token.value); if (!Number.isFinite(value)) throw new Error(`无效数字：${token.value}`); return () => value; }
+      if (token.type === 'paren' && token.value === '(') {
+        const inner = expression();
+        if (!eat(')')) throw new Error('缺少右括号');
+        return inner;
+      }
+      if (token.type === 'identifier') {
+        const name = token.value;
+        if (peek()?.value === '(' && functions[name]) {
+          pos += 1;
+          const args: Expr[] = [expression()];
+          while (eat(',')) args.push(expression());
+          if (!eat(')')) throw new Error(`${name} 缺少右括号`);
+          const descriptor = functions[name];
+          if (args.length !== descriptor.arity) throw new Error(`${name} 需要 ${descriptor.arity} 个参数`);
+          return (x, y, a) => descriptor.fn(...args.map((arg) => arg(x, y, a)));
+        }
+        if (name === 'x') return (x) => x;
+        if (name === 'y') return (_x, y) => y;
+        if (name === 'a') return (_x, _y, a) => a;
+        if (name === 'pi' || name === 'PI') return () => Math.PI;
+        if (name === 'e' || name === 'E') return () => Math.E;
+        throw new Error(`未知标识符：${name}`);
+      }
+      throw new Error(`意外的符号：${token.value}`);
+    };
+
+    const result = expression();
+    if (pos !== tokens.length) throw new Error(`表达式末尾无法解析：${tokens[pos].value}`);
+    return result;
+  }
+
+  function colorFor(t: number): THREE.Color {
+    const stops = [
+      { t: 0, color: new THREE.Color('#2c7fb8') },
+      { t: 0.35, color: new THREE.Color('#41ab5d') },
+      { t: 0.7, color: new THREE.Color('#ffffbf') },
+      { t: 1, color: new THREE.Color('#f46d43') },
+    ];
+    const clamped = Math.max(0, Math.min(1, t));
+    for (let i = 0; i < stops.length - 1; i += 1) {
+      const left = stops[i], right = stops[i + 1];
+      if (clamped <= right.t) {
+        const ratio = (clamped - left.t) / (right.t - left.t);
+        return left.color.clone().lerp(right.color, ratio);
+      }
+    }
+    return stops[stops.length - 1].color.clone();
+  }
+
+  const scene = new THREE.Scene();
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 1000);
+  camera.position.set(10, 9, 12);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.target.set(0, 0, 0);
+  controls.update();
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.7));
+  const light = new THREE.DirectionalLight(0xffffff, 2.4);
+  light.position.set(8, 14, 10);
+  scene.add(light);
+
+  const surfaceMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.55, metalness: 0.04 });
+  const wireMaterial = new THREE.MeshBasicMaterial({ color: 0x254b34, wireframe: true, transparent: true, opacity: 0.2, depthWrite: false });
+  let surface = new THREE.Mesh(new THREE.BufferGeometry(), surfaceMaterial);
+  let wireframe = new THREE.Mesh(surface.geometry, wireMaterial);
+  scene.add(surface, wireframe);
+  let axes = new THREE.AxesHelper(6);
+  scene.add(axes);
+  let grid = new THREE.GridHelper(10, 20, 0x9aad9e, 0xd7e1d7);
+  scene.add(grid);
+
+  function applyTheme() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    renderer.setClearColor(dark ? 0x101713 : 0xf7faf5, 1);
+    wireMaterial.color.set(dark ? 0xbfe4c9 : 0x254b34);
+    grid.material instanceof THREE.Material && grid.material.opacity !== undefined && grid.material.transparent !== undefined
+      ? (grid.material.opacity = dark ? 0.35 : 0.55)
+      : null;
+  }
+
+  function resetView() {
+    const xMax = Math.max(Math.abs(Number(xminInput.value)), Math.abs(Number(xmaxInput.value)), 1);
+    const yMax = Math.max(Math.abs(Number(yminInput.value)), Math.abs(Number(ymaxInput.value)), 1);
+    const distance = Math.max(xMax, yMax) * 2.2;
+    camera.position.set(distance, distance * 0.85, distance * 1.2);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  }
+
+  function rebuild() {
+    errorBox.hidden = true;
+    try {
+      const fn = parseExpression(exprInput.value);
+      const a = Number(aInput.value);
+      const xmin = Number(xminInput.value), xmax = Number(xmaxInput.value);
+      const ymin = Number(yminInput.value), ymax = Number(ymaxInput.value);
+      const samples = Math.max(12, Math.min(160, Number(samplesInput.value)));
+      if (![a, xmin, xmax, ymin, ymax, samples].every(Number.isFinite)) throw new Error('请把数值参数填完整');
+      if (xmin >= xmax || ymin >= ymax) throw new Error('范围最小值必须小于最大值');
+
+      const count = samples + 1;
+      const positions: number[] = [];
+      const colors: number[] = [];
+      const indices: number[] = [];
+      const zValues: number[] = [];
+      let zMin = Infinity, zMax = -Infinity;
+
+      for (let j = 0; j < count; j += 1) {
+        const y = ymin + (ymax - ymin) * j / samples;
+        for (let i = 0; i < count; i += 1) {
+          const x = xmin + (xmax - xmin) * i / samples;
+          const z = fn(x, y, a);
+          const safe = Number.isFinite(z);
+          const value = safe ? z : 0;
+          positions.push(x, value, y);
+          zValues.push(safe ? z : NaN);
+          if (safe) { zMin = Math.min(zMin, z); zMax = Math.max(zMax, z); }
+          colors.push(0, 0, 0);
+        }
+      }
+
+      if (!Number.isFinite(zMin) || !Number.isFinite(zMax)) throw new Error('函数没有产生有限值，请检查表达式或范围');
+      const span = zMax - zMin || 1;
+      for (let k = 0; k < zValues.length; k += 1) {
+        const color = colorFor((zValues[k] - zMin) / span);
+        colors[k * 3] = color.r; colors[k * 3 + 1] = color.g; colors[k * 3 + 2] = color.b;
+      }
+
+      for (let j = 0; j < samples; j += 1) {
+        for (let i = 0; i < samples; i += 1) {
+          const a0 = j * count + i, b0 = a0 + 1;
+          const c0 = a0 + count, d0 = c0 + 1;
+          if (![zValues[a0], zValues[b0], zValues[c0], zValues[d0]].every(Number.isFinite)) continue;
+          indices.push(a0, c0, b0, b0, c0, d0);
+        }
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      geometry.setIndex(indices);
+      geometry.computeVertexNormals();
+
+      const oldGeometry = surface.geometry;
+      surface.geometry = geometry;
+      wireframe.geometry = geometry;
+      oldGeometry.dispose();
+
+      scene.remove(grid, axes);
+      grid.geometry.dispose();
+      axes.geometry.dispose();
+      const size = Math.max(Math.abs(xmin), Math.abs(xmax), Math.abs(ymin), Math.abs(ymax)) * 2;
+      grid = new THREE.GridHelper(size, 20, 0x9aad9e, 0xd7e1d7);
+      axes = new THREE.AxesHelper(size * 0.6);
+      scene.add(grid, axes);
+      grid.visible = true;
+      axes.visible = axesInput.checked;
+      wireframe.visible = wireInput.checked;
+
+      readout.textContent = `z 范围：${zMin.toFixed(3)} ～ ${zMax.toFixed(3)}　·　三角面：${(indices.length / 3).toLocaleString()}　·　采样：${count}×${count}`;
+    } catch (error) {
+      errorBox.hidden = false;
+      errorBox.textContent = error instanceof Error ? error.message : String(error);
+      readout.textContent = '表达式有误，保留上一次成功绘制的曲面。';
+    }
+  }
+
+  const scheduleRebuild = () => window.requestAnimationFrame(rebuild);
+
+  aInput.addEventListener('input', () => { aOutput.textContent = Number(aInput.value).toFixed(1); scheduleRebuild(); });
+  samplesInput.addEventListener('input', () => { samplesOutput.textContent = samplesInput.value; });
+  samplesInput.addEventListener('change', scheduleRebuild);
+  renderButton.addEventListener('click', scheduleRebuild);
+  exprInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); scheduleRebuild(); } });
+  [xminInput, xmaxInput, yminInput, ymaxInput].forEach((input) => input.addEventListener('change', scheduleRebuild));
+  wireInput.addEventListener('change', () => { wireframe.visible = wireInput.checked; });
+  axesInput.addEventListener('change', () => { axes.visible = axesInput.checked; });
+  autoInput.addEventListener('change', () => { controls.autoRotate = autoInput.checked; });
+  resetButton.addEventListener('click', resetView);
+  fullscreenButton.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else stage.requestFullscreen?.();
+  });
+  document.querySelectorAll<HTMLButtonElement>('.preset').forEach((button) => {
+    button.addEventListener('click', () => {
+      exprInput.value = button.dataset.expr ?? exprInput.value;
+      if (button.dataset.a) { aInput.value = button.dataset.a; aOutput.textContent = Number(button.dataset.a).toFixed(1); }
+      scheduleRebuild();
+    });
+  });
+
+  const themeObserver = new MutationObserver(applyTheme);
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  const resize = () => {
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(stage);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
+  applyTheme();
+  resize();
+  resetView();
+  rebuild();
+  animate();
+</script>
