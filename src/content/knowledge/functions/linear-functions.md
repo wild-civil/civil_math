@@ -1,7 +1,7 @@
 ---
 title: 一次函数
 description: 从恒定变化率出发，讲透 y=kx+b 的定义、斜率与截距、五种方程形式的推导与互化、图像变换、单调性与零点，并打通方程、不等式、方程组、建模与线性近似。
-stages: [高中]
+stages: [初中, 高中]
 branches: [函数, 代数]
 level: 基础
 studyTime: 4–6 小时
@@ -38,6 +38,14 @@ recommendedReading:
     url: https://openstax.org/books/elementary-algebra-2e/pages/4-5-use-the-slope-intercept-form-of-an-equation-of-a-line
     note: 斜截式的读图、由斜率与截距作图，以及 k、b 变化时图像如何移动。
 ---
+
+:::definition[一次函数]
+
+形如 $y=kx+b$（$k,b$ 为常数，$k\ne0$）的函数叫**一次函数**；$k$ 是**斜率**，$b$ 是**纵截距**。它的图像是一条不竖直的直线，且任意两点给出的增量比恒定：$\frac{y_2-y_1}{x_2-x_1}=k$。
+
+**术语**：一次函数（linear function）、斜率（slope）、截距（intercept）、自变量（independent variable）、零点（zero / root）、仿射（affine）。
+
+:::
 
 ## 引子：为什么先研究一次函数
 
@@ -728,6 +736,16 @@ $$
 4. **线性回归**：真实数据带噪声，不再有恰好共线的两点。最小二乘要找的是"整体误差最小的 $k,b$"，可把本文的两点定线看作它在只有两个数据点时的退化情形；延伸阅读里的 [OpenStax 4.3](https://openstax.org/books/college-algebra-2e/pages/4-3-fitting-linear-models-to-data) 正是这条路的下一站。
 
 再往回看，`previousArticle` 是[函数与映射](/knowledge/functions/what-is-a-function/)：一次函数是第一个能完整算出定义域、值域、单射满射、复合与反函数的具体函数，前面那些抽象概念到这里第一次全部落地。
+
+:::tip[现实里的「匀速」，真的画出直线吗？]{fold}
+
+一次函数最常配的模型是匀速运动 $s=vt+s_0$：时间每多 1 小时，路程就多 $v$ 公里，图像是一条直线。可真实记录几乎从不落在一条直线上——起步、等红灯、减速，每一段的 $v$ 都不一样。
+
+于是有两种用法：把整段行程**近似**看成一次函数（用平均速度），或者把行程切成很多小段、每段各用一条直线去逼近。后一种想法一路走下去，就是后面的导数与积分：局部用直线代替曲线，再把这些小段累加。直线不是对现实的如实描摹，而是一个可以不断加细的近似起点。
+
+**想一想**：如果手机套餐是「每月 30 元含 20 GB，超出部分每 GB 收 2 元」，费用关于用量还是一次函数吗？在哪个范围内是、在哪个范围不是？
+
+:::
 
 ## 练习
 
