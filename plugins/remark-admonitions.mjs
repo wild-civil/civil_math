@@ -51,6 +51,9 @@ function parseLabel(raw) {
 
 function makeTitleNode(labelNode, meta) {
   const label = meta.displayLabel || (labelNode ? textOf(labelNode) : '') || meta.label || '';
+  const labelChildren = meta.labelAst && Array.isArray(meta.labelAst.children)
+    ? meta.labelAst.children
+    : [{ type: 'text', value: label }];
   return {
     type: 'paragraph',
     data: {
@@ -64,7 +67,7 @@ function makeTitleNode(labelNode, meta) {
     children: [
       { type: 'strong', children: [{ type: 'text', value: meta.icon }] },
       { type: 'text', value: ' ' },
-      { type: 'text', value: label },
+      ...labelChildren,
     ],
   };
 }
@@ -121,8 +124,10 @@ function transformDirective(node) {
 
   const children = [...(node.children || [])];
   if (children[0] && children[0].data && children[0].data.directiveLabel) {
-    const label = textOf(children.shift()).trim();
+    const labelNode = children.shift();
+    const label = textOf(labelNode).trim();
     if (label) meta.displayLabel = label;
+    meta.labelAst = labelNode;
   }
 
   return makeAdmonition(null, meta, transformChildren(children), node);

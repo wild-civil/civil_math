@@ -1,0 +1,241 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import InlineMath from '../../components/InlineMath.astro';
+---
+
+<ToolShell
+  title="概率分布参数滑块"
+  description="拖动参数观察正态分布、二项分布、泊松分布与指数分布的密度或质量函数如何变化。"
+  kicker="概率统计"
+  backHref="/knowledge/probability/random-variables/"
+  backLabel="回到随机变量"
+>
+  <div slot="intro">用同一张图比较参数对形状、中心、离散程度与尾部的影响。</div>
+
+  <div slot="controls">
+    <div class="panel-section">
+      <label for="dist-select">分布</label>
+      <select id="dist-select">
+        <option value="normal">正态分布 Normal</option>
+        <option value="binomial">二项分布 Binomial</option>
+        <option value="poisson">泊松分布 Poisson</option>
+        <option value="exponential">指数分布 Exponential</option>
+      </select>
+    </div>
+    <div class="panel-section" data-params="normal">
+      <div class="slider-row"><label for="dist-mu">均值 μ</label><output id="dist-mu-output">0.0</output></div>
+      <input id="dist-mu" type="range" min="-4" max="4" step="0.1" value="0" />
+    </div>
+    <div class="panel-section" data-params="normal">
+      <div class="slider-row"><label for="dist-sigma">标准差 σ</label><output id="dist-sigma-output">1.0</output></div>
+      <input id="dist-sigma" type="range" min="0.3" max="3" step="0.1" value="1" />
+    </div>
+    <div class="panel-section" data-params="binomial">
+      <div class="slider-row"><label for="dist-n">试验次数 n</label><output id="dist-n-output">12</output></div>
+      <input id="dist-n" type="range" min="1" max="40" step="1" value="12" />
+    </div>
+    <div class="panel-section" data-params="binomial">
+      <div class="slider-row"><label for="dist-p">成功概率 p</label><output id="dist-p-output">0.50</output></div>
+      <input id="dist-p" type="range" min="0.01" max="0.99" step="0.01" value="0.5" />
+    </div>
+    <div class="panel-section" data-params="poisson exponential">
+      <div class="slider-row"><label for="dist-lambda">率 λ</label><output id="dist-lambda-output">3.0</output></div>
+      <input id="dist-lambda" type="range" min="0.2" max="12" step="0.1" value="3" />
+    </div>
+    <div class="panel-section check-grid">
+      <label><input id="dist-mean-line" type="checkbox" checked /> 显示均值线</label>
+      <label><input id="dist-grid" type="checkbox" checked /> 显示网格</label>
+    </div>
+    <div class="panel-section action-row">
+      <button type="button" id="dist-reset" class="primary">恢复默认</button>
+      <button type="button" id="dist-fullscreen">全屏</button>
+    </div>
+    <div class="panel-section readout" id="dist-readout"></div>
+    <div class="panel-section error" id="dist-error" hidden></div>
+  </div>
+
+  <div slot="stage">
+    <canvas id="dist-canvas" aria-label="概率分布图"></canvas>
+    <div class="stage-badge">连续分布画密度曲线，离散分布画概率质量柱</div>
+    <div class="legend">
+      <span><i class="dot" style="background:#3976a3"></i>密度 / 概率</span>
+      <span><i class="dot" style="background:#d36d4a"></i>均值</span>
+    </div>
+  </div>
+
+  <div slot="note">
+    连续随机变量用 PDF 的**高度**表示密度，单点概率为零；离散随机变量用 PMF 柱高表示 <InlineMath tex={String.raw`P(X=k)`} />。两类图的纵轴含义不同，不能直接混比。
+  </div>
+</ToolShell>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('#tool-stage')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('#dist-canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const select = document.querySelector<HTMLSelectElement>('#dist-select')!;
+  const muInput = document.querySelector<HTMLInputElement>('#dist-mu')!;
+  const sigmaInput = document.querySelector<HTMLInputElement>('#dist-sigma')!;
+  const nInput = document.querySelector<HTMLInputElement>('#dist-n')!;
+  const pInput = document.querySelector<HTMLInputElement>('#dist-p')!;
+  const lambdaInput = document.querySelector<HTMLInputElement>('#dist-lambda')!;
+  const meanLineInput = document.querySelector<HTMLInputElement>('#dist-mean-line')!;
+  const gridInput = document.querySelector<HTMLInputElement>('#dist-grid')!;
+  const readout = document.querySelector<HTMLElement>('#dist-readout')!;
+  const errorBox = document.querySelector<HTMLElement>('#dist-error')!;
+
+  function logFactorial(k: number) {
+    let sum = 0;
+    for (let i = 2; i <= k; i += 1) sum += Math.log(i);
+    return sum;
+  }
+
+  function binomialPmf(k: number, n: number, p: number) {
+    if (k < 0 || k > n) return 0;
+    const logChoose = logFactorial(n) - logFactorial(k) - logFactorial(n - k);
+    return Math.exp(logChoose + k * Math.log(p) + (n - k) * Math.log(1 - p));
+  }
+
+  function poissonPmf(k: number, lambda: number) {
+    return Math.exp(-lambda + k * Math.log(lambda) - logFactorial(k));
+  }
+
+  function normalPdf(x: number, mu: number, sigma: number) {
+    return Math.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * Math.sqrt(2 * Math.PI));
+  }
+
+  function exponentialPdf(x: number, lambda: number) {
+    return x < 0 ? 0 : lambda * Math.exp(-lambda * x);
+  }
+
+  function draw() {
+    errorBox.hidden = true;
+    const width = stage.clientWidth, height = stage.clientHeight;
+    if (!width || !height) return;
+    const dpr = Math.min(window.devicePixelRatio, 2);
+    canvas.width = width * dpr; canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const textColor = dark ? '#b8c9bc' : '#506257';
+    const gridColor = dark ? '#26362b' : '#e1e9df';
+    const barColor = dark ? '#7db3d5' : '#3976a3';
+    const meanColor = dark ? '#e39475' : '#d36d4a';
+    ctx.fillStyle = dark ? '#101713' : '#f7faf5';
+    ctx.fillRect(0, 0, width, height);
+
+    const kind = select.value;
+    const mu = Number(muInput.value), sigma = Number(sigmaInput.value);
+    const n = Number(nInput.value), p = Number(pInput.value), lambda = Number(lambdaInput.value);
+    document.querySelector<HTMLOutputElement>('#dist-mu-output')!.textContent = mu.toFixed(1);
+    document.querySelector<HTMLOutputElement>('#dist-sigma-output')!.textContent = sigma.toFixed(1);
+    document.querySelector<HTMLOutputElement>('#dist-n-output')!.textContent = String(n);
+    document.querySelector<HTMLOutputElement>('#dist-p-output')!.textContent = p.toFixed(2);
+    document.querySelector<HTMLOutputElement>('#dist-lambda-output')!.textContent = lambda.toFixed(1);
+
+    let xmin = 0, xmax = 1, ymax = 1, mean = 0, variance = 0, formula = '', discrete = false;
+    let values: Array<{ x: number; y: number }> = [];
+    if (kind === 'normal') {
+      xmin = mu - 4.5 * sigma; xmax = mu + 4.5 * sigma;
+      mean = mu; variance = sigma * sigma; formula = 'X ~ N(μ, σ²)；f(x) = exp(−(x−μ)²/(2σ²)) / (σ√(2π))';
+      for (let i = 0; i <= 400; i += 1) {
+        const x = xmin + (xmax - xmin) * i / 400;
+        values.push({ x, y: normalPdf(x, mu, sigma) });
+      }
+    } else if (kind === 'binomial') {
+      discrete = true; xmin = -0.5; xmax = n + 0.5;
+      mean = n * p; variance = n * p * (1 - p); formula = 'X ~ Bin(n, p)；P(X=k) = C(n,k) p^k (1−p)^(n−k)';
+      for (let k = 0; k <= n; k += 1) values.push({ x: k, y: binomialPmf(k, n, p) });
+    } else if (kind === 'poisson') {
+      discrete = true; xmin = -0.5; xmax = Math.ceil(lambda + 5 * Math.sqrt(lambda) + 4);
+      mean = lambda; variance = lambda; formula = 'X ~ Pois(λ)；P(X=k) = e^(−λ) λ^k / k!';
+      for (let k = 0; k <= xmax; k += 1) values.push({ x: k, y: poissonPmf(k, lambda) });
+    } else {
+      xmin = 0; xmax = Math.max(6, 6 / lambda);
+      mean = 1 / lambda; variance = 1 / (lambda * lambda); formula = 'X ~ Exp(λ)；f(x) = λ e^(−λx), x ≥ 0';
+      for (let i = 0; i <= 400; i += 1) {
+        const x = xmin + (xmax - xmin) * i / 400;
+        values.push({ x, y: exponentialPdf(x, lambda) });
+      }
+    }
+    ymax = Math.max(...values.map((item) => item.y), 1e-6) * 1.18;
+
+    const left = 58, right = 20, top = 24, bottom = 42;
+    const plotW = width - left - right, plotH = height - top - bottom;
+    const sx = (x: number) => left + (x - xmin) / (xmax - xmin) * plotW;
+    const sy = (y: number) => top + plotH - y / ymax * plotH;
+
+    if (gridInput.checked) {
+      ctx.strokeStyle = gridColor; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i <= 8; i += 1) {
+        const y = top + plotH * i / 8;
+        ctx.moveTo(left, y); ctx.lineTo(left + plotW, y);
+      }
+      ctx.stroke();
+    }
+    ctx.strokeStyle = dark ? '#6f8a77' : '#8fa695'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(left, top + plotH); ctx.lineTo(left + plotW, top + plotH); ctx.stroke();
+
+    ctx.fillStyle = textColor; ctx.font = '11px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i += 1) {
+      const value = ymax * i / 4;
+      ctx.fillText(value.toFixed(2), left - 8, sy(value) + 4);
+    }
+    ctx.textAlign = 'center';
+    for (let i = 0; i <= 5; i += 1) {
+      const value = xmin + (xmax - xmin) * i / 5;
+      ctx.fillText(discrete ? Math.round(value).toString() : value.toFixed(1), sx(value), top + plotH + 18);
+    }
+
+    if (discrete) {
+      const barWidth = Math.max(2, plotW / Math.max(values.length, 1) * 0.65);
+      for (const item of values) {
+        const px = sx(item.x), py = sy(item.y);
+        ctx.fillStyle = barColor;
+        ctx.fillRect(px - barWidth / 2, py, barWidth, top + plotH - py);
+      }
+    } else {
+      ctx.strokeStyle = barColor; ctx.lineWidth = 2.4; ctx.beginPath();
+      values.forEach((item, index) => {
+        const px = sx(item.x), py = sy(item.y);
+        if (index === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.lineTo(sx(values[values.length - 1].x), top + plotH);
+      ctx.lineTo(sx(values[0].x), top + plotH);
+      ctx.closePath();
+      ctx.fillStyle = dark ? '#3976a333' : '#3976a322';
+      ctx.fill();
+    }
+
+    if (meanLineInput.checked && mean >= xmin && mean <= xmax) {
+      ctx.strokeStyle = meanColor; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(sx(mean), top); ctx.lineTo(sx(mean), top + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = meanColor; ctx.textAlign = 'left';
+      ctx.fillText(`均值 ${mean.toFixed(2)}`, Math.min(width - 90, sx(mean) + 6), top + 14);
+    }
+
+    readout.textContent = `${formula}；当前 E[X] = ${mean.toFixed(3)}，Var(X) = ${variance.toFixed(3)}。`;
+  }
+
+  const scheduleDraw = () => requestAnimationFrame(draw);
+  const syncParams = () => {
+    const kind = select.value;
+    document.querySelectorAll<HTMLElement>('[data-params]').forEach((section) => {
+      section.hidden = !(section.dataset.params ?? '').split(' ').includes(kind);
+    });
+    scheduleDraw();
+  };
+  [select,muInput,sigmaInput,nInput,pInput,lambdaInput,meanLineInput,gridInput].forEach((input) => input.addEventListener('input', syncParams));
+  [select,meanLineInput,gridInput].forEach((input) => input.addEventListener('change', syncParams));
+  document.querySelector<HTMLButtonElement>('#dist-reset')!.addEventListener('click', () => {
+    select.value = 'normal'; muInput.value = '0'; sigmaInput.value = '1'; nInput.value = '12'; pInput.value = '0.5'; lambdaInput.value = '3'; syncParams();
+  });
+  document.querySelector<HTMLButtonElement>('#dist-fullscreen')!.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen?.();
+  });
+  new MutationObserver(scheduleDraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new ResizeObserver(scheduleDraw).observe(stage);
+  syncParams();
+</script>

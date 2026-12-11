@@ -327,3 +327,41 @@ GeoGebra = 外部现成教学 material，数学对象直观
 
 页面里的静态数学标注通过 `src/components/InlineMath.astro` 在服务端用 KaTeX 渲染。
 动态读数仍用普通数学符号，避免滑块拖动时反复排版公式。
+
+---
+
+## 十四、P1 可视化补强（2026-12-08）
+
+新增工具页：
+
+```text
+/tools/ode-direction-field/
+/tools/vector-combination-3d/
+/tools/complex-transform/
+/tools/distribution-slider/
+```
+
+并在圆锥截面 3D 实验室里增加：
+
+- Dandelin 双球；
+- 焦点与准线；
+- 截平面坐标中的标准方程联动；
+- 上锥/下锥分别显示；
+- 负角 β、负平面位置 d、φ 对称旋转。
+
+对应文章已加入工具入口：
+
+- 常微分方程与数值方法 → 方向场与积分曲线；
+- 向量与线性组合 → 向量线性组合 3D；
+- 复数 → 复平面变换动画；
+- 随机变量 → 分布参数滑块；
+- 圆锥曲线 → 本地互动版（Dandelin / 焦点准线 / 标准方程）。
+
+共享基础设施：
+
+- `src/components/ToolShell.astro`：统一工具页布局、控件样式、暗色模式；
+- `src/scripts/math-expression.ts`：共享表达式解析器；
+- `src/components/InlineMath.astro`：Astro 页面静态数学标注；
+- `src/data/glossary.ts`：术语中英对照；
+- `src/components/GlossaryTable.astro`：术语表；
+- `npm run check:terms`：写作时术语译名提示。

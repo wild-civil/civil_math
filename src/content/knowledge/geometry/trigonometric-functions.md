@@ -13,17 +13,17 @@ order: 31
 status: ready
 references:
   - title: "OpenStax, Algebra and Trigonometry 2e, 5.2 Unit Circle: Sine and Cosine Functions"
-    url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/5-2-unit-circle-sine-and-cosine-functions
+    url: https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions
     note: 单位圆定义与基本恒等式的入门讲解。
   - title: OpenStax, Algebra and Trigonometry 2e, 7.2 Sum and Difference Identities
-    url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-sum-and-difference-identities
+    url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/9-2-sum-and-difference-identities
     note: 和差公式、倍角与半角公式的系统推导。
   - title: OpenStax, Algebra and Trigonometry 2e
     url: https://openstax.org/books/algebra-and-trigonometry-2e
     note: 全书目录，可继续查阅解三角形与反三角函数章节。
 recommendedReading:
   - title: OpenStax, Algebra and Trigonometry 2e, 5.3 The Other Trigonometric Functions
-    url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/5-3-the-other-trigonometric-functions
+    url: https://openstax.org/books/precalculus-2e/pages/5-3-the-other-trigonometric-functions
     note: 正切、余割、正割与余切的定义和图像，作为六函数记号的延伸。
 
 ---

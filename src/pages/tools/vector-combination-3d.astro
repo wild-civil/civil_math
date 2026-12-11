@@ -1,0 +1,249 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import InlineMath from '../../components/InlineMath.astro';
+---
+
+<ToolShell
+  title="向量线性组合 3D"
+  description="在三维空间里观察两个向量张成的平面，以及 a·u+b·v 如何随系数变化。"
+  kicker="线性代数"
+  backHref="/knowledge/linear-algebra/vectors-and-linear-combinations/"
+  backLabel="回到向量与线性组合"
+>
+  <div slot="intro">拖动向量端点或调整系数，观察 <InlineMath tex={String.raw`\mathbf w=a\mathbf u+b\mathbf v`} /> 的位置。</div>
+
+  <div slot="controls">
+    <div class="panel-section">
+      <label>预设</label>
+      <div class="preset-grid">
+        <button type="button" class="preset" data-ux="1" data-uy="0" data-uz="0" data-vx="0" data-vy="1" data-vz="0">标准基</button>
+        <button type="button" class="preset" data-ux="1" data-uy="1" data-uz="0" data-vx="0" data-vy="1" data-vz="1">斜平面</button>
+        <button type="button" class="preset" data-ux="1" data-uy="0" data-uz="0" data-vx="2" data-vy="0" data-vz="0">共线</button>
+        <button type="button" class="preset" data-ux="0" data-uy="1" data-uz="0" data-vx="0" data-vy="0" data-vz="1">坐标平面</button>
+      </div>
+    </div>
+    <div class="panel-section">
+      <label>向量 u</label>
+      <div class="triple-grid">
+        <input id="ux" type="number" step="0.5" value="1" aria-label="u 的 x 分量" />
+        <input id="uy" type="number" step="0.5" value="0" aria-label="u 的 y 分量" />
+        <input id="uz" type="number" step="0.5" value="0" aria-label="u 的 z 分量" />
+      </div>
+      <label>向量 v</label>
+      <div class="triple-grid">
+        <input id="vx" type="number" step="0.5" value="0" aria-label="v 的 x 分量" />
+        <input id="vy" type="number" step="0.5" value="1" aria-label="v 的 y 分量" />
+        <input id="vz" type="number" step="0.5" value="0" aria-label="v 的 z 分量" />
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="slider-row"><label for="coef-a">系数 a</label><output id="coef-a-output">1.5</output></div>
+      <input id="coef-a" type="range" min="-3" max="3" step="0.1" value="1.5" />
+    </div>
+    <div class="panel-section">
+      <div class="slider-row"><label for="coef-b">系数 b</label><output id="coef-b-output">0.8</output></div>
+      <input id="coef-b" type="range" min="-3" max="3" step="0.1" value="0.8" />
+    </div>
+    <div class="panel-section check-grid">
+      <label><input id="show-plane" type="checkbox" checked /> 显示张成平面</label>
+      <label><input id="show-lattice" type="checkbox" checked /> 显示组合网格</label>
+      <label><input id="show-components" type="checkbox" checked /> 显示分量箭头</label>
+      <label><input id="auto-rotate" type="checkbox" /> 自动旋转</label>
+    </div>
+    <div class="panel-section action-row">
+      <button type="button" id="vector-reset" class="primary">重置视角</button>
+      <button type="button" id="vector-fullscreen">全屏</button>
+    </div>
+    <div class="panel-section readout" id="vector-readout"></div>
+  </div>
+
+  <div slot="stage">
+    <canvas id="vector-canvas" aria-label="三维向量线性组合"></canvas>
+    <div class="stage-badge">拖动旋转 · 滚轮缩放 · 右键平移</div>
+    <div class="legend">
+      <span><i class="dot" style="background:#2f7d53"></i>u</span>
+      <span><i class="dot" style="background:#3976a3"></i>v</span>
+      <span><i class="dot" style="background:#d36d4a"></i>a·u+b·v</span>
+    </div>
+  </div>
+
+  <div slot="note">
+    当 u 与 v 共线时，它们张成的是一条直线而不是平面；当二者线性无关时，所有 <InlineMath tex={String.raw`a\mathbf u+b\mathbf v`} /> 会铺满一个平面。
+  </div>
+</ToolShell>
+
+<style is:global>
+  .triple-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+  .triple-grid input{text-align:center}
+</style>
+
+<script>
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+  const stage = document.querySelector<HTMLElement>('#tool-stage')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('#vector-canvas')!;
+  const readVector = (prefix: string) => new THREE.Vector3(
+    Number((document.querySelector<HTMLInputElement>(`#${prefix}x`)!).value),
+    Number((document.querySelector<HTMLInputElement>(`#${prefix}y`)!).value),
+    Number((document.querySelector<HTMLInputElement>(`#${prefix}z`)!).value),
+  );
+  const aInput = document.querySelector<HTMLInputElement>('#coef-a')!;
+  const bInput = document.querySelector<HTMLInputElement>('#coef-b')!;
+  const aOutput = document.querySelector<HTMLOutputElement>('#coef-a-output')!;
+  const bOutput = document.querySelector<HTMLOutputElement>('#coef-b-output')!;
+  const planeInput = document.querySelector<HTMLInputElement>('#show-plane')!;
+  const latticeInput = document.querySelector<HTMLInputElement>('#show-lattice')!;
+  const componentsInput = document.querySelector<HTMLInputElement>('#show-components')!;
+  const autoInput = document.querySelector<HTMLInputElement>('#auto-rotate')!;
+  const readout = document.querySelector<HTMLElement>('#vector-readout')!;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 1000);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.target.set(0, 0, 0);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+  const light = new THREE.DirectionalLight(0xffffff, 2.1);
+  light.position.set(6, 10, 8);
+  scene.add(light);
+
+  const axes = new THREE.AxesHelper(5);
+  const grid = new THREE.GridHelper(10, 20, 0x9aad9e, 0xd7e1d7);
+  scene.add(axes, grid);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const planeMaterial = new THREE.MeshBasicMaterial({ color: 0x6da884, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false });
+  const latticeMaterial = new THREE.LineBasicMaterial({ color: 0x8fb59b, transparent: true, opacity: 0.55 });
+
+  function clearGroup() {
+    for (const child of [...group.children]) {
+      group.remove(child);
+      const withGeometry = child as THREE.Mesh | THREE.Line;
+      if (withGeometry.geometry) withGeometry.geometry.dispose();
+    }
+  }
+
+  function arrow(vector: THREE.Vector3, color: number, thin = false) {
+    const length = vector.length();
+    if (!Number.isFinite(length) || length < 1e-6) return null;
+    const helper = new THREE.ArrowHelper(vector.clone().normalize(), new THREE.Vector3(), length, color, length * 0.13, length * 0.07);
+    (helper.line.material as THREE.LineBasicMaterial).linewidth = thin ? 1 : 2;
+    return helper;
+  }
+
+  function update() {
+    const u = readVector('u'), v = readVector('v');
+    const a = Number(aInput.value), b = Number(bInput.value);
+    aOutput.textContent = a.toFixed(1); bOutput.textContent = b.toFixed(1);
+    if (![u.x,u.y,u.z,v.x,v.y,v.z,a,b].every(Number.isFinite)) return;
+    const au = u.clone().multiplyScalar(a), bv = v.clone().multiplyScalar(b), w = au.clone().add(bv);
+    clearGroup();
+
+    if (planeInput.checked) {
+      const cross = new THREE.Vector3().crossVectors(u, v);
+      if (cross.lengthSq() > 1e-6) {
+        const p1 = u.clone().multiplyScalar(2.5).add(v.clone().multiplyScalar(2.5));
+        const p2 = u.clone().multiplyScalar(-2.5).add(v.clone().multiplyScalar(2.5));
+        const p3 = u.clone().multiplyScalar(-2.5).add(v.clone().multiplyScalar(-2.5));
+        const p4 = u.clone().multiplyScalar(2.5).add(v.clone().multiplyScalar(-2.5));
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute([
+          ...p1.toArray(), ...p2.toArray(), ...p3.toArray(),
+          ...p1.toArray(), ...p3.toArray(), ...p4.toArray(),
+        ], 3));
+        geometry.computeVertexNormals();
+        group.add(new THREE.Mesh(geometry, planeMaterial));
+      }
+    }
+
+    if (latticeInput.checked) {
+      const points: number[] = [];
+      const span = 2.5;
+      for (let i = -2; i <= 2; i += 1) {
+        const s = i * span / 2;
+        const start1 = u.clone().multiplyScalar(s).add(v.clone().multiplyScalar(-span));
+        const end1 = u.clone().multiplyScalar(s).add(v.clone().multiplyScalar(span));
+        const start2 = u.clone().multiplyScalar(-span).add(v.clone().multiplyScalar(s));
+        const end2 = u.clone().multiplyScalar(span).add(v.clone().multiplyScalar(s));
+        points.push(...start1.toArray(), ...end1.toArray(), ...start2.toArray(), ...end2.toArray());
+      }
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+      group.add(new THREE.LineSegments(geometry, latticeMaterial));
+    }
+
+    const mainArrows = [arrow(u, 0x2f7d53), arrow(v, 0x3976a3), arrow(w, 0xd36d4a)].filter(Boolean) as THREE.ArrowHelper[];
+    mainArrows.forEach((item) => group.add(item));
+    if (componentsInput.checked) {
+      const componentArrows = [arrow(au, 0x8fbd9b, true), arrow(bv, 0x8fb4cf, true)].filter(Boolean) as THREE.ArrowHelper[];
+      componentArrows.forEach((item) => group.add(item));
+      const connectors: number[] = [];
+      if (au.lengthSq() > 1e-6) connectors.push(...au.toArray(), ...w.toArray());
+      const connectorGeometry = new THREE.BufferGeometry();
+      connectorGeometry.setAttribute('position', new THREE.Float32BufferAttribute(connectors, 3));
+      const connector = new THREE.LineSegments(connectorGeometry, new THREE.LineDashedMaterial({ color: 0x8fb4cf, dashSize: 0.15, gapSize: 0.08 }));
+      connector.computeLineDistances();
+      group.add(connector);
+    }
+
+    const cross = new THREE.Vector3().crossVectors(u, v);
+    readout.textContent = `u = (${u.toArray().map((n) => n.toFixed(1)).join(', ')})，v = (${v.toArray().map((n) => n.toFixed(1)).join(', ')})；w = (${w.toArray().map((n) => n.toFixed(2)).join(', ')})；${cross.lengthSq() < 1e-6 ? 'u 与 v 共线' : 'u 与 v 线性无关，张成一个平面'}。`;
+  }
+
+  function styleScene() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    renderer.setClearColor(dark ? 0x101713 : 0xf7faf5, 1);
+    grid.material instanceof THREE.Material && grid.visible !== undefined ? grid.visible = true : null;
+  }
+
+  function resetView() {
+    camera.position.set(7, 6, 9);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  }
+
+  const resize = () => {
+    const width = stage.clientWidth, height = stage.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  };
+
+  ['ux','uy','uz','vx','vy','vz'].forEach((id) => document.querySelector<HTMLInputElement>(`#${id}`)!.addEventListener('input', () => requestAnimationFrame(update)));
+  [aInput,bInput].forEach((input) => input.addEventListener('input', () => requestAnimationFrame(update)));
+  [planeInput,latticeInput,componentsInput].forEach((input) => input.addEventListener('change', () => requestAnimationFrame(update)));
+  autoInput.addEventListener('change', () => { controls.autoRotate = autoInput.checked; });
+  document.querySelectorAll<HTMLButtonElement>('.preset').forEach((button) => button.addEventListener('click', () => {
+    for (const id of ['ux','uy','uz','vx','vy','vz']) {
+      const value = button.dataset[id];
+      if (value !== undefined) (document.querySelector<HTMLInputElement>(`#${id}`)!).value = value;
+    }
+    requestAnimationFrame(update);
+  }));
+  document.querySelector<HTMLButtonElement>('#vector-reset')!.addEventListener('click', resetView);
+  document.querySelector<HTMLButtonElement>('#vector-fullscreen')!.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen?.();
+  });
+  new MutationObserver(() => requestAnimationFrame(styleScene)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new ResizeObserver(resize).observe(stage);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
+  styleScene();
+  resize();
+  resetView();
+  update();
+  animate();
+</script>

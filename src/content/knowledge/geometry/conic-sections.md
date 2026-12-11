@@ -89,6 +89,12 @@ recommendedReading:
 
 <figure><img src="/images/geometry/conic-sections-formula-overview.svg" alt="四类圆锥曲线概览：圆、椭圆、双曲线、抛物线的标准方程、焦点、准线、渐近线与离心率。"/><figcaption>四类曲线的公式总览：圆是椭圆特例；椭圆与双曲线围绕两个焦点，抛物线围绕一个焦点与一条准线。</figcaption></figure>
 
+:::tip[本地互动版]
+
+本站的[圆锥截面 3D 实验室](/tools/conic-sections-3d/)可调 $\alpha$、$\beta$、平面位置、绕轴旋转，并观察 Dandelin 双球、焦点/准线与标准方程联动。
+
+:::
+
 **交互演示：GeoGebra 平面截圆锥**
 
 <figure class="geogebra-embed"><iframe src="https://www.geogebra.org/m/nnzgb3qr?embed" title="GeoGebra：平面截圆锥面" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption>可拖动截平面，观察圆、椭圆、抛物线与双曲线如何随截面角度变化。若 iframe 未加载，可用<a href="https://www.geogebra.org/m/nnzgb3qr" target="_blank" rel="noreferrer">新标签页打开</a>。本站也做了自己的<a href="/tools/conic-sections-3d/">圆锥截面 3D 实验室</a>：可以调 $\alpha$、$\beta$、平面位置与旋转角，实时看到截线分类和离心率；另有<a href="/tools/function-lab/">函数实验室</a>支持 2D 多函数与 3D 一般曲面。</figcaption></figure>

@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { curriculum } from '../../data/curriculum';
+import { glossary } from '../../data/glossary';
+import GlossaryTable from '../../components/GlossaryTable.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked');
@@ -26,6 +28,10 @@ const stageLinks = entry.data.stages.map((stage) => {
 });
 const branchLinks = entry.data.branches.map((branch) => ({ label: branch, href: `/branches/#${encodeURIComponent(branch)}` }));
 const tocHeadings = headings.filter((heading) => heading.depth <= 3);
+const termHints = [...new Set(glossary.filter((item) => {
+  const needles = [item.zh, ...(item.aliases ?? [])];
+  return needles.some((needle) => needle && entry.body?.includes(needle));
+}).map((item) => `${item.zh} → ${item.en}`))].slice(0, 12);
 const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[number]; subsections: typeof tocHeadings }>>((groups, heading) => {
   if (heading.depth === 2) {
     groups.push({ section: heading, subsections: [] });
@@ -49,6 +55,7 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
     <h1>{entry.data.title}</h1>
     <p class="intro">{entry.data.description}</p>
     {entry.data.prerequisites.length > 0 && <p class="meta">读这篇前，建议熟悉：{entry.data.prerequisites.join('、')}</p>}
+    {termHints.length > 0 && <details class="term-hints"><summary>本文术语中英对照（自动提示）</summary><div class="term-hints-list">{termHints.map((hint) => <span>{hint}</span>)}</div></details>}
 
     <div class="reading-toolbar" aria-label="阅读设置">
       {tocHeadings.length > 1 && <button class="toc-toggle" type="button" data-toc-toggle aria-controls="article-toc" aria-expanded="false"><span aria-hidden="true">☰</span> 目录</button>}
@@ -78,7 +85,7 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
         </ol>
       </nav>}
 
-      <div class="prose"><Content /></div>
+      <div class="prose"><Content />{entry.id === 'foundations/classification-terms' && <GlossaryTable compact={false} id="classification-glossary" />}</div>
 
       <aside class="article-context" aria-label="学段与分支导航">
         {learningPath ? <>

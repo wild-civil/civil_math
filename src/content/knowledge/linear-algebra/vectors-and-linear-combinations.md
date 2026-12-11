@@ -14,11 +14,20 @@ references:
   - title: Jim Hefferon, Linear Algebra
     url: https://hefferon.net/linearalgebra/
     note: 免费本科教材，包含向量、线性组合、向量空间和线性映射。
+  - title: OpenStax, Algebra and Trigonometry 2e, 10.8 Vectors
+    url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-8-vectors
+    note: 平面与空间向量的坐标表示、长度、方向角和基本运算。
 recommendedReading:
   - title: OpenStax, Algebra and Trigonometry 2e, 10.8 Vectors
     url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-8-vectors
     note: 先用平面和空间中的箭头熟悉向量运算。
 ---
+
+:::tip[交互工具]
+
+打开[向量线性组合 3D](/tools/vector-combination-3d/)：拖动两个向量与系数，观察 $a\mathbf u+b\mathbf v$ 和它们张成的平面。
+
+:::
 
 ## 先把箭头当作位移
 

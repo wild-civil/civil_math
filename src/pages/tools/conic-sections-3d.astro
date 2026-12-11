@@ -62,6 +62,8 @@ const scenarios = [
           <label><input id="plane-input" type="checkbox" checked /> 显示截平面</label>
           <label><input id="curve-input" type="checkbox" checked /> 显示截线</label>
           <label><input id="axes-input" type="checkbox" checked /> 显示坐标轴</label>
+          <label><input id="dandelin-input" type="checkbox" checked /> 显示 Dandelin 球</label>
+          <label><input id="focus-input" type="checkbox" checked /> 显示焦点与准线</label>
           <label><input id="auto-input" type="checkbox" /> 自动旋转</label>
         </div>
 
@@ -80,6 +82,7 @@ const scenarios = [
         </div>
 
         <div class="panel-section status" id="status" aria-live="polite"></div>
+        <div class="panel-section equation" id="equation" aria-live="polite"></div>
         <div class="panel-section readout" id="readout"></div>
         <div class="panel-section error" id="error-box" hidden></div>
       </aside>
@@ -91,6 +94,9 @@ const scenarios = [
           <span><i class="dot dot-cone"></i>圆锥面</span>
           <span><i class="dot dot-plane"></i>截平面</span>
           <span><i class="dot dot-curve"></i>截线</span>
+          <span><i class="dot dot-dandelin"></i>Dandelin 球</span>
+          <span><i class="dot dot-focus"></i>焦点</span>
+          <span><i class="dot dot-directrix"></i>准线</span>
         </div>
       </div>
     </div>
@@ -125,6 +131,7 @@ const scenarios = [
   .status[data-kind="hyperbola"]{background:#f3edfa;color:#68408e}
   .status[data-kind="circle"]{background:#e9f1fa;color:#285985}
   .readout{font-size:12px;color:var(--muted);line-height:1.7}
+  .equation{padding:10px;border-radius:8px;background:#f1f6ef;color:#314b3a;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.8}
   .error{padding:10px;border:1px solid #e6a3a3;border-radius:7px;background:#fff3f3;color:#9d2b2b;font-size:12px;line-height:1.6}
   .lab-stage{position:relative;min-height:calc(100vh - 180px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f7faf5;box-shadow:0 6px 20px #23352f08}
   #scene-canvas{display:block;width:100%;height:100%;min-height:calc(100vh - 182px)}
@@ -133,7 +140,7 @@ const scenarios = [
   .legend{right:12px;bottom:12px;display:flex;gap:12px}
   .legend span{display:flex;align-items:center;gap:5px}
   .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-  .dot-cone{background:#91a7a0}.dot-plane{background:#4da3d8}.dot-curve{background:#2f7d53}
+  .dot-cone{background:#91a7a0}.dot-plane{background:#4da3d8}.dot-curve{background:#2f7d53}.dot-dandelin{background:#d6ad42}.dot-focus{background:#d36d4a}.dot-directrix{background:#8b5cc4}
   html[data-theme="dark"] .lab-panel,html[data-theme="dark"] .stage-badge,html[data-theme="dark"] .legend{background:#182019;border-color:var(--line);color:#d9e2db}
   html[data-theme="dark"] .lab-stage{background:#101713;border-color:var(--line)}
   html[data-theme="dark"] .preset,html[data-theme="dark"] #reset-button,html[data-theme="dark"] #fullscreen-button{background:#121a14;border-color:var(--line);color:#e6ece6}
@@ -141,6 +148,7 @@ const scenarios = [
   html[data-theme="dark"] .status[data-kind="parabola"]{background:#3b2c16;color:#ffd79a}
   html[data-theme="dark"] .status[data-kind="hyperbola"]{background:#30243f;color:#dfc6f5}
   html[data-theme="dark"] .status[data-kind="circle"]{background:#1e3040;color:#bcdcf5}
+  html[data-theme="dark"] .equation{background:#223027;color:#d9e2db}
   @media(max-width:900px){.conic-page{padding:26px 14px 44px}.conic-layout{grid-template-columns:1fr}.lab-panel{max-height:none;order:2}.lab-stage{order:1;min-height:58vh}#scene-canvas{min-height:58vh}.lab-header{align-items:flex-start;flex-direction:column}.lab-header h1{font-size:30px}.legend{display:none}}
 </style>
 
@@ -161,10 +169,13 @@ const scenarios = [
   const planeInput = document.querySelector<HTMLInputElement>('#plane-input')!;
   const curveInput = document.querySelector<HTMLInputElement>('#curve-input')!;
   const axesInput = document.querySelector<HTMLInputElement>('#axes-input')!;
+  const dandelinInput = document.querySelector<HTMLInputElement>('#dandelin-input')!;
+  const focusInput = document.querySelector<HTMLInputElement>('#focus-input')!;
   const autoInput = document.querySelector<HTMLInputElement>('#auto-input')!;
   const resetButton = document.querySelector<HTMLButtonElement>('#reset-button')!;
   const fullscreenButton = document.querySelector<HTMLButtonElement>('#fullscreen-button')!;
   const statusEl = document.querySelector<HTMLElement>('#status')!;
+  const equationEl = document.querySelector<HTMLElement>('#equation')!;
   const readout = document.querySelector<HTMLElement>('#readout')!;
   const errorBox = document.querySelector<HTMLElement>('#error-box')!;
   const stage = document.querySelector<HTMLElement>('#lab-stage')!;
@@ -206,10 +217,17 @@ const scenarios = [
   let curveMeshes: THREE.Mesh[] = [];
   let curveMaterials: THREE.MeshStandardMaterial[] = [];
   let axes: THREE.AxesHelper | null = null;
+  let dandelinMeshes: THREE.Mesh[] = [];
+  let focusMeshes: THREE.Mesh[] = [];
+  let directrixLines: THREE.Line[] = [];
   let intersectionInfo = { upper: 0, lower: 0, minY: 0, maxY: 0, segments: 0 };
 
   const radians = (deg: number) => deg * Math.PI / 180;
   const coneHeight = 8.5;
+  const dandelinMaterial = new THREE.MeshPhysicalMaterial({ color: 0xe0bd5a, transparent: true, opacity: 0.22, roughness: 0.35, metalness: 0.05, depthWrite: false });
+  const dandelinWireMaterial = new THREE.MeshBasicMaterial({ color: 0xd6ad42, wireframe: true, transparent: true, opacity: 0.3, depthWrite: false });
+  const focusMaterial = new THREE.MeshStandardMaterial({ color: 0xd36d4a, emissive: 0x7a2b18, roughness: 0.3 });
+  const directrixMaterial = new THREE.LineDashedMaterial({ color: 0x8b5cc4, dashSize: 0.32, gapSize: 0.18, transparent: true, opacity: 0.85 });
 
   function clearGroup() {
     for (const child of [...root.children]) {
@@ -218,6 +236,9 @@ const scenarios = [
       if (mesh.geometry) mesh.geometry.dispose();
     }
     curveMeshes = [];
+    dandelinMeshes = [];
+    focusMeshes = [];
+    directrixLines = [];
     curveMaterials.forEach((material) => material.dispose());
     curveMaterials = [];
   }
@@ -229,6 +250,8 @@ const scenarios = [
     planeMaterial.color.set(dark ? 0x4da3d8 : 0x4da3d8);
     curveMaterial.color.set(dark ? 0x8bd6a7 : 0x2f7d53);
     curveMaterial.emissive.set(dark ? 0x245739 : 0x143a26);
+    dandelinMaterial.color.set(dark ? 0xe8c66b : 0xe0bd5a);
+    focusMaterial.color.set(dark ? 0xf09a72 : 0xd36d4a);
   }
 
   function addCones(alpha: number) {
@@ -348,6 +371,120 @@ const scenarios = [
     };
   }
 
+  interface ConicGeometry {
+    A: number;
+    B: number;
+    C: number;
+    center: number;
+    q: number;
+    a2: number;
+    b2: number;
+    c2: number;
+    p: number;
+    foci: number[];
+    directrices: number[];
+    spheres: Array<{ centerY: number; radius: number; directrixS: number; focusS: number }>;
+    equation: string;
+  }
+
+  function conicGeometry(alpha: number, beta: number, d: number): ConicGeometry {
+    const a = radians(alpha), b = radians(beta);
+    const ta = Math.tan(a), sa = Math.sin(a), ca = Math.cos(a);
+    const cb = Math.cos(b), sb = Math.sin(b);
+    const A = cb * cb * ta * ta - sb * sb;
+    const B = 2 * d * sb * cb * (ta * ta + 1);
+    const C = d * d * (sb * sb * ta * ta - cb * cb);
+    const center = Math.abs(A) > 1e-5 ? -B / (2 * A) : -C / Math.max(B, 1e-9);
+    const q = Math.abs(A) > 1e-5 ? C - B * B / (4 * A) : 0;
+    let a2 = 0, b2 = 0, c2 = 0, p = 0;
+    let foci: number[] = [], directrices: number[] = [], equation = '';
+
+    const shift = `s ${center >= 0 ? '−' : '+'} ${Math.abs(center).toFixed(3)}`;
+    if (Math.abs(A) < 1e-5) {
+      p = B / 4;
+      foci = [center + p];
+      directrices = [center - p];
+      equation = `t² = ${Number((4 * p).toFixed(3))} · (${shift})　（抛物线）`;
+    } else if (A < 0) {
+      a2 = q / Math.abs(A);
+      b2 = q;
+      c2 = Math.max(0, a2 - b2);
+      const c = Math.sqrt(c2);
+      const e = Math.abs(cb) / ca;
+      const directrixOffset = Math.sqrt(a2) / e;
+      foci = [center - c, center + c];
+      directrices = e > 1e-6 ? [center - directrixOffset, center + directrixOffset] : [];
+      equation = `(${shift})² / ${a2.toFixed(3)} + t² / ${b2.toFixed(3)} = 1　（${e < 1e-6 ? '圆' : '椭圆'}）`;
+    } else {
+      a2 = Math.abs(q) / A;
+      b2 = Math.abs(q);
+      c2 = a2 + b2;
+      const c = Math.sqrt(c2);
+      const e = Math.abs(cb) / ca;
+      const directrixOffset = Math.sqrt(a2) / e;
+      foci = [center - c, center + c];
+      directrices = e > 1e-6 ? [center - directrixOffset, center + directrixOffset] : [];
+      equation = `(${shift})² / ${a2.toFixed(3)} − t² / ${b2.toFixed(3)} = 1　（双曲线）`;
+    }
+
+    const spheres: ConicGeometry['spheres'] = [];
+    for (const eps of [1, -1]) {
+      for (const sig of [1, -1]) {
+        const denom = sb - eps * sig * sa;
+        if (Math.abs(denom) < 1e-5) continue;
+        const centerY = d / denom;
+        if (!Number.isFinite(centerY) || Math.abs(centerY) > 80) continue;
+        if (centerY * sig <= 0) continue;
+        const radius = Math.abs(centerY) * sa;
+        if (radius > coneHeight * 2.2) continue;
+        const delta = centerY * sb - d;
+        if (delta * eps <= 0 || Math.abs(Math.abs(delta) - radius) > 1e-3) continue;
+        const focusS = centerY * cb;
+        const directrixS = Math.abs(cb) > 1e-5 ? (centerY * ca * ca - d * sb) / cb : NaN;
+        if (!spheres.some((item) => Math.abs(item.centerY - centerY) < 1e-4)) spheres.push({ centerY, radius, focusS, directrixS });
+      }
+    }
+    return { A, B, C, center, q, a2, b2, c2, p, foci, directrices, spheres, equation };
+  }
+
+  function addDandelinGeometry(alpha: number, beta: number, d: number, geometry: ConicGeometry) {
+    const cb = Math.cos(radians(beta)), sb = Math.sin(radians(beta));
+    const n = new THREE.Vector3(cb, sb, 0);
+    const v = new THREE.Vector3(-sb, cb, 0);
+    const u = new THREE.Vector3(0, 0, 1);
+    const planePoint = (s: number, t: number) => n.clone().multiplyScalar(d).add(v.clone().multiplyScalar(s)).add(u.clone().multiplyScalar(t));
+
+    if (dandelinInput.checked) {
+      for (const sphere of geometry.spheres) {
+        const mesh = new THREE.Mesh(new THREE.SphereGeometry(sphere.radius, 32, 20), dandelinMaterial);
+        mesh.position.set(0, sphere.centerY, 0);
+        root.add(mesh);
+        dandelinMeshes.push(mesh);
+        const wire = new THREE.Mesh(mesh.geometry, dandelinWireMaterial);
+        wire.position.copy(mesh.position);
+        root.add(wire);
+        dandelinMeshes.push(wire);
+      }
+    }
+
+    if (focusInput.checked) {
+      for (const s of geometry.foci) {
+        const focus = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), focusMaterial);
+        focus.position.copy(planePoint(s, 0));
+        root.add(focus);
+        focusMeshes.push(focus);
+      }
+      for (const s of geometry.directrices) {
+        if (!Number.isFinite(s)) continue;
+        const span = Math.max(8, coneHeight * 1.1);
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([planePoint(s, -span), planePoint(s, span)]), directrixMaterial);
+        line.computeLineDistances();
+        root.add(line);
+        directrixLines.push(line);
+      }
+    }
+  }
+
   function classify(alpha: number, beta: number) {
     const absBeta = Math.abs(beta);
     if (Math.abs(absBeta - 90) < 1) return { kind: 'circle', label: '圆', text: '|β| = 90°：平面垂直轴线，截口是圆。' };
@@ -372,6 +509,8 @@ const scenarios = [
     addCones(alpha);
     addPlane(alpha, beta, d);
     addCurve(alpha, beta, d);
+    const conic = conicGeometry(alpha, beta, d);
+    addDandelinGeometry(alpha, beta, d, conic);
     axes = new THREE.AxesHelper(coneHeight * 0.75);
     root.add(axes);
     root.rotation.y = radians(spin);
@@ -379,6 +518,7 @@ const scenarios = [
     const type = classify(alpha, beta);
     statusEl.dataset.kind = type.kind;
     statusEl.textContent = `当前截线：${type.label}`;
+    equationEl.innerHTML = `截平面坐标 s、t 中：<br /><strong>${conic.equation}</strong><br />焦点 s = ${conic.foci.filter(Number.isFinite).map((value) => value.toFixed(2)).join('，') || '—'}；准线 s = ${conic.directrices.filter(Number.isFinite).map((value) => value.toFixed(2)).join('，') || '无有限准线'}。`;
     const e = Math.abs(Math.cos(radians(beta))) / Math.cos(radians(alpha));
     const coverage = intersectionInfo.upper > 0 && intersectionInfo.lower > 0
       ? '截线同时穿过上下两个锥面'
@@ -414,7 +554,7 @@ const scenarios = [
 
   const scheduleUpdate = () => requestAnimationFrame(update);
   [alphaInput, betaInput, offsetInput, spinInput].forEach((input) => input.addEventListener('input', scheduleUpdate));
-  [upperConeInput, lowerConeInput, planeInput, curveInput, axesInput].forEach((input) => input.addEventListener('change', scheduleUpdate));
+  [upperConeInput, lowerConeInput, planeInput, curveInput, axesInput, dandelinInput, focusInput].forEach((input) => input.addEventListener('change', scheduleUpdate));
   autoInput.addEventListener('change', () => { controls.autoRotate = autoInput.checked; });
   document.querySelectorAll<HTMLButtonElement>('.preset').forEach((button) => button.addEventListener('click', () => {
     alphaInput.value = button.dataset.alpha ?? alphaInput.value;

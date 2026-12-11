@@ -1,0 +1,34 @@
+name: Weekly reference link check
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/content/**/*.md'
+      - 'scripts/check-content.mjs'
+      - '.github/workflows/check-links.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check local content metadata
+        run: npm run check:content
+      - name: Check glossary terminology hints
+        run: npm run check:terms
+      - name: Check reference URLs
+        run: npm run check:links -- --urls

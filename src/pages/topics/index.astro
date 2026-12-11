@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GlossaryTable from '../../components/GlossaryTable.astro';
 
 const entries = (await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked'))
   .sort((a, b) => a.data.order - b.data.order);
@@ -83,6 +84,8 @@ const branchCounts = Object.fromEntries(branches.map((branch) => [branch, topics
       ))}
     </div>
     <p id="topic-empty" class="meta" hidden>没有找到匹配的概念。换个关键词试试。</p>
+
+    <GlossaryTable compact={false} id="glossary-table" />
   </div>
 
   <style>

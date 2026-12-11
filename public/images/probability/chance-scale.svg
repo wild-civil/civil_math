@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img">
+<title>从不可能到一定的可能性刻度</title>
+<desc>一条从 0 到 1 的可能性刻度，依次标出掷骰子出 7 点、三红一白摸出白球、抛硬币正面、两枚硬币至少一枚正面、太阳从东边升起五种情形。</desc>
+<rect x="0" y="0" width="680" height="320" fill="#fbfcfe"/>
+<text x="40" y="42" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">可能性刻度：从不可能到一定</text>
+<rect x="60" y="140" width="140" height="40" fill="#eff6ff" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="200" y="140" width="140" height="40" fill="#dbeafe" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="340" y="140" width="140" height="40" fill="#bfdbfe" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="480" y="140" width="140" height="40" fill="#93c5fd" stroke="#94a3b8" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle">
+<text x="60" y="205">0</text><text x="200" y="205">1/4</text><text x="340" y="205">1/2</text><text x="480" y="205">3/4</text><text x="620" y="205">1</text>
+</g>
+<g stroke="#1d4ed8" stroke-width="1.2">
+<line x1="60" y1="180" x2="60" y2="188"/>
+<line x1="200" y1="180" x2="200" y2="188"/>
+<line x1="340" y1="180" x2="340" y2="188"/>
+<line x1="480" y1="180" x2="480" y2="188"/>
+<line x1="620" y1="180" x2="620" y2="188"/>
+</g>
+<text x="60" y="228" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">不可能</text>
+<text x="620" y="228" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">一定</text>
+<g font-family="sans-serif" font-size="12" fill="#334155" text-anchor="middle">
+<text x="72" y="112">掷骰子出 7 点</text>
+<text x="200" y="112">3 红 1 白摸出白球</text>
+<text x="340" y="112">抛硬币正面</text>
+<text x="480" y="112">两枚硬币至少一正</text>
+<text x="612" y="112">太阳从东边升起</text>
+</g>
+<g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3">
+<line x1="72" y1="120" x2="60" y2="138"/>
+<line x1="200" y1="120" x2="200" y2="138"/>
+<line x1="340" y1="120" x2="340" y2="138"/>
+<line x1="480" y1="120" x2="480" y2="138"/>
+<line x1="612" y1="120" x2="620" y2="138"/>
+</g>
+<line x1="40" y1="252" x2="640" y2="252" stroke="#cbd5e1" stroke-width="1"/>
+<text x="40" y="278" font-family="sans-serif" font-size="13" fill="#334155">概率由「等可能结果」的结构决定；频率是做完试验后数出来的比例。</text>
+<text x="40" y="302" font-family="sans-serif" font-size="13" fill="#334155">次数少时频率波动很正常，次数增多才逐渐稳定在概率附近。</text>
+</svg>

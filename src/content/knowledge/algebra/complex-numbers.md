@@ -36,6 +36,12 @@ recommendedReading:
     note: 复数运算与指数形式的另一种讲法，例题密集，适合做完本文练习后巩固。
 ---
 
+:::tip[交互工具]
+
+打开[复平面变换动画](/tools/complex-transform/)：连续观察网格与单位圆在 $z^2$、$\exp(z)$、$1/z$ 等映射下如何变形。
+
+:::
+
 ## 引子：一个"没解"的方程，两百年的别扭
 
 $x^2+1=0$ 在实数里无解——初中就知道。但数学家别扭了两百多年：一个 $n$ 次方程按理该有 $n$ 个根，怎么 $x^2+1$ 一个都没有？
@@ -335,9 +341,9 @@ $$
 
 **题 1**　把 $z=-1+\sqrt3\,\mathrm i$ 写成三角形式与指数形式。
 
-<details>
+<details><summary>查看答案</summary>
 
-<summary>模 $r=\sqrt{(-1)^2+(\sqrt3)^2}=2$。点在第二象限，$\tan\theta=-\sqrt3$，故 $\operatorname{Arg}z=\frac{2\pi}{3}$。</summary>
+模 $r=\sqrt{(-1)^2+(\sqrt3)^2}=2$。点在第二象限，$\tan\theta=-\sqrt3$，故 $\operatorname{Arg}z=\frac{2\pi}{3}$。
 
 三角形式：$z=2\left(\cos\frac{2\pi}{3}+\mathrm i\sin\frac{2\pi}{3}\right)$；指数形式：$z=2e^{\mathrm i2\pi/3}$。
 
@@ -345,9 +351,9 @@ $$
 
 **题 2**　计算 $\dfrac{(1+\mathrm i)^4}{1-\mathrm i}$，尽量用指数形式。
 
-<details>
+<details><summary>查看答案</summary>
 
-<summary>$1+\mathrm i=\sqrt2 e^{\mathrm i\pi/4}$，故 $(1+\mathrm i)^4=(\sqrt2)^4e^{\mathrm i\pi}=4(-1)=-4$。</summary>
+$1+\mathrm i=\sqrt2 e^{\mathrm i\pi/4}$，故 $(1+\mathrm i)^4=(\sqrt2)^4e^{\mathrm i\pi}=4(-1)=-4$。
 
 $1-\mathrm i=\sqrt2 e^{-\mathrm i\pi/4}$。于是
 

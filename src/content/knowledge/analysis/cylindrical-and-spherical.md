@@ -23,7 +23,7 @@ references:
     note: 球坐标的约定、坐标曲面与算子公式，用于核对本文符号。
 recommendedReading:
   - title: "Paul's Online Math Notes, Calculus II — Triple Integrals"
-    url: https://tutorial.math.lamar.edu/classes/calcii/tripleintegrals.aspx
+    url: https://tutorial.math.lamar.edu/Classes/CalcIII/TripleIntegrals.aspx
     note: 三重积分的直角坐标基础，读本文体积元之前可先复习。
   - title: "Wolfram MathWorld — Cylindrical Coordinates"
     url: https://mathworld.wolfram.com/CylindricalCoordinates.html

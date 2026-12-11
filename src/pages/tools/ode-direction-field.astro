@@ -1,0 +1,258 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import InlineMath from '../../components/InlineMath.astro';
+
+const presets = [
+  { label: '指数增长', expr: 'a*y', a: 1 },
+  { label: '线性场', expr: 'x-y', a: 1 },
+  { label: '受迫振荡', expr: 'sin(x)-a*y', a: 0.5 },
+  { label: 'Riccati', expr: 'y^2-x', a: 1 },
+  { label: 'Logistic', expr: 'a*y*(1-y)', a: 1 },
+];
+---
+
+<ToolShell
+  title="常微分方程方向场"
+  description="观察一阶常微分方程 dy/dx=f(x,y,a) 的方向场与积分曲线，支持点击画布生成解曲线。"
+  kicker="常微分方程"
+  backHref="/knowledge/applied-math/ode-and-numerics/"
+  backLabel="回到常微分方程"
+>
+  <div slot="intro">输入一阶方程，观察每个点的斜率方向；点击画布可以从该点画出一条积分曲线。</div>
+
+  <div slot="controls">
+    <div class="panel-section">
+      <label for="ode-expr"><InlineMath tex={String.raw`\dfrac{\mathrm dy}{\mathrm dx}=f(x,y,a)`} /></label>
+      <input id="ode-expr" type="text" spellcheck="false" value="sin(x)-a*y" />
+      <p class="field-hint">支持 x、y、a、sin、cos、exp、ln、sqrt、^，以及隐式乘法。</p>
+    </div>
+    <div class="panel-section">
+      <label>快速预设</label>
+      <div class="preset-grid">
+        {presets.map((preset) => <button type="button" class="preset" data-expr={preset.expr} data-a={preset.a}>{preset.label}</button>)}
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="slider-row"><label for="ode-a">参数 a</label><output id="ode-a-output">0.5</output></div>
+      <input id="ode-a" type="range" min="-3" max="3" step="0.1" value="0.5" />
+    </div>
+    <div class="panel-section">
+      <div class="slider-row"><label for="ode-density">方向场密度</label><output id="ode-density-output">18</output></div>
+      <input id="ode-density" type="range" min="8" max="34" step="2" value="18" />
+    </div>
+    <div class="panel-section check-grid">
+      <label><input id="ode-show-field" type="checkbox" checked /> 显示方向场</label>
+      <label><input id="ode-show-solutions" type="checkbox" checked /> 显示积分曲线</label>
+      <label><input id="ode-show-grid" type="checkbox" checked /> 显示网格</label>
+    </div>
+    <div class="panel-section action-row">
+      <button type="button" id="ode-reset" class="primary">重置视图</button>
+      <button type="button" id="ode-clear">清空点击曲线</button>
+      <button type="button" id="ode-fullscreen">全屏</button>
+    </div>
+    <div class="panel-section readout" id="ode-readout">准备绘制方向场。</div>
+    <div class="panel-section error" id="ode-error" hidden></div>
+  </div>
+
+  <div slot="stage">
+    <canvas id="ode-canvas" aria-label="常微分方程方向场"></canvas>
+    <div class="stage-badge">点击添加积分曲线 · 滚轮缩放 · 拖动平移</div>
+    <div class="legend">
+      <span><i class="dot" style="background:#6f9d7a"></i>方向场</span>
+      <span><i class="dot" style="background:#d36d4a"></i>积分曲线</span>
+    </div>
+  </div>
+
+  <div slot="note">
+    方向场里的短线段只表示局部斜率；积分曲线用 RK4 从点击点向前、向后数值积分得到。它用于建立直觉，不替代存在唯一性分析和严谨求解。
+  </div>
+</ToolShell>
+
+<script>
+  import { parseExpression } from '../../scripts/math-expression';
+
+  const exprInput = document.querySelector<HTMLInputElement>('#ode-expr')!;
+  const aInput = document.querySelector<HTMLInputElement>('#ode-a')!;
+  const aOutput = document.querySelector<HTMLOutputElement>('#ode-a-output')!;
+  const densityInput = document.querySelector<HTMLInputElement>('#ode-density')!;
+  const densityOutput = document.querySelector<HTMLOutputElement>('#ode-density-output')!;
+  const fieldInput = document.querySelector<HTMLInputElement>('#ode-show-field')!;
+  const solutionsInput = document.querySelector<HTMLInputElement>('#ode-show-solutions')!;
+  const gridInput = document.querySelector<HTMLInputElement>('#ode-show-grid')!;
+  const readout = document.querySelector<HTMLElement>('#ode-readout')!;
+  const errorBox = document.querySelector<HTMLElement>('#ode-error')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('#ode-canvas')!;
+  const stage = document.querySelector<HTMLElement>('#tool-stage')!;
+  const ctx = canvas.getContext('2d')!;
+
+  const initialView = { xmin: -6, xmax: 6, ymin: -4, ymax: 4 };
+  let view = { ...initialView };
+  const initialSeeds = [
+    [-5, -2.5], [-5, 0], [-5, 2.5],
+    [0, -2.5], [0, 0], [0, 2.5],
+  ];
+  let seeds: Array<[number, number]> = [...initialSeeds] as Array<[number, number]>;
+  let dragStart: { x: number; y: number; view: typeof view } | null = null;
+
+  const sx = (x: number, width: number) => (x - view.xmin) / (view.xmax - view.xmin) * width;
+  const sy = (y: number, height: number) => height - (y - view.ymin) / (view.ymax - view.ymin) * height;
+  const wx = (px: number, width: number) => view.xmin + px / width * (view.xmax - view.xmin);
+  const wy = (py: number, height: number) => view.ymax - py / height * (view.ymax - view.ymin);
+
+  function drawGrid(width: number, height: number, dark: boolean) {
+    if (!gridInput.checked) return;
+    const step = Math.max(0.25, niceStep(Math.max((view.xmax - view.xmin) / 10, (view.ymax - view.ymin) / 8)));
+    ctx.strokeStyle = dark ? '#26362b' : '#e5ece3';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = Math.ceil(view.xmin / step) * step; x <= view.xmax; x += step) {
+      ctx.moveTo(sx(x, width), 0); ctx.lineTo(sx(x, width), height);
+    }
+    for (let y = Math.ceil(view.ymin / step) * step; y <= view.ymax; y += step) {
+      ctx.moveTo(0, sy(y, height)); ctx.lineTo(width, sy(y, height));
+    }
+    ctx.stroke();
+    ctx.strokeStyle = dark ? '#6f8a77' : '#8fa695';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(0, sy(0, height)); ctx.lineTo(width, sy(0, height));
+    ctx.moveTo(sx(0, width), 0); ctx.lineTo(sx(0, width), height);
+    ctx.stroke();
+  }
+
+  function niceStep(raw: number) {
+    const power = Math.pow(10, Math.floor(Math.log10(raw)));
+    const n = raw / power;
+    return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * power;
+  }
+
+  function draw() {
+    errorBox.hidden = true;
+    const width = stage.clientWidth, height = stage.clientHeight;
+    if (!width || !height) return;
+    const dpr = Math.min(window.devicePixelRatio, 2);
+    canvas.width = width * dpr; canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dark = document.documentElement.dataset.theme === 'dark';
+    ctx.fillStyle = dark ? '#101713' : '#f7faf5';
+    ctx.fillRect(0, 0, width, height);
+
+    try {
+      const fn = parseExpression(exprInput.value);
+      const a = Number(aInput.value);
+      const density = Number(densityInput.value);
+      aOutput.textContent = Number(aInput.value).toFixed(1);
+      densityOutput.textContent = densityInput.value;
+
+      drawGrid(width, height, dark);
+
+      if (fieldInput.checked) {
+        const cols = density, rows = Math.max(8, Math.round(density * height / width));
+        ctx.strokeStyle = dark ? '#78b48b' : '#6f9d7a';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        for (let i = 0; i <= cols; i += 1) {
+          const x = view.xmin + (view.xmax - view.xmin) * i / cols;
+          for (let j = 0; j <= rows; j += 1) {
+            const y = view.ymin + (view.ymax - view.ymin) * j / rows;
+            const slope = fn(x, y, a);
+            if (!Number.isFinite(slope)) continue;
+            const dxWorld = (view.xmax - view.xmin) / cols * 0.38;
+            const dyWorld = slope * dxWorld;
+            const len = Math.hypot(dxWorld / (view.xmax - view.xmin) * width, dyWorld / (view.ymax - view.ymin) * height);
+            const scale = Math.min(1, 22 / Math.max(len, 1e-6));
+            const x0 = sx(x, width) - dxWorld / (view.xmax - view.xmin) * width * scale / 2;
+            const y0 = sy(y, height) + dyWorld / (view.ymax - view.ymin) * height * scale / 2;
+            const x1 = sx(x, width) + dxWorld / (view.xmax - view.xmin) * width * scale / 2;
+            const y1 = sy(y, height) - dyWorld / (view.ymax - view.ymin) * height * scale / 2;
+            ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+          }
+        }
+        ctx.stroke();
+      }
+
+      if (solutionsInput.checked) {
+        const colors = dark ? ['#f09a72', '#e2b36c', '#9bc7e4'] : ['#d36d4a', '#b47b2f', '#3976a3'];
+        seeds.forEach(([x0, y0], index) => drawIntegral(fn, a, x0, y0, width, height, colors[index % colors.length]));
+      }
+
+      readout.textContent = `方程：dy/dx = ${exprInput.value}　·　a = ${a.toFixed(1)}　·　积分曲线 ${seeds.length} 条`;
+    } catch (error) {
+      errorBox.hidden = false;
+      errorBox.textContent = error instanceof Error ? error.message : String(error);
+    }
+  }
+
+  function drawIntegral(fn: (x: number, y: number, a: number) => number, a: number, x0: number, y0: number, width: number, height: number, color: string) {
+    for (const direction of [1, -1]) {
+      let x = x0, y = y0;
+      const h = 0.035 * direction;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let step = 0; step < 420; step += 1) {
+        if (!Number.isFinite(x) || !Number.isFinite(y) || Math.abs(y) > 1e4) break;
+        const px = sx(x, width), py = sy(y, height);
+        if (step === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        const k1 = fn(x, y, a);
+        const k2 = fn(x + h / 2, y + h * k1 / 2, a);
+        const k3 = fn(x + h / 2, y + h * k2 / 2, a);
+        const k4 = fn(x + h, y + h * k3, a);
+        if (![k1, k2, k3, k4].every(Number.isFinite)) break;
+        y += h * (k1 + 2 * k2 + 2 * k3 + k4) / 6;
+        x += h;
+        if (x < view.xmin - 1 || x > view.xmax + 1 || y < view.ymin - 2 || y > view.ymax + 2) break;
+      }
+      ctx.stroke();
+    }
+  }
+
+  const scheduleDraw = () => requestAnimationFrame(draw);
+  exprInput.addEventListener('input', scheduleDraw);
+  [aInput, densityInput].forEach((input) => input.addEventListener('input', scheduleDraw));
+  [fieldInput, solutionsInput, gridInput].forEach((input) => input.addEventListener('change', scheduleDraw));
+  document.querySelectorAll<HTMLButtonElement>('.preset').forEach((button) => button.addEventListener('click', () => {
+    exprInput.value = button.dataset.expr ?? exprInput.value;
+    if (button.dataset.a) { aInput.value = button.dataset.a; aOutput.textContent = Number(button.dataset.a).toFixed(1); }
+    scheduleDraw();
+  }));
+  document.querySelector<HTMLButtonElement>('#ode-reset')!.addEventListener('click', () => { view = { ...initialView }; scheduleDraw(); });
+  document.querySelector<HTMLButtonElement>('#ode-clear')!.addEventListener('click', () => { seeds = []; scheduleDraw(); });
+  document.querySelector<HTMLButtonElement>('#ode-fullscreen')!.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen?.();
+  });
+
+  canvas.addEventListener('pointerdown', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = wx(event.clientX - rect.left, rect.width);
+    const y = wy(event.clientY - rect.top, rect.height);
+    seeds.push([x, y]);
+    dragStart = { x: event.clientX, y: event.clientY, view: { ...view } };
+    canvas.setPointerCapture(event.pointerId);
+    scheduleDraw();
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (!dragStart || event.buttons === 0) return;
+    const rect = canvas.getBoundingClientRect();
+    const dx = (event.clientX - dragStart.x) / rect.width * (dragStart.view.xmax - dragStart.view.xmin);
+    const dy = (event.clientY - dragStart.y) / rect.height * (dragStart.view.ymax - dragStart.view.ymin);
+    view = {
+      xmin: dragStart.view.xmin - dx, xmax: dragStart.view.xmax - dx,
+      ymin: dragStart.view.ymin + dy, ymax: dragStart.view.ymax + dy,
+    };
+    scheduleDraw();
+  });
+  canvas.addEventListener('pointerup', () => { dragStart = null; });
+  canvas.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const factor = event.deltaY > 0 ? 1.12 : 0.89;
+    const cx = (view.xmin + view.xmax) / 2, cy = (view.ymin + view.ymax) / 2;
+    const hx = (view.xmax - view.xmin) / 2 * factor, hy = (view.ymax - view.ymin) / 2 * factor;
+    view = { xmin: cx - hx, xmax: cx + hx, ymin: cy - hy, ymax: cy + hy };
+    scheduleDraw();
+  }, { passive: false });
+
+  new MutationObserver(scheduleDraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new ResizeObserver(scheduleDraw).observe(stage);
+  scheduleDraw();
+</script>

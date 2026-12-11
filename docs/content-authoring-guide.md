@@ -327,3 +327,91 @@ npm run check:content -- --only=classification-terms
 - 不要把参考链接只写进正文，frontmatter 也要有；
 - 不要使用四个反引号当提示块，那是代码围栏；
 - 不要在 SVG 里用外部字体或远程资源。
+
+## 十二、raw HTML 与 admonition 标题中的数学
+
+Markdown 正文里的 `$...$` 会由 `remark-math` + `rehype-katex` 渲染。
+
+以下两处以前不会渲染，现在已支持：
+
+### 1. admonition 标题
+
+```markdown
+:::warning[大地高也不是 $\vert\boldsymbol r\vert-R$]
+正文。
+:::
+```
+
+标题里的公式会保留 AST，并由 KaTeX 渲染。不要再写成纯文本。
+
+### 2. raw HTML 图注
+
+```html
+<figure><img src="/images/example.svg" alt="说明" /><figcaption>同一点 $P$：$B$ 由法线定义。</figcaption></figure>
+```
+
+`<figcaption>` 里的 `$...$` 会在构建时由 `plugins/remark-html-math.mjs` 渲染。
+
+注意：
+
+- 该插件只处理 HTML 标签之间的文本，不动标签属性；
+- `<script>`、`<style>`、`<pre>`、`<code>` 中的美元符号不会被处理；
+- 动态工具页的读数仍建议用普通符号，不要依赖运行时 KaTeX。
+
+## 十三、重复链接判定与定期检查
+
+`check:content` 只在**同一组内**检查 URL 重复：
+
+- `references` 内部重复会警告；
+- `recommendedReading` 内部重复会警告；
+- 同一链接同时出现在 `references` 与 `recommendedReading` 不警告，因为它既能支撑正文，也适合作为后续阅读。
+
+在线链接检查：
+
+```bash
+npm run check:links -- --urls
+```
+
+只检查某篇文章：
+
+```bash
+npm run check:links -- --urls --only=classification-terms
+```
+
+在线检查会把 401 / 403 / 405 / 429 / 511 视为「站点访问策略拦截，需人工确认」，不按失效链接报错；真正的 404 与其他网络失败仍会报警。
+
+GitHub Actions 已配置：
+
+```text
+.github/workflows/check-links.yml
+```
+
+触发方式：
+
+- 每周一定时；
+- 内容文件、校验脚本、工作流变更时；
+- 手动运行。
+
+## 十四、术语中英对照与写作提示
+
+术语统一放在：
+
+```text
+src/data/glossary.ts
+```
+
+用途：
+
+- 术语篇自动显示完整对照表；
+- 概念速查页显示完整对照表；
+- 文章页会根据正文里出现的标准术语生成「本文术语中英对照（自动提示）」；
+- `npm run check:terms` 会列出文章中触发的标准译名，并提示是否已在正文出现英文。
+
+新增术语时，请填：
+
+```ts
+{ zh: '中文术语', en: 'English term', aliases: ['同义写法'], group: '分组', note: '简短说明' }
+```
+
+英文有多个常见写法时，用 `/` 分隔，例如 `map / mapping`。
+不要在正文里随意改译名；需要新增或调整时，先改 `glossary.ts`。

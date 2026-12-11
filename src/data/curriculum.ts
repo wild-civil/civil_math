@@ -1,23 +1,33 @@
 export const curriculum = [
   {
     name: '小学',
-    note: '从数量、图形和日常问题出发，建立数感、运算习惯与表达能力。',
+    note: '按《义务教育数学课程标准（2022 年版）》的四个学习领域组织。标题前的 [1–2]、[3–4]、[5–6] 表示学段，同一主题会在不同学段螺旋上升。',
     modules: [
-      { title: '数与运算', lessons: [
-        { title: '自然数与位值', article: 'arithmetic/place-value' },
-        { title: '四则运算与估算', article: 'arithmetic/operations-and-estimation' },
-        { title: '分数表示什么', article: 'arithmetic/fractions' },
-        { title: '小数、百分数与数轴', article: 'arithmetic/decimals-and-percent' },
+      { title: '数与代数', lessons: [
+        { title: '[1–2] 自然数与位值', article: 'arithmetic/place-value' },
+        { title: '[1–2] 四则运算与估算', article: 'arithmetic/operations-and-estimation' },
+        { title: '[3–4] 运算律与简便运算', article: 'arithmetic/operation-laws' },
+        { title: '[3–4] 分数表示什么', article: 'arithmetic/fractions' },
+        { title: '[3–4] 小数、百分数与数轴', article: 'arithmetic/decimals-and-percent' },
+        { title: '[3–4] 比、比例与单位率', article: 'arithmetic/ratios-and-proportions' },
+        { title: '[3–4] 单位换算与量感', article: 'arithmetic/measurement' },
+        { title: '[5–6] 因数、倍数与质数', article: 'arithmetic/divisibility-and-primes' },
+        { title: '[5–6] 用字母表示数与简易方程', article: 'arithmetic/letters-and-equations' },
       ]},
-      { title: '数量关系', lessons: [
-        { title: '比与比例', article: 'arithmetic/ratios-and-proportions' },
-        { title: '单位换算与量感', article: 'arithmetic/measurement' },
-        { title: '平均数与简单统计', article: 'statistics/averages' },
+      { title: '图形与几何', lessons: [
+        { title: '[1–2] 角与平面图形', article: 'geometry/plane-shapes' },
+        { title: '[1–2] 观察物体、位置与运动', article: 'geometry/motion-and-position' },
+        { title: '[3–4] 周长与面积', article: 'geometry/perimeter-and-area' },
+        { title: '[3–4] 立体图形与体积', article: 'geometry/volume' },
+        { title: '[5–6] 圆与多边形面积', article: 'geometry/circles-and-areas' },
       ]},
-      { title: '图形与空间', lessons: [
-        { title: '角与平面图形', article: 'geometry/plane-shapes' },
-        { title: '周长与面积', article: 'geometry/perimeter-and-area' },
-        { title: '立体图形与体积', article: 'geometry/volume' },
+      { title: '统计与概率', lessons: [
+        { title: '[1–6] 数据的收集、整理与统计图', article: 'statistics/data-and-charts' },
+        { title: '[3–4] 平均数与简单统计', article: 'statistics/averages' },
+        { title: '[5–6] 可能性与简单随机现象', article: 'probability/elementary-chance' },
+      ]},
+      { title: '综合与实践', lessons: [
+        { title: '[1–6] 主题活动与数学广角', article: 'applied-math/primary-activities' },
       ]},
     ],
   },
@@ -32,8 +42,8 @@ export const curriculum = [
       ]},
       { title: '函数与图像', lessons: [
         { title: '函数与映射', article: 'functions/what-is-a-function' },
-        { title: '一次函数', article: 'functions/linear-functions' },
-        { title: '反比例函数', article: 'functions/inverse-variation' },
+        { title: '一次函数（加深）', article: 'functions/linear-functions' },
+        { title: '反比例函数（加深）', article: 'functions/inverse-variation' },
       ]},
       { title: '几何推理', lessons: [
         { title: '三角形全等与证明', article: 'geometry/congruence-and-proof' },
@@ -47,6 +57,7 @@ export const curriculum = [
     note: '系统研究函数、变化、空间关系与随机现象，开始使用更完整的证明方法。',
     modules: [
       { title: '代数与函数', lessons: [
+        { title: '集合与逻辑记号', article: 'foundations/sets-and-logic' },
         { title: '多项式、方程与零点', article: 'algebra/polynomials-and-zeros' },
         { title: '指数与对数函数', article: 'functions/exponential-and-logarithmic' },
         { title: '复数：从二次方程的"没解"到平面上的旋转', article: 'algebra/complex-numbers' },
@@ -84,6 +95,7 @@ export const curriculum = [
       { title: '代数与结构', lessons: [
         { title: '向量与线性组合', article: 'linear-algebra/vectors-and-linear-combinations' },
         { title: '矩阵与线性方程组', article: 'linear-algebra/matrices-and-systems' },
+        { title: '矩阵求导与矩阵微分', article: 'linear-algebra/matrix-calculus' },
         { title: '复数与复平面', article: 'algebra/complex-numbers' },
         { title: '群、环与域入门', article: 'algebra/abstract-algebra' },
       ]},

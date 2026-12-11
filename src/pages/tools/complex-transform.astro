@@ -1,0 +1,230 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import InlineMath from '../../components/InlineMath.astro';
+---
+
+<ToolShell
+  title="复平面变换动画"
+  description="观察复平面上的网格与单位圆在 z^2、exp(z)、1/z 等变换下如何弯曲、旋转与翻转。"
+  kicker="复数"
+  backHref="/knowledge/algebra/complex-numbers/"
+  backLabel="回到复数"
+>
+  <div slot="intro">从恒等映射连续变到 <InlineMath tex={String.raw`w=f(z)`} />，直观看到复变函数怎样改变整个平面。</div>
+
+  <div slot="controls">
+    <div class="panel-section">
+      <label for="transform-select">变换</label>
+      <select id="transform-select">
+        <option value="square">平方：w = z²</option>
+        <option value="cube">三次：w = z³</option>
+        <option value="exp">指数：w = exp(z)</option>
+        <option value="reciprocal">倒数：w = 1/z</option>
+        <option value="sin">正弦：w = sin(z)</option>
+        <option value="mobius">Möbius：w = (z-1)/(z+1)</option>
+        <option value="rotate">旋转缩放：w = ρ exp(iθ) z</option>
+        <option value="conjugate">共轭：w = conj(z)</option>
+      </select>
+    </div>
+    <div class="panel-section">
+      <div class="slider-row"><label for="transform-t">变换进度 t</label><output id="transform-t-output">0.65</output></div>
+      <input id="transform-t" type="range" min="0" max="1" step="0.01" value="0.65" />
+    </div>
+    <div class="panel-section">
+      <div class="slider-row"><label for="transform-a">参数 ρ / 实部</label><output id="transform-a-output">1.2</output></div>
+      <input id="transform-a" type="range" min="-2" max="2" step="0.1" value="1.2" />
+    </div>
+    <div class="panel-section">
+      <div class="slider-row"><label for="transform-b">参数 θ / 虚部</label><output id="transform-b-output">45°</output></div>
+      <input id="transform-b" type="range" min="-180" max="180" step="5" value="45" />
+    </div>
+    <div class="panel-section">
+      <div class="slider-row"><label for="transform-density">网格密度</label><output id="transform-density-output">16</output></div>
+      <input id="transform-density" type="range" min="8" max="30" step="2" value="16" />
+    </div>
+    <div class="panel-section check-grid">
+      <label><input id="transform-original" type="checkbox" checked /> 显示原网格</label>
+      <label><input id="transform-circle" type="checkbox" checked /> 显示单位圆</label>
+      <label><input id="transform-play" type="checkbox" /> 自动播放</label>
+    </div>
+    <div class="panel-section action-row">
+      <button type="button" id="transform-reset" class="primary">重置</button>
+      <button type="button" id="transform-fullscreen">全屏</button>
+    </div>
+    <div class="panel-section readout" id="transform-readout"></div>
+    <div class="panel-section error" id="transform-error" hidden></div>
+  </div>
+
+  <div slot="stage">
+    <canvas id="complex-canvas" aria-label="复平面变换"></canvas>
+    <div class="stage-badge">灰色：原平面 · 彩色：变换后的网格</div>
+    <div class="legend">
+      <span><i class="dot" style="background:#3976a3"></i>竖线像</span>
+      <span><i class="dot" style="background:#d36d4a"></i>横线像</span>
+      <span><i class="dot" style="background:#d6ad42"></i>单位圆像</span>
+    </div>
+  </div>
+
+  <div slot="note">
+    这里用线性插值 <InlineMath tex={String.raw`w_t=(1-t)z+t f(z)`} /> 做动画，目的是看几何变形，不代表解析延拓或连续形变本身。<InlineMath tex={String.raw`1/z`} /> 与 Möbius 变换在奇点附近会被截断。
+  </div>
+</ToolShell>
+
+<script>
+  type Complex = { re: number; im: number };
+  const c = (re: number, im: number): Complex => ({ re, im });
+  const add = (z: Complex, w: Complex) => c(z.re + w.re, z.im + w.im);
+  const sub = (z: Complex, w: Complex) => c(z.re - w.re, z.im - w.im);
+  const mul = (z: Complex, w: Complex) => c(z.re * w.re - z.im * w.im, z.re * w.im + z.im * w.re);
+  const div = (z: Complex, w: Complex) => {
+    const denom = w.re * w.re + w.im * w.im;
+    return c((z.re * w.re + z.im * w.im) / denom, (z.im * w.re - z.re * w.im) / denom);
+  };
+  const exp = (z: Complex) => c(Math.exp(z.re) * Math.cos(z.im), Math.exp(z.re) * Math.sin(z.im));
+  const sin = (z: Complex) => c(Math.sin(z.re) * Math.cosh(z.im), Math.cos(z.re) * Math.sinh(z.im));
+
+  const stage = document.querySelector<HTMLElement>('#tool-stage')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('#complex-canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const select = document.querySelector<HTMLSelectElement>('#transform-select')!;
+  const tInput = document.querySelector<HTMLInputElement>('#transform-t')!;
+  const aInput = document.querySelector<HTMLInputElement>('#transform-a')!;
+  const bInput = document.querySelector<HTMLInputElement>('#transform-b')!;
+  const densityInput = document.querySelector<HTMLInputElement>('#transform-density')!;
+  const originalInput = document.querySelector<HTMLInputElement>('#transform-original')!;
+  const circleInput = document.querySelector<HTMLInputElement>('#transform-circle')!;
+  const playInput = document.querySelector<HTMLInputElement>('#transform-play')!;
+  const readout = document.querySelector<HTMLElement>('#transform-readout')!;
+  const errorBox = document.querySelector<HTMLElement>('#transform-error')!;
+
+  let view = 4;
+  let dragStart: { x: number; y: number; view: number } | null = null;
+
+  function f(z: Complex): Complex {
+    const a = Number(aInput.value), b = Number(bInput.value) * Math.PI / 180;
+    const kind = select.value;
+    if (kind === 'square') return mul(z, z);
+    if (kind === 'cube') return mul(mul(z, z), z);
+    if (kind === 'exp') return exp(z);
+    if (kind === 'reciprocal') return div(c(1, 0), z);
+    if (kind === 'sin') return sin(z);
+    if (kind === 'mobius') return div(sub(z, c(1, 0)), add(z, c(1, 0)));
+    if (kind === 'rotate') return mul(z, c(a * Math.cos(b), a * Math.sin(b)));
+    return c(z.re, -z.im);
+  }
+
+  function interpolate(z: Complex, t: number): Complex {
+    const target = f(z);
+    if (!Number.isFinite(target.re) || !Number.isFinite(target.im) || Math.abs(target.re) > 1e4 || Math.abs(target.im) > 1e4) return c(NaN, NaN);
+    return c((1 - t) * z.re + t * target.re, (1 - t) * z.im + t * target.im);
+  }
+
+  const sx = (x: number, width: number) => width / 2 + x / (2 * view) * width;
+  const sy = (y: number, height: number) => height / 2 - y / (2 * view) * height;
+
+  function drawPolyline(points: number[][], color: string, width: number, alpha = 1) {
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    let started = false;
+    for (const [px, py] of points) {
+      if (!Number.isFinite(px) || !Number.isFinite(py)) { started = false; continue; }
+      if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+    }
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }
+
+  function draw() {
+    errorBox.hidden = true;
+    const width = stage.clientWidth, height = stage.clientHeight;
+    if (!width || !height) return;
+    const dpr = Math.min(window.devicePixelRatio, 2);
+    canvas.width = width * dpr; canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dark = document.documentElement.dataset.theme === 'dark';
+    ctx.fillStyle = dark ? '#101713' : '#f7faf5';
+    ctx.fillRect(0, 0, width, height);
+    const t = Number(tInput.value), density = Number(densityInput.value);
+    document.querySelector<HTMLOutputElement>('#transform-t-output')!.textContent = t.toFixed(2);
+    document.querySelector<HTMLOutputElement>('#transform-a-output')!.textContent = Number(aInput.value).toFixed(1);
+    document.querySelector<HTMLOutputElement>('#transform-b-output')!.textContent = `${bInput.value}°`;
+    document.querySelector<HTMLOutputElement>('#transform-density-output')!.textContent = densityInput.value;
+
+    const range = 4;
+    const step = range / density;
+    const samples = 120;
+    const originalColor = dark ? '#53695a' : '#c5d1c6';
+
+    if (originalInput.checked) {
+      for (let k = -density; k <= density; k += 1) {
+        const value = k * step;
+        drawPolyline([[sx(value, width), 0], [sx(value, width), height]], originalColor, 1, 0.65);
+        drawPolyline([[0, sy(value, height)], [width, sy(value, height)]], originalColor, 1, 0.65);
+      }
+    }
+
+    for (let k = -density; k <= density; k += 1) {
+      const value = k * step;
+      const vertical: number[][] = [], horizontal: number[][] = [];
+      for (let i = 0; i <= samples; i += 1) {
+        const q = -range + 2 * range * i / samples;
+        const zv = c(value, q), zh = c(q, value);
+        const wv = interpolate(zv, t), wh = interpolate(zh, t);
+        vertical.push(Number.isFinite(wv.re) ? [sx(wv.re, width), sy(wv.im, height)] : [NaN, NaN]);
+        horizontal.push(Number.isFinite(wh.re) ? [sx(wh.re, width), sy(wh.im, height)] : [NaN, NaN]);
+      }
+      drawPolyline(vertical, dark ? '#7db3d5' : '#3976a3', 1.25);
+      drawPolyline(horizontal, dark ? '#e39475' : '#d36d4a', 1.25);
+    }
+
+    if (circleInput.checked) {
+      const circle: number[][] = [];
+      for (let i = 0; i <= 240; i += 1) {
+        const theta = 2 * Math.PI * i / 240;
+        const z = c(Math.cos(theta), Math.sin(theta));
+        const w = interpolate(z, t);
+        circle.push(Number.isFinite(w.re) ? [sx(w.re, width), sy(w.im, height)] : [NaN, NaN]);
+      }
+      drawPolyline(circle, dark ? '#e7c66b' : '#d6ad42', 2.4);
+      ctx.strokeStyle = dark ? '#53695a' : '#c5d1c6'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(sx(0, width), sy(0, height), width / (2 * view), 0, Math.PI * 2); ctx.stroke();
+    }
+
+    ctx.strokeStyle = dark ? '#6f8a77' : '#8fa695'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(0, sy(0, height)); ctx.lineTo(width, sy(0, height)); ctx.moveTo(sx(0, width), 0); ctx.lineTo(sx(0, width), height); ctx.stroke();
+    readout.textContent = `变换：${select.options[select.selectedIndex].text}；t = ${t.toFixed(2)}；视窗 ±${view.toFixed(1)}`;
+  }
+
+  const scheduleDraw = () => requestAnimationFrame(draw);
+  [select,tInput,aInput,bInput,densityInput,originalInput,circleInput].forEach((input) => input.addEventListener('input', scheduleDraw));
+  [select,originalInput,circleInput].forEach((input) => input.addEventListener('change', scheduleDraw));
+  document.querySelector<HTMLButtonElement>('#transform-reset')!.addEventListener('click', () => { view = 4; tInput.value = '0.65'; scheduleDraw(); });
+  document.querySelector<HTMLButtonElement>('#transform-fullscreen')!.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen?.();
+  });
+  canvas.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    view = Math.max(1.2, Math.min(12, view * (event.deltaY > 0 ? 1.12 : 0.89)));
+    scheduleDraw();
+  }, { passive: false });
+  canvas.addEventListener('pointerdown', (event) => { dragStart = { x: event.clientX, y: event.clientY, view }; canvas.setPointerCapture(event.pointerId); });
+  canvas.addEventListener('pointermove', (event) => {
+    if (!dragStart || event.buttons === 0) return;
+    view = Math.max(1.2, Math.min(12, dragStart.view * (1 + (event.clientY - dragStart.y) / 220)));
+    scheduleDraw();
+  });
+  canvas.addEventListener('pointerup', () => { dragStart = null; });
+  new MutationObserver(scheduleDraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new ResizeObserver(scheduleDraw).observe(stage);
+
+  let direction = 1;
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!playInput.checked) return;
+    let t = Number(tInput.value) + direction * 0.004;
+    if (t >= 1) { t = 1; direction = -1; }
+    if (t <= 0) { t = 0; direction = 1; }
+    tInput.value = t.toFixed(3);
+    draw();
+  }
+  scheduleDraw(); animate();
+</script>

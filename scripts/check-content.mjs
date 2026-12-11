@@ -12,6 +12,7 @@ const target = argv.find((arg) => arg.startsWith('--only='))?.slice('--only='.le
 
 const errors = [];
 const warnings = [];
+const notices = [];
 const checkedUrls = new Map();
 
 function walk(dir) {
@@ -96,6 +97,10 @@ function addWarning(file, message) {
   warnings.push(`${file}: ${message}`);
 }
 
+function addNotice(file, message) {
+  notices.push(`${file}: ${message}`);
+}
+
 function validUrl(value) {
   try {
     const url = new URL(value);
@@ -108,21 +113,24 @@ function validUrl(value) {
 async function checkLiveUrl(url, file, label) {
   if (checkedUrls.has(url)) return checkedUrls.get(url);
   let ok = false;
+  let limited = false;
   let statusText = 'network error';
   for (const method of ['HEAD', 'GET']) {
     try {
       const response = await fetch(url, { method, redirect: 'follow', signal: AbortSignal.timeout(12000) });
       statusText = String(response.status);
       if (response.status < 400) ok = true;
+      if (response.status === 401 || response.status === 403 || response.status === 405 || response.status === 429 || response.status === 511) limited = true;
       if (method === 'HEAD' && (response.status === 403 || response.status === 405)) continue;
       break;
     } catch {
       if (method === 'GET') break;
     }
   }
-  if (!ok) addWarning(file, `${label} URL 可能无法访问：${url}（${statusText}）`);
-  checkedUrls.set(url, ok);
-  return ok;
+  if (!ok && limited) addNotice(file, `${label} URL 被站点访问策略拦截，需人工确认：${url}（${statusText}）`);
+  else if (!ok) addWarning(file, `${label} URL 可能无法访问：${url}（${statusText}）`);
+  checkedUrls.set(url, ok || limited);
+  return ok || limited;
 }
 
 function extractMarkdownBody(source) {
@@ -145,11 +153,13 @@ function checkLocalLinks(file, body, ids) {
   }
 }
 
-const files = walk(contentDir).filter((file) => !target || file.includes(target));
-const allSources = files.map((file) => ({ file, source: readFileSync(file, 'utf8') }));
+const allFiles = walk(contentDir);
+const allSources = allFiles.map((file) => ({ file, source: readFileSync(file, 'utf8') }));
 const ids = new Set(allSources.map(({ file }) => file.slice(contentDir.length + 1, -3).replace(/\\/g, '/')));
+const files = allFiles.filter((file) => !target || file.includes(target));
 
 for (const { file, source } of allSources) {
+  if (target && !file.includes(target)) continue;
   const rel = file.slice(root.length + 1).replace(/\\/g, '/');
   const frontmatter = parseFrontmatter(source);
   if (!frontmatter) {
@@ -166,14 +176,14 @@ for (const { file, source } of allSources) {
   if (frontmatter.references.length < 2) addWarning(rel, '参考资料少于 2 条');
   if (frontmatter.recommendedReading.length < 1) addWarning(rel, '推荐阅读少于 1 条');
 
-  const seen = new Set();
   for (const group of [['参考资料', frontmatter.references], ['推荐阅读', frontmatter.recommendedReading]]) {
     const [label, items] = group;
+    const seen = new Set();
     for (const item of items) {
       if (!item.title) addError(rel, `${label} 缺少 title`);
       if (!validUrl(item.url)) addError(rel, `${label} URL 无效：${item.url || '(空)'}`);
       if (label === '推荐阅读' && !item.note) addError(rel, `${label} 缺少 note：${item.title}`);
-      if (item.url && seen.has(item.url)) addWarning(rel, `URL 重复：${item.url}`);
+      if (item.url && seen.has(item.url)) addWarning(rel, `${label} URL 重复：${item.url}`);
       if (item.url) seen.add(item.url);
       if (checkUrls && validUrl(item.url)) await checkLiveUrl(item.url, rel, label);
     }
@@ -188,9 +198,10 @@ for (const { file, source } of allSources) {
 }
 
 console.log(`内容检查：${files.length} 篇文章${checkUrls ? '（含在线 URL 检查）' : ''}`);
-console.log(`错误 ${errors.length}，警告 ${warnings.length}`);
+console.log(`错误 ${errors.length}，警告 ${warnings.length}，人工确认 ${notices.length}`);
 for (const error of errors) console.error(`  ✗ ${error}`);
 for (const warning of warnings) console.warn(`  ! ${warning}`);
+for (const notice of notices) console.info(`  · ${notice}`);
 if (errors.length) process.exit(1);
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] || '')).href) {

@@ -1,0 +1,83 @@
+---
+import { glossary } from '../data/glossary';
+
+interface Props {
+  compact?: boolean;
+  group?: string;
+  id?: string;
+}
+
+const { compact = false, group, id = 'glossary-table' } = Astro.props;
+const items = group ? glossary.filter((item) => item.group === group) : glossary;
+const shown = compact ? items.slice(0, 18) : items;
+---
+
+<section class="glossary-table" id={id} data-glossary-table>
+  <div class="glossary-head">
+    <div>
+      <h2>术语中英对照</h2>
+      <p>写作与检索时尽量采用这里的统一译名；点击中文可跳到相关文章。</p>
+    </div>
+    <label class="glossary-search">
+      <span class="sr-only">筛选术语</span>
+      <input type="search" placeholder="筛选中文 / English / 分组" data-glossary-search />
+    </label>
+  </div>
+
+  {group && <p class="meta">当前分组：{group}</p>}
+
+  <div class="glossary-scroll">
+    <table>
+      <thead><tr><th>中文</th><th>English</th><th>分组</th><th>说明</th></tr></thead>
+      <tbody>
+        {shown.map((item) => <tr data-glossary-row data-search={`${item.zh} ${item.en} ${(item.aliases ?? []).join(' ')} ${item.group ?? ''} ${item.note ?? ''}`.toLocaleLowerCase()}>
+          <td>{item.article ? <a href={item.article}>{item.zh}</a> : item.zh}</td>
+          <td lang="en">{item.en}</td>
+          <td>{item.group ?? '其他'}</td>
+          <td>{item.note ?? ''}</td>
+        </tr>)}
+      </tbody>
+    </table>
+  </div>
+  {compact && items.length > shown.length && <p class="meta">仅显示前 {shown.length} 条；完整术语表见 <a href="/topics/#glossary-table">概念速查</a>。</p>}
+  <p class="meta" data-glossary-empty hidden>没有找到匹配术语。</p>
+</section>
+
+<style>
+  .glossary-table{margin:34px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fbfcf8;scroll-margin-top:96px}
+  .glossary-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .glossary-head h2{margin:0;font-size:20px}
+  .glossary-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+  .glossary-search input{width:min(260px,100%);padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:inherit;font:inherit;font-size:12px}
+  .glossary-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#edf3eb;color:#314b3a;font-weight:700}
+  td:nth-child(2){font-family:'DM Sans',sans-serif}
+  td:nth-child(4){color:var(--muted)}
+  a{color:var(--green);font-weight:600}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  [data-glossary-row][hidden]{display:none}
+  html[data-theme="dark"] .glossary-table{background:#182019;border-color:var(--line)}
+  html[data-theme="dark"] th{background:#223027;color:#d9e2db}
+  html[data-theme="dark"] .glossary-search input{background:#121a14;border-color:var(--line);color:#e6ece6}
+  @media(max-width:620px){.glossary-head{align-items:stretch;flex-direction:column}.glossary-search input{width:100%}}
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-glossary-table]').forEach((table) => {
+    const input = table.querySelector<HTMLInputElement>('[data-glossary-search]');
+    const rows = [...table.querySelectorAll<HTMLTableRowElement>('[data-glossary-row]')];
+    const empty = table.querySelector<HTMLElement>('[data-glossary-empty]');
+    input?.addEventListener('input', () => {
+      const query = input.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const row of rows) {
+        const match = (row.dataset.search ?? '').includes(query);
+        row.hidden = !match;
+        if (match) visible += 1;
+      }
+      if (empty) empty.hidden = visible !== 0;
+    });
+  });
+</script>

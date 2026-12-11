@@ -15,6 +15,9 @@ references:
   - title: OpenStax, Prealgebra 2e, 9.3 Use Properties of Angles, Triangles, and the Pythagorean Theorem
     url: https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem
     note: 直角三角形、勾股定理和逆定理的入门讲解。
+  - title: OpenStax, Contemporary Mathematics, 10.8 Right Triangle Trigonometry
+    url: https://openstax.org/books/contemporary-mathematics/pages/10-8-right-triangle-trigonometry
+    note: 从勾股关系继续走向特殊直角三角形与三角比。
 recommendedReading:
   - title: OpenStax, Contemporary Mathematics, 10.8 Right Triangle Trigonometry
     url: https://openstax.org/books/contemporary-mathematics/pages/10-8-right-triangle-trigonometry

@@ -22,7 +22,7 @@ references:
     url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/12-5-conic-sections-in-polar-coordinates
     note: 圆锥曲线统一极坐标方程与离心率分类，承接本站圆锥曲线篇。
   - title: "Paul's Online Math Notes, Calculus II — Polar Coordinates"
-    url: https://tutorial.math.lamar.edu/classes/calcii/polarcoords.aspx
+    url: https://tutorial.math.lamar.edu/Classes/CalcII/PolarCoordinates.aspx
     note: 极坐标下的面积与弧长公式推导，给本文微元一节作核对。
 recommendedReading:
   - title: "OpenStax, Precalculus, Chapter 8"
