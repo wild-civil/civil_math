@@ -79,7 +79,7 @@ recommendedReading:
 
 6. **读图线索**　先看截面角 $\beta$ 与半顶角 $\alpha$ 的关系，再看 $e$；图给出空间直观，焦点—准线定义给出代数入口。
 
-7. **后续连接**　通向[极坐标与参数方程](/knowledge/geometry/polar-coordinates/)、[二次型](/knowledge/linear-algebra/quadratic-forms/)、[天体轨道](/knowledge/applied-math/orbits/)与[抛物线天线应用](/knowledge/applied-math/parabolic-antennas/)。
+7. **后续连接**　通向[极坐标与参数方程](/knowledge/geometry/polar-coordinates/)、[二次型](/search/?q=二次型)、[天体轨道](/search/?q=天体轨道)与[抛物线天线应用](/search/?q=抛物线天线应用)。
 
 :::
 

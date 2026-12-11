@@ -100,4 +100,4 @@ $|AB|=3$、$|AC|=4$、$|BC|=\sqrt{3^2+4^2}=5$，由 $3^2+4^2=5^2$（勾股定理
 
 ### 延伸阅读
 
-坐标把几何变成了代数：[一次函数](/knowledge/functions/linear-functions/)的图像就是一条直线方程，[圆锥曲线](/knowledge/geometry/conic-sections/)把圆、椭圆、抛物线统一成二次方程；到 [向量与线性组合](/knowledge/linear-algebra/vectors-and-linear-combinations/)与 [线性代数](/knowledge/linear-algebra/matrices-and-systems/)，「坐标」会被进一步抽象成向量与矩阵。
+坐标把几何变成了代数：[一次函数](/knowledge/functions/linear-functions/)的图像就是一条直线方程，[圆锥曲线](/knowledge/geometry/conic-sections/)把圆、椭圆、抛物线统一成二次方程；到 [向量与线性组合](/knowledge/linear-algebra/vectors-and-linear-combinations/)与 [线性代数](/search/?q=线性代数)，「坐标」会被进一步抽象成向量与矩阵。

@@ -105,4 +105,4 @@ $$
 
 ### 延伸阅读
 
-把「等可能」推广到更一般的样本空间，高中 [概率与随机变量](/knowledge/probability/random-variables/)会引入随机变量与分布，本科 [概率空间与条件概率](/knowledge/probability/probability-spaces/)给出严格的公理化定义；而「用频率稳定到概率」的严格依据，是概率论里的大数定律。
+把「等可能」推广到更一般的样本空间，高中 [概率与随机变量](/knowledge/probability/random-variables/)会引入随机变量与分布，本科 [概率空间与条件概率](/search/?q=概率空间与条件概率)给出严格的公理化定义；而「用频率稳定到概率」的严格依据，是概率论里的大数定律。

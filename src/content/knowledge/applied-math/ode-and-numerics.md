@@ -107,7 +107,7 @@ recommendedReading:
 
 6. **数值方法线索**　欧拉法沿切线走，步长越大越容易偏离；Heun 法先预测再校正；RK4 用四个斜率加权，全局误差 $O(h^4)$。
 
-7. **后续连接**　通向[拉普拉斯变换](/knowledge/applied-math/laplace-transforms/)、[动力系统](/knowledge/applied-math/dynamical-systems/)、[数值分析](/knowledge/applied-math/numerical-analysis/)与[矩阵求导与矩阵微分](/knowledge/linear-algebra/matrix-calculus/)。
+7. **后续连接**　通向[拉普拉斯变换](/search/?q=拉普拉斯变换)、[动力系统](/search/?q=动力系统)、[数值分析](/search/?q=数值分析)与[矩阵求导与矩阵微分](/knowledge/linear-algebra/matrix-calculus/)。
 
 :::
 

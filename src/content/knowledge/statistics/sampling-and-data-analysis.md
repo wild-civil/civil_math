@@ -105,4 +105,4 @@ $$
 
 ### 延伸阅读
 
-「随机」的下一步是给不确定性定量：[随机事件与概率](/knowledge/probability/random-events-and-probability/)讲如何算可能性，[概率与随机变量](/knowledge/probability/random-variables/)把数据看成随机变量的实现；而「用样本估计总体」背后的极限理论，要到 [概率空间与条件概率](/knowledge/probability/probability-spaces/)与本科统计才严格展开。
+「随机」的下一步是给不确定性定量：[随机事件与概率](/knowledge/probability/random-events-and-probability/)讲如何算可能性，[概率与随机变量](/knowledge/probability/random-variables/)把数据看成随机变量的实现；而「用样本估计总体」背后的极限理论，要到 [概率空间与条件概率](/search/?q=概率空间与条件概率)与本科统计才严格展开。

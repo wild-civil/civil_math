@@ -1,9 +1,38 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { glossary } from '../../data/glossary';
+import { curriculum } from '../../data/curriculum';
 const entries=(await getCollection('knowledge',({data})=>data.status==='ready'||data.status==='checked')).sort((a,b)=>a.data.order-b.data.order);
+// 搜索不只索引标题/描述：把术语表词条、课程表课名、全站「后续主题线索」与章节标题
+// 当作候选词，凡在某篇正文里出现过的就并入该篇的可搜索文本；另外把每篇自己的线索词
+// 也并进去，保证文章底部的线索跳转落到搜索页时一定有结果，而不是「没有找到匹配」。
+const lessonTitles = curriculum.flatMap((stage) =>
+  stage.modules.flatMap((module) => module.lessons.map((lesson) =>
+    lesson.title.replace(/^\[[^\]]*\]\s*/, '').trim())),
+);
+const topicWords = [...new Set(entries.flatMap((entry) => entry.data.next ?? []))];
+const headingWords = [...new Set(entries.flatMap((entry) =>
+  (entry.body ?? '').split('\n')
+    .filter((line) => /^#{2,3}\s/.test(line))
+    .map((line) => line.replace(/^#+\s*/, '').trim()),
+))];
+const glossaryWords = glossary.flatMap((item) => [item.zh, ...(item.aliases ?? [])]);
+const candidates = [...new Set([...lessonTitles, ...topicWords, ...headingWords, ...glossaryWords])]
+  .filter((word) => word && word.length >= 2);
+const searchIndex = new Map(entries.map((entry) => {
+  const body = entry.body ?? '';
+  const hits = candidates.filter((word) => body.includes(word));
+  const linkLabels = [...body.matchAll(/\[([^\]]+)\]\([^)]+\)/g)].map((match) => match[1].trim());
+  const text = [...new Set([
+    entry.data.title, entry.data.description,
+    ...entry.data.stages, ...entry.data.branches,
+    ...(entry.data.next ?? []), ...hits, ...linkLabels,
+  ])].join(' ');
+  return [entry.id, text];
+}));
 ---
-<BaseLayout title="搜索数学知识"><div class="content-wrap"><span class="eyebrow">FIND A TOPIC</span><h1>搜索数学知识</h1><p class="intro">按概念名称、学段或数学分支查找已发布的内容。</p><label class="search-label" for="knowledge-search">搜索关键词</label><input id="knowledge-search" class="search-input" type="search" placeholder="例如：函数、初中、几何" autocomplete="off" /><p class="meta" id="search-count" aria-live="polite">共 {entries.length} 篇内容</p><div class="article-grid" id="search-results">{entries.map((entry)=><a class="article search-result" href={`/knowledge/${entry.id}/`} data-search={`${entry.data.title} ${entry.data.description} ${entry.data.stages.join(' ')} ${entry.data.branches.join(' ')}`}><h3>{entry.data.title}</h3><p>{entry.data.description}</p>{entry.data.stages.map((stage)=><span class="pill">{stage}</span>)}{entry.data.branches.map((branch)=><span class="pill">{branch}</span>)}</a>)}</div><p id="search-empty" class="meta" hidden>没有找到匹配的内容。可以试试更短的关键词。</p></div>
+<BaseLayout title="搜索数学知识"><div class="content-wrap"><span class="eyebrow">FIND A TOPIC</span><h1>搜索数学知识</h1><p class="intro">按概念名称、学段或数学分支查找已发布的内容。</p><label class="search-label" for="knowledge-search">搜索关键词</label><input id="knowledge-search" class="search-input" type="search" placeholder="例如：函数、初中、几何" autocomplete="off" /><p class="meta" id="search-count" aria-live="polite">共 {entries.length} 篇内容</p><div class="article-grid" id="search-results">{entries.map((entry)=><a class="article search-result" href={`/knowledge/${entry.id}/`} data-search={searchIndex.get(entry.id)}><h3>{entry.data.title}</h3><p>{entry.data.description}</p>{entry.data.stages.map((stage)=><span class="pill">{stage}</span>)}{entry.data.branches.map((branch)=><span class="pill">{branch}</span>)}</a>)}</div><p id="search-empty" class="meta" hidden>没有找到匹配的内容。可以试试更短的关键词。</p></div>
 <script>
   const input=document.querySelector<HTMLInputElement>('#knowledge-search');
   const cards=[...document.querySelectorAll<HTMLElement>('.search-result')];

@@ -146,16 +146,18 @@ function checkLocalLinks(file, body, ids) {
     if (!existsSync(full)) addError(file, `图片不存在：${target}`);
   }
 
-  const knowledgePattern = /\]\/knowledge\/([^/#)]+)\/?(?:#[^)]*)?\)/g;
+  const knowledgePattern = /\]\(\/knowledge\/([^)#]+)(?:#[^)]*)?\)/g;
   for (const match of body.matchAll(knowledgePattern)) {
-    const id = match[1];
+    const id = match[1].replace(/\/$/, '');
     if (id && !ids.has(id)) addError(file, `内部文章链接目标不存在：${id}`);
   }
 }
 
 const allFiles = walk(contentDir);
 const allSources = allFiles.map((file) => ({ file, source: readFileSync(file, 'utf8') }));
-const ids = new Set(allSources.map(({ file }) => file.slice(contentDir.length + 1, -3).replace(/\\/g, '/')));
+const ids = new Set(allSources
+  .filter(({ source }) => isPublishedStatus(parseFrontmatter(source)?.status))
+  .map(({ file }) => file.slice(contentDir.length + 1, -3).replace(/\\/g, '/')));
 const files = allFiles.filter((file) => !target || file.includes(target));
 
 for (const { file, source } of allSources) {
