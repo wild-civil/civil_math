@@ -63,7 +63,8 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
 .context-lessons,.branch-related{list-style:none;margin:0;padding:0}
 .context-lessons li{margin:3px 0}
 .context-lessons a,.context-lessons li>span,.branch-related a{display:block;padding:6px 8px;border-radius:6px;line-height:1.5}
-.context-lessons li.current a{background:var(--green);color:#fff;font-weight:700;box-shadow:inset 3px 0 0 #a9d2b4}
+/* 试验：先关掉深绿底白字，只保留左侧亮条与加粗，对比后再决定留哪套 */
+.context-lessons li.current a,.context-lessons li a[aria-current="page"]{/* background:var(--green);color:#fff; */font-weight:700;box-shadow:inset 3px 0 0 #a9d2b4}
 .context-lessons li>span{color:#8a958d}
 .context-lessons small{display:block;color:#98a29a;font-size:10px}
 .context-more{margin-top:12px;border-top:1px solid #e8ede6}
@@ -192,7 +193,7 @@ html[data-theme="dark"] .prose .admonition{border-color:color-mix(in srgb,var(--
 html[data-theme="dark"] .prose .admonition-title{background:color-mix(in srgb,var(--adm) 18%,#1b241d);color:color-mix(in srgb,var(--adm) 75%,#f5f7f1);border-bottom-color:color-mix(in srgb,var(--adm) 30%,#314138)}
 html[data-theme="dark"] .prose .admonition-collapsible{background:color-mix(in srgb,var(--adm) 8%,#182019)}
 html[data-theme="dark"] .article-toc a:hover,html[data-theme="dark"] .context-more a:hover,html[data-theme="dark"] .branch-related a:hover{background:#223027;color:#bfe4c9}
-html[data-theme="dark"] .context-lessons li.current a{background:#3c8b64;color:#fff;box-shadow:inset 3px 0 0 #9cc8ab}
+html[data-theme="dark"] .context-lessons li.current a,html[data-theme="dark"] .context-lessons li a[aria-current="page"]{/* background:#3c8b64;color:#fff; */box-shadow:inset 3px 0 0 #9cc8ab}
 html[data-theme="dark"] .reading-width-options button{color:var(--muted)}
 html[data-theme="dark"] .reading-width-options button:hover{background:#223027;color:#bfe4c9}
 html[data-theme="dark"] .reading-width-options button[aria-pressed="true"],html[data-theme="dark"] .button.primary{background:var(--green);color:#102016}
@@ -310,3 +311,7 @@ html[data-theme="dark"] .prose figure.geogebra-embed iframe{background:#f5f7f1}
 html[data-theme="dark"] .prose figure.geogebra-embed{background:#182019;border-color:var(--line)}
 html[data-theme="dark"] .prose figure.geogebra-embed iframe{background:#f5f7f1}
 @media(max-width:620px){.prose figure.geogebra-embed{padding:8px}.prose figure.geogebra-embed iframe{height:420px}}
+
+/* 术语首现英文上标：右侧留白保证与后文不粘连；文末对照行用逗号分隔 */
+.prose .term-en{font-size:.68em;line-height:0;vertical-align:super;color:var(--muted);font-weight:400;letter-spacing:0;margin:0 .18em 0 .1em;white-space:nowrap}
+.term-line{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.9}

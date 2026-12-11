@@ -10,7 +10,7 @@
     <path d="M525 260L615 260L525 140Z"/>
   </g>
   <g stroke="#20314d" stroke-width="2.5" fill="none">
-    <path d="M125 239h21v21M525 239h13v13h-13"/>
+    <path d="M125 239h21v21M525 246h13v13h-13"/>
     <path d="M125 120v140M525 200v60" stroke-dasharray="5 5" opacity="0.5"/>
   </g>
   <g font-family="sans-serif" text-anchor="middle">

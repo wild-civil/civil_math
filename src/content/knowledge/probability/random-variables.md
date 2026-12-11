@@ -583,11 +583,13 @@ $$\sum_{k=0}^n P(X=k)=\sum_{k=0}^n C_n^k p^k q^{n-k}=(p+q)^n=1^n=1.$$
 $$E(X)=\sum_{i=1}^n E(X_i)=np,\qquad D(X)=\sum_{i=1}^n D(X_i)=n\,pq.$$
 第二条用了独立时方差可加，第一条甚至不需要独立。
 
-*路线二（直接求和，展示完整代数）*：利用恒等式 $kC_n^k=nC_{n-1}^{k-1}$（由 $C_n^k=\frac{n}{k}C_{n-1}^{k-1}$ 变形），
-$$\begin{aligned}
-E(X)&=\sum_{k=0}^n k\,C_n^k p^k q^{n-k}=\sum_{k=1}^n n\,C_{n-1}^{k-1}p^k q^{n-k}\\
-&=np\sum_{j=0}^{n-1}C_{n-1}^{j}p^{j}q^{\,n-1-j}=np(p+q)^{n-1}=np.
-\end{aligned}$$
+*路线二（直接求和，展示完整代数）*：利用恒等式 $kC_n^k=nC_{n-1}^{k-1}$（由 $C_n^k=\frac{n}{k}C_{n-1}^{k-1}$ 变形），先把 $kC_n^k$ 换成 $nC_{n-1}^{k-1}$：
+
+$$E(X)=\sum_{k=0}^n k\,C_n^k p^k q^{n-k}=\sum_{k=1}^n n\,C_{n-1}^{k-1}p^k q^{n-k}.$$
+
+再令 $j=k-1$，把 $p^k=p\cdot p^{j}$ 中的 $np$ 提到求和号外，剩下的和正是 $(p+q)^{n-1}$ 的二项式展开：
+
+$$E(X)=np\sum_{j=0}^{n-1}C_{n-1}^{j}p^{j}q^{\,n-1-j}=np(p+q)^{n-1}=np.$$
 再算 $E[X(X-1)]$（用 $k(k-1)C_n^k=n(n-1)C_{n-2}^{k-2}$）：
 $$E[X(X-1)]=n(n-1)p^2(p+q)^{n-2}=n(n-1)p^2,$$
 于是 $E(X^2)=E[X(X-1)]+E(X)=n(n-1)p^2+np$，代入计算式

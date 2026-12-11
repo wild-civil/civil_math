@@ -114,6 +114,53 @@ export const glossary: GlossaryTerm[] = [
   { zh: '地心地固坐标系', en: 'Earth-Centered, Earth-Fixed (ECEF)', aliases: ['ECEF'], group: '坐标系' },
   { zh: '地心惯性坐标系', en: 'Earth-Centered Inertial (ECI)', aliases: ['ECI'], group: '坐标系' },
   { zh: 'WGS84', en: 'World Geodetic System 1984', group: '坐标系' },
+
+  // 小学 · 数与运算
+  { zh: '自然数', en: 'natural number', group: '小学·数与运算', note: '用来数个数和排顺序的非负整数。' },
+  { zh: '位值', en: 'place value', group: '小学·数与运算', note: '同一个数字占在不同数位上代表不同数量。' },
+  { zh: '数位', en: 'digit position', group: '小学·数与运算' },
+  { zh: '加法', en: 'addition', group: '小学·数与运算' },
+  { zh: '减法', en: 'subtraction', group: '小学·数与运算' },
+  { zh: '乘法', en: 'multiplication', group: '小学·数与运算' },
+  { zh: '除法', en: 'division', group: '小学·数与运算' },
+  { zh: '估算', en: 'estimation', group: '小学·数与运算', note: '用便于口算的近似数先判断量级。' },
+  { zh: '运算律', en: 'laws of operations', group: '小学·数与运算' },
+  { zh: '交换律', en: 'commutative law', group: '小学·数与运算' },
+  { zh: '结合律', en: 'associative law', group: '小学·数与运算' },
+  { zh: '分配律', en: 'distributive law', group: '小学·数与运算' },
+  { zh: '分数', en: 'fraction', group: '小学·数与运算', note: '把单位 1 平均分成若干份后取其中几份。' },
+  { zh: '分子', en: 'numerator', group: '小学·数与运算' },
+  { zh: '分母', en: 'denominator', group: '小学·数与运算' },
+  { zh: '等值分数', en: 'equivalent fraction', group: '小学·数与运算' },
+  { zh: '小数', en: 'decimal', group: '小学·数与运算' },
+  { zh: '百分数', en: 'percentage', group: '小学·数与运算' },
+  { zh: '比', en: 'ratio', group: '小学·数与运算' },
+  { zh: '比例', en: 'proportion', group: '小学·数与运算' },
+  { zh: '单位率', en: 'unit rate', group: '小学·数与运算' },
+  { zh: '单位', en: 'unit', group: '小学·数与运算' },
+  { zh: '质数', en: 'prime number', group: '小学·数与运算' },
+  { zh: '因数', en: 'factor', group: '小学·数与运算' },
+  { zh: '倍数', en: 'multiple', group: '小学·数与运算' },
+  { zh: '数轴', en: 'number line', group: '小学·数与运算' },
+  { zh: '浓度', en: 'concentration', group: '小学·数与运算' },
+  { zh: '量纲', en: 'dimension', group: '小学·数与运算' },
+
+  // 小学 · 图形与几何
+  { zh: '角', en: 'angle', group: '小学·图形与几何' },
+  { zh: '三角形', en: 'triangle', group: '小学·图形与几何' },
+  { zh: '四边形', en: 'quadrilateral', group: '小学·图形与几何' },
+  { zh: '圆', en: 'circle', group: '小学·图形与几何' },
+  { zh: '周长', en: 'perimeter', group: '小学·图形与几何' },
+  { zh: '面积', en: 'area', group: '小学·图形与几何' },
+  { zh: '体积', en: 'volume', group: '小学·图形与几何' },
+  { zh: '表面积', en: 'surface area', group: '小学·图形与几何' },
+
+  // 小学 · 统计与概率
+  { zh: '平均数', en: 'mean / average', group: '小学·统计与概率' },
+  { zh: '中位数', en: 'median', group: '小学·统计与概率' },
+  { zh: '众数', en: 'mode', group: '小学·统计与概率' },
+  { zh: '可能性', en: 'likelihood', group: '小学·统计与概率' },
+  { zh: '统计图', en: 'statistical chart', group: '小学·统计与概率' },
 ];
 
 export const glossaryByZh = new Map(glossary.map((item) => [item.zh, item]));

@@ -14,8 +14,21 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const allEntries = await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked');
 const publishedIds = new Set(allEntries.map((item) => item.id));
-const previous = entry.data.previousArticle ? allEntries.find((item) => item.id === entry.data.previousArticle) : undefined;
-const nextArticle = entry.data.nextArticle ? allEntries.find((item) => item.id === entry.data.nextArticle) : undefined;
+// 课程顺序以 curriculum.ts 为唯一数据源：展平后按索引取前后课，不再依赖每篇文章手写的 nextArticle。
+const lessonOrder = curriculum.flatMap((stage) =>
+  stage.modules.flatMap((module) => module.lessons.map((lesson) => lesson.article)),
+);
+const findPublished = (id) => (id ? allEntries.find((item) => item.id === id) : undefined);
+const lessonIndex = lessonOrder.indexOf(entry.id);
+let previous = findPublished(entry.data.previousArticle);
+let nextArticle = findPublished(entry.data.nextArticle);
+if (lessonIndex >= 0) {
+  // 跳过「计划中」的课；学段末自然接到下一学段首课，形成一条不断尾的自学链。
+  const prevId = lessonOrder.slice(0, lessonIndex).reverse().find((id) => publishedIds.has(id));
+  const nextId = lessonOrder.slice(lessonIndex + 1).find((id) => publishedIds.has(id));
+  previous = findPublished(prevId);
+  nextArticle = findPublished(nextId);
+}
 const learningPath = curriculum.flatMap((stage) =>
   stage.modules.map((module) => ({ stage, module })).filter(({ stage, module }) =>
     entry.data.stages.includes(stage.name) && module.lessons.some((lesson) => lesson.article === entry.id),
@@ -55,7 +68,6 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
     <h1>{entry.data.title}</h1>
     <p class="intro">{entry.data.description}</p>
     {entry.data.prerequisites.length > 0 && <p class="meta">读这篇前，建议熟悉：{entry.data.prerequisites.join('、')}</p>}
-    {termHints.length > 0 && <details class="term-hints"><summary>本文术语中英对照（自动提示）</summary><div class="term-hints-list">{termHints.map((hint) => <span>{hint}</span>)}</div></details>}
 
     <div class="reading-toolbar" aria-label="阅读设置">
       {tocHeadings.length > 1 && <button class="toc-toggle" type="button" data-toc-toggle aria-controls="article-toc" aria-expanded="false"><span aria-hidden="true">☰</span> 目录</button>}
@@ -96,7 +108,7 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
             {learningPath.module.lessons.map((lesson) => {
               const isCurrent = lesson.article === entry.id;
               const isPublished = publishedIds.has(lesson.article);
-              return <li class:current={isCurrent}>
+              return <li class={isCurrent ? 'current' : undefined}>
                 {isPublished
                   ? <a href={`/knowledge/${lesson.article}/`} aria-current={isCurrent ? 'page' : undefined}>{lesson.title}</a>
                   : <span>{lesson.title}<small>计划中</small></span>}
@@ -127,7 +139,8 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
     {entry.data.next.length > 0 && <section class="reading-panel"><h2>后续主题线索</h2><div class="reading-links">{entry.data.next.map((topic) => <span class="pill">{topic}</span>)}</div></section>}
     {entry.data.recommendedReading.length > 0 && <section class="reading-panel"><h2>推荐阅读</h2><ul>{entry.data.recommendedReading.map((item) => <li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a><span>{item.note}</span></li>)}</ul></section>}
     {entry.data.references.length > 0 && <section class="reading-panel references"><h2>参考资料</h2><ol>{entry.data.references.map((item) => <li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>{item.note && <span>{item.note}</span>}</li>)}</ol></section>}
-    {(entry.data.previousArticle || entry.data.nextArticle) && <nav class="article-pagination" aria-label="上一篇和下一篇">
+    {termHints.length > 0 && <p class="term-line">本篇术语：{termHints.map((hint, index) => <>{index > 0 && ', '}{hint}</>)}</p>}
+    {(previous || nextArticle) && <nav class="article-pagination" aria-label="上一篇和下一篇">
       {previous ? <a class="page-turn previous" href={`/knowledge/${previous.id}/`}><span>← 上一篇</span><strong>{previous.data.title}</strong><small>{previous.data.description}</small></a> : <span></span>}
       {nextArticle ? <a class="page-turn next" href={`/knowledge/${nextArticle.id}/`}><span>下一篇 →</span><strong>{nextArticle.data.title}</strong><small>{nextArticle.data.description}</small></a> : <span></span>}
     </nav>}
