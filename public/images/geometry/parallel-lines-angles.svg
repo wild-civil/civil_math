@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
+<title>平行线被截线所截的三类角</title>
+<desc>两条水平平行线被一条斜线所截，用相同颜色标出同位角、内错角与同旁内角的位置关系。</desc>
+<rect x="0" y="0" width="680" height="300" fill="#fbfcfe"/>
+<text x="40" y="36" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">截线造出的三类角</text>
+
+<line x1="70" y1="100" x2="610" y2="100" stroke="#334155" stroke-width="2"/>
+<line x1="70" y1="230" x2="610" y2="230" stroke="#334155" stroke-width="2"/>
+<line x1="210" y1="55" x2="410" y2="275" stroke="#64748b" stroke-width="2"/>
+
+<path d="M210 100 L245 100 A35 35 0 0 0 224 79 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M210 230 L245 230 A35 35 0 0 0 224 209 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="268" y="88" font-family="sans-serif" font-size="13" fill="#1d4ed8">同位角（F 形）</text>
+<text x="268" y="218" font-family="sans-serif" font-size="13" fill="#1d4ed8">同位角相等 ⇒ 平行</text>
+
+<path d="M210 100 L175 100 A35 35 0 0 1 196 121 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<path d="M360 230 L395 230 A35 35 0 0 0 374 209 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="60" y="150" font-family="sans-serif" font-size="13" fill="#15803d">内错角（Z 形）</text>
+<text x="420" y="205" font-family="sans-serif" font-size="13" fill="#15803d">内错角相等 ⇒ 平行</text>
+
+<path d="M210 100 L245 100 A35 35 0 0 1 224 121 Z" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+<path d="M360 230 L395 230 A35 35 0 0 1 374 251 Z" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+<text x="430" y="80" font-family="sans-serif" font-size="13" fill="#be185d">同旁内角（U 形）</text>
+<text x="430" y="105" font-family="sans-serif" font-size="13" fill="#be185d">互补 ⇒ 平行</text>
+
+<text x="40" y="288" font-family="sans-serif" font-size="13" fill="#475569">已知角的关系用判定推平行；已知平行用性质推角的关系，两个方向不要混用。</text>
+</svg>

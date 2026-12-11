@@ -41,6 +41,18 @@ const stageLinks = entry.data.stages.map((stage) => {
 });
 const branchLinks = entry.data.branches.map((branch) => ({ label: branch, href: `/branches/#${encodeURIComponent(branch)}` }));
 const tocHeadings = headings.filter((heading) => heading.depth <= 3);
+// 「后续主题线索」是自由文本，不是文章 id：能精确对上已发布课名/标题的直达文章，
+// 其余落到站内搜索并自动带入关键词，保证每条线索都有落点、不产生死链。
+const publishedByTitle = new Map(allEntries.map((item) => [item.data.title.trim(), item.id]));
+const lessonTitles = new Map(curriculum.flatMap((stage) =>
+  stage.modules.flatMap((module) => module.lessons.map((lesson) => [
+    lesson.title.replace(/^\[[^\]]*\]\s*/, '').trim(), lesson.article,
+  ] as const)),
+).filter(([, article]) => publishedIds.has(article)));
+const topicHref = (topic: string) => {
+  const target = publishedByTitle.get(topic.trim()) ?? lessonTitles.get(topic.trim());
+  return target ? `/knowledge/${target}/` : `/search/?q=${encodeURIComponent(topic.trim())}`;
+};
 const termHints = [...new Set(glossary.filter((item) => {
   const needles = [item.zh, ...(item.aliases ?? [])];
   return needles.some((needle) => needle && entry.body?.includes(needle));
@@ -136,7 +148,7 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
       </aside>
     </div>
 
-    {entry.data.next.length > 0 && <section class="reading-panel"><h2>后续主题线索</h2><div class="reading-links">{entry.data.next.map((topic) => <span class="pill">{topic}</span>)}</div></section>}
+    {entry.data.next.length > 0 && <section class="reading-panel"><h2>后续主题线索</h2><div class="reading-links">{entry.data.next.map((topic) => <a class="pill pill-link" href={topicHref(topic)} target="_blank" rel="noopener noreferrer" title={`在新标签打开：${topic}`}>{topic}</a>)}</div></section>}
     {entry.data.recommendedReading.length > 0 && <section class="reading-panel"><h2>推荐阅读</h2><ul>{entry.data.recommendedReading.map((item) => <li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a><span>{item.note}</span></li>)}</ul></section>}
     {entry.data.references.length > 0 && <section class="reading-panel references"><h2>参考资料</h2><ol>{entry.data.references.map((item) => <li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>{item.note && <span>{item.note}</span>}</li>)}</ol></section>}
     {termHints.length > 0 && <p class="term-line">本篇术语：{termHints.map((hint, index) => <>{index > 0 && ', '}{hint}</>)}</p>}

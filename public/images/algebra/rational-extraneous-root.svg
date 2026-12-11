@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
+<title>分式方程为什么必须验根</title>
+<desc>以 x/(x-1)=1/(x-1) 为例：去分母后解得 x=1，但代回原式分母为零，这个解是增根必须舍去，因此原方程无解。</desc>
+<rect width="680" height="300" fill="#fbfcfe"/>
+<text x="36" y="34" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">解分式方程：多出来的那一步</text>
+
+<rect x="32" y="66" width="190" height="156" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="48" y="98" font-family="sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">① 去分母</text>
+<text x="48" y="132" font-family="sans-serif" font-size="14" fill="#1f2937">x/(x−1) = 1/(x−1)</text>
+<text x="48" y="162" font-family="sans-serif" font-size="14" fill="#475569">两边同乘 (x−1)</text>
+<text x="48" y="192" font-family="sans-serif" font-size="13" fill="#64748b">前提：x−1 ≠ 0</text>
+
+<rect x="245" y="66" width="190" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="261" y="98" font-family="sans-serif" font-size="15" font-weight="700" fill="#15803d">② 解整式方程</text>
+<text x="261" y="148" font-family="sans-serif" font-size="24" font-weight="700" fill="#166534">x = 1</text>
+<text x="261" y="186" font-family="sans-serif" font-size="13" fill="#64748b">看起来已经解完了</text>
+
+<rect x="458" y="66" width="190" height="156" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="474" y="98" font-family="sans-serif" font-size="15" font-weight="700" fill="#b91c1c">③ 代回检验</text>
+<text x="474" y="132" font-family="sans-serif" font-size="14" fill="#1f2937">x−1 = 0</text>
+<text x="474" y="162" font-family="sans-serif" font-size="14" fill="#b91c1c">分母为 0 → 舍去</text>
+<text x="474" y="192" font-family="sans-serif" font-size="13" fill="#64748b">这个解叫「增根」</text>
+
+<g stroke="#94a3b8" stroke-width="2" fill="#94a3b8">
+  <path d="M226 144H240"/><path d="M240 144l-10-5v10z"/>
+  <path d="M439 144H453"/><path d="M453 144l-10-5v10z"/>
+</g>
+
+<text x="36" y="258" font-family="sans-serif" font-size="13" fill="#475569">去分母会把「分母不为 0」这个前提悄悄放宽，所以解出的每个数都要回原式检查。</text>
+<text x="36" y="282" font-family="sans-serif" font-size="13" fill="#475569">本例中 x = 1 恰好使分母为 0，因此原方程无解——不是解错了，是它根本不在允许取值里。</text>
+</svg>

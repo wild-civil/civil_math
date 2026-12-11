@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" role="img">
+<title>二元一次方程组的解是两条直线的交点</title>
+<desc>坐标系中，3x+2y=21 与 x+y=8 两条直线相交于点 (5,3)，该点坐标同时满足两个方程，是方程组的唯一解。</desc>
+<rect width="680" height="400" fill="#fbfcfe"/>
+<text x="36" y="30" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">两个条件相交，通常只剩一个点</text>
+
+<path d="M90 350H612" stroke="#94a3b8" stroke-width="2"/>
+<path d="M612 350l-12-6v12z" fill="#94a3b8"/>
+<path d="M90 350V42" stroke="#94a3b8" stroke-width="2"/>
+<path d="M90 42l-6 12h12z" fill="#94a3b8"/>
+<text x="620" y="356" font-family="sans-serif" font-size="14" fill="#68776f">x</text>
+<text x="76" y="36" font-family="sans-serif" font-size="14" fill="#68776f">y</text>
+<text x="70" y="368" font-family="sans-serif" font-size="13" fill="#68776f">O</text>
+
+<g stroke="#e2e8f0" stroke-width="1">
+  <path d="M148 346v8M206 346v8M264 346v8M322 346v8M380 346v8M438 346v8M496 346v8M554 346v8"/>
+  <path d="M86 314h8M86 278h8M86 242h8M86 206h8M86 170h8M86 134h8M86 98h8M86 62h8"/>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">
+  <text x="148" y="366">1</text><text x="206" y="366">2</text><text x="264" y="366">3</text><text x="322" y="366">4</text>
+  <text x="380" y="366">5</text><text x="438" y="366">6</text><text x="496" y="366">7</text><text x="554" y="366">8</text>
+</g>
+<g font-family="sans-serif" font-size="11" fill="#94a3b8" text-anchor="end">
+  <text x="80" y="318">1</text><text x="80" y="282">2</text><text x="80" y="246">3</text><text x="80" y="210">4</text>
+  <text x="80" y="174">5</text><text x="80" y="138">6</text><text x="80" y="102">7</text><text x="80" y="66">8</text>
+</g>
+
+<path d="M90 62L554 350" stroke="#d97706" stroke-width="3"/>
+<path d="M206 80L496 350" stroke="#2563eb" stroke-width="3"/>
+<text x="130" y="76" font-family="sans-serif" font-size="14" font-weight="600" fill="#2563eb">3x + 2y = 21</text>
+<text x="448" y="132" font-family="sans-serif" font-size="14" font-weight="600" fill="#d97706">x + y = 8</text>
+
+<path d="M380 242V350M90 242H380" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="380" cy="242" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+<text x="392" y="234" font-family="sans-serif" font-size="15" font-weight="700" fill="#dc2626">(5, 3)</text>
+
+<text x="36" y="388" font-family="sans-serif" font-size="13" fill="#475569">相交 → 唯一解；平行不重合 → 无解；重合 → 无穷多解。代数消元里的 0 = 5 与 0 = 0 正对应后两种。</text>
+</svg>
