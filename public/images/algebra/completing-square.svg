@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
+<title>配方法的面积模型</title>
+<desc>一个边长为 x 加二分之 b 的大正方形，由一个 x 平方正方形、两个二分之 b 乘 x 的矩形和一个二分之 b 平方的小正方形拼成，用来说明补上的那一项。</desc>
+<rect x="0" y="0" width="680" height="300" fill="#fbfcfe"/>
+<text x="40" y="40" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">把 x² + bx 补成一个完整正方形</text>
+<rect x="80" y="80" width="160" height="160" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<rect x="240" y="80" width="60" height="160" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+<rect x="80" y="240" width="160" height="60" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+<rect x="240" y="240" width="60" height="60" fill="#bbf7d0" stroke="#0f766e" stroke-width="2"/>
+<text x="160" y="165" font-family="sans-serif" font-size="20" fill="#1d4ed8" text-anchor="middle">x²</text>
+<text x="270" y="165" font-family="sans-serif" font-size="14" fill="#92400e" text-anchor="middle">bx/2</text>
+<text x="160" y="275" font-family="sans-serif" font-size="14" fill="#92400e" text-anchor="middle">bx/2</text>
+<text x="270" y="275" font-family="sans-serif" font-size="12" fill="#065f46" text-anchor="middle">(b/2)²</text>
+<text x="80" y="70" font-family="sans-serif" font-size="13" fill="#475569">x</text>
+<text x="330" y="60" font-family="sans-serif" font-size="13" fill="#475569">大正方形边长 x + b/2</text>
+<line x1="400" y1="100" x2="640" y2="100" stroke="#cbd5e1" stroke-width="1"/>
+<text x="400" y="132" font-family="sans-serif" font-size="15" fill="#1f2937">x² + bx = (x + b/2)² − (b/2)²</text>
+<text x="400" y="166" font-family="sans-serif" font-size="13" fill="#475569">蓝色是 x²，两块黄色合起来是 bx，</text>
+<text x="400" y="188" font-family="sans-serif" font-size="13" fill="#475569">绿色的小方块就是必须补上的 (b/2)²。</text>
+<text x="400" y="220" font-family="sans-serif" font-size="13" fill="#475569">补多少由一次项系数的一半决定，</text>
+<text x="400" y="242" font-family="sans-serif" font-size="13" fill="#475569">这正是求根公式与顶点式的同一个动作。</text>
+</svg>

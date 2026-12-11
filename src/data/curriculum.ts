@@ -33,22 +33,33 @@ export const curriculum = [
   },
   {
     name: '初中',
-    note: '从算术过渡到代数，用符号表示关系，并学习用理由支撑几何结论。',
+    note: '按《义务教育数学课程标准（2022 年版）》第四学段的四个学习领域组织：数与代数、图形与几何、统计与概率、综合与实践。',
     modules: [
       { title: '数与代数', lessons: [
         { title: '有理数与数轴', article: 'algebra/rational-numbers' },
         { title: '整式与因式分解', article: 'algebra/expressions-and-factoring' },
+        { title: '实数与二次根式', article: 'algebra/real-numbers-and-radicals' },
         { title: '方程与不等式', article: 'algebra/equations-and-inequalities' },
-      ]},
-      { title: '函数与图像', lessons: [
+        { title: '一元二次方程', article: 'algebra/quadratic-equations' },
         { title: '函数与映射', article: 'functions/what-is-a-function' },
         { title: '一次函数（加深）', article: 'functions/linear-functions' },
         { title: '反比例函数（加深）', article: 'functions/inverse-variation' },
+        { title: '二次函数', article: 'functions/quadratic-functions' },
       ]},
-      { title: '几何推理', lessons: [
+      { title: '图形与几何', lessons: [
         { title: '三角形全等与证明', article: 'geometry/congruence-and-proof' },
         { title: '相似三角形', article: 'geometry/similar-triangles' },
         { title: '勾股定理', article: 'geometry/pythagorean-theorem' },
+        { title: '四边形与圆', article: 'geometry/quadrilaterals-and-circles' },
+        { title: '图形的平移、旋转与轴对称', article: 'geometry/transformations' },
+        { title: '图形与坐标', article: 'geometry/coordinate-geometry' },
+      ]},
+      { title: '统计与概率', lessons: [
+        { title: '抽样、方差与数据分析', article: 'statistics/sampling-and-data-analysis' },
+        { title: '随机事件与概率', article: 'probability/random-events-and-probability' },
+      ]},
+      { title: '综合与实践', lessons: [
+        { title: '项目式学习与数学建模', article: 'applied-math/project-based-learning' },
       ]},
     ],
   },

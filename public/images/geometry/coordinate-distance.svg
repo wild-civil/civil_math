@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
+<title>坐标系中两点的距离与中点</title>
+<desc>平面直角坐标系中标出两点 A 与 B，用横纵差构成直角三角形表示距离公式，并标出线段 AB 的中点 M。</desc>
+<rect x="0" y="0" width="680" height="300" fill="#fbfcfe"/>
+<text x="40" y="40" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">两点距离 = 勾股定理，中点 = 坐标取平均</text>
+<line x1="80" y1="240" x2="500" y2="240" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="80" y1="60" x2="80" y2="270" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="504" y="244" font-family="sans-serif" font-size="13" fill="#475569">x</text>
+<text x="66" y="66" font-family="sans-serif" font-size="13" fill="#475569">y</text>
+<line x1="160" y1="200" x2="400" y2="200" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="400" y1="200" x2="400" y2="100" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="160" y1="200" x2="400" y2="100" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="160" cy="200" r="5" fill="#2563eb"/>
+<circle cx="400" cy="100" r="5" fill="#2563eb"/>
+<circle cx="400" cy="200" r="4" fill="#d97706"/>
+<circle cx="280" cy="150" r="5" fill="#0f766e"/>
+<text x="140" y="222" font-family="sans-serif" font-size="14" font-weight="600" fill="#1d4ed8">A(x₁, y₁)</text>
+<text x="408" y="96" font-family="sans-serif" font-size="14" font-weight="600" fill="#1d4ed8">B(x₂, y₂)</text>
+<text x="288" y="146" font-family="sans-serif" font-size="13" font-weight="600" fill="#0f766e">M 中点</text>
+<text x="270" y="194" font-family="sans-serif" font-size="12" fill="#92400e">Δx = x₂ − x₁</text>
+<text x="408" y="155" font-family="sans-serif" font-size="12" fill="#92400e">Δy</text>
+<text x="520" y="110" font-family="sans-serif" font-size="13" fill="#1f2937">|AB| = √(Δx² + Δy²)</text>
+<text x="520" y="140" font-family="sans-serif" font-size="13" fill="#1f2937">M = ((x₁+x₂)/2, (y₁+y₂)/2)</text>
+<text x="520" y="176" font-family="sans-serif" font-size="13" fill="#475569">横纵差是两条直角边，</text>
+<text x="520" y="198" font-family="sans-serif" font-size="13" fill="#475569">线段 AB 是斜边。</text>
+</svg>

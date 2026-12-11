@@ -161,6 +161,52 @@ export const glossary: GlossaryTerm[] = [
   { zh: '众数', en: 'mode', group: '小学·统计与概率' },
   { zh: '可能性', en: 'likelihood', group: '小学·统计与概率' },
   { zh: '统计图', en: 'statistical chart', group: '小学·统计与概率' },
+
+  // 初中 · 数与代数
+  { zh: '实数', en: 'real number', group: '初中·数与代数' },
+  { zh: '无理数', en: 'irrational number', group: '初中·数与代数' },
+  { zh: '平方根', en: 'square root', group: '初中·数与代数' },
+  { zh: '算术平方根', en: 'principal square root', group: '初中·数与代数' },
+  { zh: '二次根式', en: 'radical expression', group: '初中·数与代数' },
+  { zh: '一元二次方程', en: 'quadratic equation', group: '初中·数与代数' },
+  { zh: '判别式', en: 'discriminant', group: '初中·数与代数' },
+  { zh: '求根公式', en: 'quadratic formula', group: '初中·数与代数' },
+  { zh: '配方法', en: 'completing the square', group: '初中·数与代数' },
+  { zh: '抛物线', en: 'parabola', group: '初中·数与代数' },
+  { zh: '对称轴', en: 'axis of symmetry', group: '初中·数与代数' },
+  { zh: '顶点', en: 'vertex', group: '初中·数与代数' },
+  { zh: '根与系数的关系', en: 'relation between roots and coefficients', group: '初中·数与代数' },
+
+  // 初中 · 图形与几何
+  { zh: '平行四边形', en: 'parallelogram', group: '初中·图形与几何' },
+  { zh: '矩形', en: 'rectangle', group: '初中·图形与几何' },
+  { zh: '菱形', en: 'rhombus', group: '初中·图形与几何' },
+  { zh: '圆周角', en: 'inscribed angle', group: '初中·图形与几何' },
+  { zh: '切线', en: 'tangent line', group: '初中·图形与几何' },
+  { zh: '平移', en: 'translation', group: '初中·图形与几何' },
+  { zh: '旋转', en: 'rotation', group: '初中·图形与几何' },
+  { zh: '轴对称', en: 'axial symmetry / reflection', group: '初中·图形与几何' },
+  { zh: '全等变换', en: 'rigid transformation', group: '初中·图形与几何' },
+  { zh: '中心对称', en: 'central symmetry', group: '初中·图形与几何' },
+  { zh: '平面直角坐标系', en: 'Cartesian coordinate system', group: '初中·图形与几何' },
+  { zh: '位似', en: 'homothety / dilation', group: '初中·图形与几何' },
+
+  // 初中 · 统计与概率
+  { zh: '总体', en: 'population', group: '初中·统计与概率' },
+  { zh: '样本', en: 'sample', group: '初中·统计与概率' },
+  { zh: '抽样', en: 'sampling', group: '初中·统计与概率' },
+  { zh: '频数', en: 'frequency count', group: '初中·统计与概率' },
+  { zh: '频率', en: 'relative frequency', group: '初中·统计与概率' },
+  { zh: '频数分布直方图', en: 'frequency histogram', group: '初中·统计与概率' },
+  { zh: '随机事件', en: 'random event', group: '初中·统计与概率' },
+  { zh: '树状图', en: 'tree diagram', group: '初中·统计与概率' },
+  { zh: '列表法', en: 'listing method', group: '初中·统计与概率' },
+  { zh: '用频率估计概率', en: 'estimating probability by frequency', group: '初中·统计与概率' },
+
+  // 初中 · 综合与实践
+  { zh: '数学建模', en: 'mathematical modeling', group: '初中·综合与实践' },
+  { zh: '项目式学习', en: 'project-based learning', group: '初中·综合与实践' },
+  { zh: '模型检验', en: 'model validation', group: '初中·综合与实践' },
 ];
 
 export const glossaryByZh = new Map(glossary.map((item) => [item.zh, item]));
