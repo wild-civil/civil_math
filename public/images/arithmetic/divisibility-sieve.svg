@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img">
-<title>2、3、5 的倍数与整除判定</title>
-<desc>三条数带分别列出 2、3、5 的倍数，右侧说明看末位与看各位数字之和的判定方法，底部给出十进制位值的理由。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-labelledby="title desc">
+<title id="title">2、3、5 的倍数与整除判定</title>
+<desc id="desc">三条数带分别列出 2、3、5 的倍数，右侧说明看末位与看各位数字之和的判定方法，底部给出十进制位值的理由。</desc>
 <rect x="0" y="0" width="680" height="320" fill="#fbfcfe"/>
 <text x="40" y="42" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">整除特征：从倍数里找规律</text>
 <text x="40" y="92" font-family="sans-serif" font-size="14" fill="#1f2937">2 的倍数</text>

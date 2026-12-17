@@ -1,6 +1,6 @@
-<svg viewBox="0 0 680 350" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>大地坐标与 ECEF 的正反算流程</title>
-  <desc>正算由 B、L、H 经卯酉圈曲率半径 N 直接算 X、Y、Z；反算由 X、Y、Z 经辅助角与 Bowring 迭代得到 B、L、H。</desc>
+<svg viewBox="0 0 680 350" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">大地坐标与 ECEF 的正反算流程</title>
+  <desc id="desc">正算由 B、L、H 经卯酉圈曲率半径 N 直接算 X、Y、Z；反算由 X、Y、Z 经辅助角与 Bowring 迭代得到 B、L、H。</desc>
   <rect x="0" y="0" width="680" height="350" fill="#ffffff"/>
 
   <text x="40" y="46" fill="#185FA5" font-size="15" font-weight="500">正算　B, L, H → X, Y, Z（一步到位）</text>

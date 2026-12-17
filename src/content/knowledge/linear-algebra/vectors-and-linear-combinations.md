@@ -22,6 +22,14 @@ recommendedReading:
     url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-8-vectors
     note: 先用平面和空间中的箭头熟悉向量运算。
 ---
+:::definition[向量与线性组合]
+
+**向量**是同时带大小与方向的量，在坐标系中记作 $\mathbf v=(v_1,\dots,v_n)$；给定向量 $\mathbf u_1,\dots,\mathbf u_k$ 与标量 $c_1,\dots,c_k$，式子 $c_1\mathbf u_1+\cdots+c_k\mathbf u_k$ 叫它们的**线性组合**，所有线性组合构成的集合叫**张成空间**。
+
+**术语**：向量（vector）、标量（scalar）、线性组合（linear combination）、张成（span）、线性相关（linear dependence）。
+
+:::
+
 
 :::tip[交互工具]
 

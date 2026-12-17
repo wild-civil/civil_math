@@ -22,6 +22,14 @@ recommendedReading:
     url: https://openstax.org/books/contemporary-mathematics/pages/1-introduction
     note: 从集合语言继续到计数、概率和更多集合运算。
 ---
+:::definition[集合与逻辑记号]
+
+**集合**是由确定对象组成的整体，$A=\{x\mid P(x)\}$ 表示「所有满足性质 $P$ 的 $x$」；$x\in A$ 表示属于关系。量词 $\forall$（任意）与 $\exists$（存在）把命题写成可判定的形式，$P\Rightarrow Q$ 表示「若 $P$ 则 $Q$」。
+
+**术语**：集合（set）、元素（element）、子集（subset）、量词（quantifier）、命题（proposition）、蕴含（implication）。
+
+:::
+
 
 ## 为什么先学集合？
 

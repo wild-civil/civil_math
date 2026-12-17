@@ -1,6 +1,6 @@
-<svg viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>四类常见极坐标曲线</title>
-  <desc>并排画出四类极坐标曲线：圆 r 等于 2cosθ、四瓣玫瑰线 r 等于 3cos2θ、心形线 r 等于 1 加 cosθ、阿基米德螺线 r 等于 θ，各标注方程。</desc>
+<svg viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">四类常见极坐标曲线</title>
+  <desc id="desc">并排画出四类极坐标曲线：圆 r 等于 2cosθ、四瓣玫瑰线 r 等于 3cos2θ、心形线 r 等于 1 加 cosθ、阿基米德螺线 r 等于 θ，各标注方程。</desc>
   <rect x="0" y="0" width="680" height="430" fill="#ffffff"/>
 
   <g transform="translate(85,175)">

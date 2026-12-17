@@ -1,6 +1,6 @@
-<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>复平面上的复数 z = 3 + 2i</title>
-  <desc>横轴为实轴，纵轴为虚轴。点 z 位于 (3,2)，从原点到该点的向量长度为模，与正实轴的夹角为辐角。</desc>
+<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">复平面上的复数 z = 3 + 2i</title>
+  <desc id="desc">横轴为实轴，纵轴为虚轴。点 z 位于 (3,2)，从原点到该点的向量长度为模，与正实轴的夹角为辐角。</desc>
   <rect x="0" y="0" width="560" height="420" fill="#ffffff"/>
 
   <line x1="50" y1="210" x2="520" y2="210" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>

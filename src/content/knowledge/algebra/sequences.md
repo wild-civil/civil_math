@@ -41,6 +41,14 @@ recommendedReading:
     url: https://tutorial.math.lamar.edu/Classes/CalcII/SeriesIntro.aspx
     note: 级数与数列的关系、收敛判别法的入门综述，接上本文的极限预告。
 ---
+:::definition[数列与递推]
+
+**数列**是定义在正整数集上的函数 $n\mapsto a_n$；直接给出 $a_n$ 关于 $n$ 的式子叫**通项**，用前若干项决定后一项的式子叫**递推**。前 $n$ 项和 $S_n=\sum_{k=1}^n a_k$ 满足 $a_n=S_n-S_{n-1}$。
+
+**术语**：数列（sequence）、通项（general term）、递推（recurrence）、前 n 项和（partial sum）、等差数列（arithmetic sequence）、等比数列（geometric sequence）。
+
+:::
+
 
 ## 引子：离散变化、复利与分割逼近
 

@@ -32,6 +32,14 @@ recommendedReading:
     url: https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_2e_(OpenStax)/08%3A_Further_Applications_of_Trigonometry/8.06%3A_Polar_Form_of_Complex_Numbers
     note: 想巩固"极坐标 ↔ 复数三角形式"的转换，这篇例题密集。
 ---
+:::definition[极坐标与参数方程]
+
+取极点 $O$ 与极轴，平面上一点用 $(r,\theta)$ 表示：$r$ 是到极点的距离，$\theta$ 是与极轴的夹角，与直角坐标互化为 $x=r\cos\theta,\ y=r\sin\theta$。若把坐标都写成同一参数 $t$ 的函数 $(x(t),y(t))$，就叫**参数方程**。
+
+**术语**：极坐标（polar coordinates）、极点（pole）、极径（radius）、极角（polar angle）、参数方程（parametric equation）。
+
+:::
+
 
 <!-- 页面底部"参考资料"和"推荐阅读"来自上方 frontmatter 的 references / recommendedReading。 -->
 

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img">
-<title>条形图、折线图与扇形图的对照</title>
-<desc>左栏条形图用柱高比较各类数量，中栏折线图用点的升降表示随时间变化，右栏扇形图用扇形大小表示各部分占总体的比例。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-labelledby="title desc">
+<title id="title">条形图、折线图与扇形图的对照</title>
+<desc id="desc">左栏条形图用柱高比较各类数量，中栏折线图用点的升降表示随时间变化，右栏扇形图用扇形大小表示各部分占总体的比例。</desc>
 <rect x="0" y="0" width="680" height="320" fill="#fbfcfe"/>
 <text x="40" y="42" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">三种统计图，回答三种不同的问题</text>
 <rect x="40" y="60" width="190" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1"/>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img">
-<title>从不可能到一定的可能性刻度</title>
-<desc>一条从 0 到 1 的可能性刻度，依次标出掷骰子出 7 点、三红一白摸出白球、抛硬币正面、两枚硬币至少一枚正面、太阳从东边升起五种情形。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-labelledby="title desc">
+<title id="title">从不可能到一定的可能性刻度</title>
+<desc id="desc">一条从 0 到 1 的可能性刻度，依次标出掷骰子出 7 点、三红一白摸出白球、抛硬币正面、两枚硬币至少一枚正面、太阳从东边升起五种情形。</desc>
 <rect x="0" y="0" width="680" height="320" fill="#fbfcfe"/>
 <text x="40" y="42" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">可能性刻度：从不可能到一定</text>
 <rect x="60" y="140" width="140" height="40" fill="#eff6ff" stroke="#94a3b8" stroke-width="0.8"/>

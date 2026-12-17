@@ -62,6 +62,14 @@ recommendedReading:
     url: http://met.reading.ac.uk/pplato2/h-flap/phys3_2.html
     note: 用圆锥截面解释轨道类型；其附图 phys3_2f_4.png 同时标出圆、椭圆、抛物线与双曲线。
 ---
+:::definition[圆锥曲线]
+
+平面内到定点（焦点）的距离与到定直线（准线）的距离之比为常数 $e$（离心率）的点的轨迹叫**圆锥曲线**：$0<e<1$ 为椭圆，$e=1$ 为抛物线，$e>1$ 为双曲线；它等价于用平面去截圆锥所得的截线。
+
+**术语**：圆锥曲线（conic section）、焦点（focus）、准线（directrix）、离心率（eccentricity）、椭圆（ellipse）、双曲线（hyperbola）。
+
+:::
+
 
 <!-- 页面底部“参考资料”和“推荐阅读”在本文件最上方的 frontmatter 中：references / recommendedReading。 -->
 

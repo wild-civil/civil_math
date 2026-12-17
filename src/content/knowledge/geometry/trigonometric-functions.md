@@ -27,6 +27,14 @@ recommendedReading:
     note: 正切、余割、正割与余切的定义和图像，作为六函数记号的延伸。
 
 ---
+:::definition[三角函数与单位圆]
+
+单位圆上角 $\theta$ 的终边与圆交于 $(\cos\theta,\sin\theta)$，由此定义**正弦**与**余弦**；$\tan\theta=\sin\theta/\cos\theta$（$\cos\theta\ne0$）。这样把「直角三角形的边比」推广成定义在全体实数上、周期为 $2\pi$ 的函数。
+
+**术语**：单位圆（unit circle）、正弦（sine）、余弦（cosine）、正切（tangent）、弧度（radian）、周期（period）。
+
+:::
+
 
 ## 1. 引子：为什么需要一条完整的链
 

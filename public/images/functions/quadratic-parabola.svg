@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
-<title>二次函数的抛物线、顶点与对称轴</title>
-<desc>开口向上的抛物线，标出顶点、竖直的对称轴，以及与横轴的两个交点，并注明判别式大于零时与横轴交于两点。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="title desc">
+<title id="title">二次函数的抛物线、顶点与对称轴</title>
+<desc id="desc">开口向上的抛物线，标出顶点、竖直的对称轴，以及与横轴的两个交点，并注明判别式大于零时与横轴交于两点。</desc>
 <rect x="0" y="0" width="680" height="300" fill="#fbfcfe"/>
 <text x="40" y="40" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">y = a(x − h)² + k：顶点、对称轴与零点</text>
 <line x1="60" y1="230" x2="620" y2="230" stroke="#94a3b8" stroke-width="1.5"/>

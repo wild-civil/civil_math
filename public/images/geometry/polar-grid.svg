@@ -1,6 +1,6 @@
-<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>极坐标网格：同心圆与放射线</title>
-  <desc>极坐标网格由以极点为圆心的同心圆（r 为常数）和从极点出发的射线（theta 为常数）组成，点 P 标在 r 等于 2、theta 等于 30 度的位置。</desc>
+<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">极坐标网格：同心圆与放射线</title>
+  <desc id="desc">极坐标网格由以极点为圆心的同心圆（r 为常数）和从极点出发的射线（theta 为常数）组成，点 P 标在 r 等于 2、theta 等于 30 度的位置。</desc>
   <rect x="0" y="0" width="560" height="420" fill="#ffffff"/>
 
   <circle cx="200" cy="220" r="40" fill="none" stroke="#D3D1C7" stroke-width="1"/>

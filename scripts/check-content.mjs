@@ -196,7 +196,14 @@ for (const { file, source } of allSources) {
     if (value && !ids.has(value)) addError(rel, `${key} 指向的 article 不存在：${value}`);
   }
 
-  checkLocalLinks(rel, extractMarkdownBody(source), ids);
+  const body = extractMarkdownBody(source);
+  checkLocalLinks(rel, body, ids);
+  for (const match of body.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)) {
+    const label = match[1].replace(/<[^>]+>/g, '').trim();
+    if (label.includes('$') || label.length > 40) {
+      addError(rel, `答案折叠标题疑似写了答案：${label.slice(0, 40)}`);
+    }
+  }
 }
 
 console.log(`内容检查：${files.length} 篇文章${checkUrls ? '（含在线 URL 检查）' : ''}`);

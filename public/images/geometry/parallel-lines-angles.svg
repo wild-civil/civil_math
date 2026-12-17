@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
-<title>平行线被截线所截的三类角</title>
-<desc>两条水平平行线被一条斜线所截，用相同颜色标出同位角、内错角与同旁内角的位置关系。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="title desc">
+<title id="title">平行线被截线所截的三类角</title>
+<desc id="desc">两条水平平行线被一条斜线所截，用相同颜色标出同位角、内错角与同旁内角的位置关系。</desc>
 <rect x="0" y="0" width="680" height="300" fill="#fbfcfe"/>
 <text x="40" y="36" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">截线造出的三类角</text>
 

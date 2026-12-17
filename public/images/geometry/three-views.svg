@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img">
-<title>三视图的摆放与对齐</title>
-<desc>一个由大正方体和小正方体叠成的组合体，从正面、左面、上面三个方向作正投影，主视图与俯视图长对正，主视图与左视图高平齐。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-labelledby="title desc">
+<title id="title">三视图的摆放与对齐</title>
+<desc id="desc">一个由大正方体和小正方体叠成的组合体，从正面、左面、上面三个方向作正投影，主视图与俯视图长对正，主视图与左视图高平齐。</desc>
 <rect x="0" y="0" width="680" height="320" fill="#fbfcfe"/>
 <text x="40" y="36" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">三个方向的正投影：长对正、高平齐、宽相等</text>
 

@@ -1,6 +1,6 @@
-<svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>柱坐标：极坐标加一根 z</title>
-  <desc>柱坐标由圆柱半径 rho、方位角 theta 和高度 z 定位，图中标出圆柱面、半平面与水平面三族坐标曲面。</desc>
+<svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">柱坐标：极坐标加一根 z</title>
+  <desc id="desc">柱坐标由圆柱半径 rho、方位角 theta 和高度 z 定位，图中标出圆柱面、半平面与水平面三族坐标曲面。</desc>
   <rect x="0" y="0" width="560" height="430" fill="#ffffff"/>
 
   <ellipse cx="230" cy="300" rx="150" ry="55" fill="none" stroke="#B4B2A9" stroke-width="1"/>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
-<title>两步摸球试验的树状图</title>
-<desc>袋中三红两白，第一次摸球后不放回，树状图分出红与白两支，第二层的分支概率随第一次结果变化，叶节点列出四种颜色组合及路径概率。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="title desc">
+<title id="title">两步摸球试验的树状图</title>
+<desc id="desc">袋中三红两白，第一次摸球后不放回，树状图分出红与白两支，第二层的分支概率随第一次结果变化，叶节点列出四种颜色组合及路径概率。</desc>
 <rect x="0" y="0" width="680" height="300" fill="#fbfcfe"/>
 <text x="40" y="40" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">不放回摸两次：每层概率要跟着变</text>
 <text x="40" y="66" font-family="sans-serif" font-size="13" fill="#475569">袋中 3 红 2 白，共 5 个球；摸出后不放回。</text>

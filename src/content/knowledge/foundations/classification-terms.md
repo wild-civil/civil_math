@@ -52,6 +52,14 @@ recommendedReading:
     url: https://openstax.org/books/calculus-volume-1/pages/2-4-continuity
     note: 连续性与可微性分层，类比「阶」表示层级而非指数。
 ---
+:::definition[齐次、线性、次、幂、阶]
+
+这五个词分属不同维度：**线性**指对未知量满足可加性与比例性（一次、无乘积项）；**齐次**指各项同次或方程无自由项；**次**是变量相乘的指数和；**幂**是单一底数的自乘次数；**阶**常指最高导数阶数或矩阵维数。判断时先定对象，再看维度。
+
+**术语**：齐次（homogeneous）、线性（linear）、次数（degree）、幂（power）、阶（order）。
+
+:::
+
 
 <!-- 页面底部“参考资料”和“推荐阅读”在本文件最上方的 frontmatter 中：references / recommendedReading。 -->
 

@@ -1,6 +1,6 @@
-<svg viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>ECEF、ECI、ENU 与 NED 坐标系关系</title>
-  <desc>经纬高经椭球正反算得 ECEF，ECEF 经自转旋转得 ECI，ECEF 加当地位置差与旋转矩阵得 ENU 与 NED。</desc>
+<svg viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">ECEF、ECI、ENU 与 NED 坐标系关系</title>
+  <desc id="desc">经纬高经椭球正反算得 ECEF，ECEF 经自转旋转得 ECI，ECEF 加当地位置差与旋转矩阵得 ENU 与 NED。</desc>
   <rect x="0" y="0" width="680" height="430" fill="#ffffff"/>
 
   <g class="node c-amber">

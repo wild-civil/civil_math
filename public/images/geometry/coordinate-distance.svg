@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
-<title>坐标系中两点的距离与中点</title>
-<desc>平面直角坐标系中标出两点 A 与 B，用横纵差构成直角三角形表示距离公式，并标出线段 AB 的中点 M。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="title desc">
+<title id="title">坐标系中两点的距离与中点</title>
+<desc id="desc">平面直角坐标系中标出两点 A 与 B，用横纵差构成直角三角形表示距离公式，并标出线段 AB 的中点 M。</desc>
 <rect x="0" y="0" width="680" height="300" fill="#fbfcfe"/>
 <text x="40" y="40" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">两点距离 = 勾股定理，中点 = 坐标取平均</text>
 <line x1="80" y1="240" x2="500" y2="240" stroke="#94a3b8" stroke-width="1.5"/>

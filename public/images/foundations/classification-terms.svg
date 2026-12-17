@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 510" width="100%" height="100%" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, &#39;PingFang SC&#39;, &#39;Microsoft YaHei&#39;, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 510" width="100%" height="100%" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, &#39;PingFang SC&#39;, &#39;Microsoft YaHei&#39;, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">齐次、线性、次、幂、阶的辨析矩阵</title>
+<desc id="desc">上半部分按齐次与非齐次、线性与非线性划分方程结构，下半部分对照次、幂、阶三个数级维度。</desc>
+
   <rect width="780" height="510" rx="16" fill="#f5f7f1" />
 
 

@@ -1,6 +1,6 @@
-<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>地球形状三模型：正球、参考椭球、大地水准面</title>
-  <desc>并排对比正球、旋转椭球与不规则大地水准面，标注赤道半径与极半径差约 21 公里，以及各自对应的高度定义。</desc>
+<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">地球形状三模型：正球、参考椭球、大地水准面</title>
+  <desc id="desc">并排对比正球、旋转椭球与不规则大地水准面，标注赤道半径与极半径差约 21 公里，以及各自对应的高度定义。</desc>
   <rect x="0" y="0" width="680" height="400" fill="#ffffff"/>
 
   <g transform="translate(112,180)">

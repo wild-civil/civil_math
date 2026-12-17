@@ -1,6 +1,6 @@
-<svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>球坐标：距离与两个角（物理 ISO 约定）</title>
-  <desc>球坐标点 P 由径向距离 r、极角 theta 和方位角 phi 定位，标出点到 z 轴的投影 r sin theta 与三族坐标曲面。</desc>
+<svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">球坐标：距离与两个角（物理 ISO 约定）</title>
+  <desc id="desc">球坐标点 P 由径向距离 r、极角 theta 和方位角 phi 定位，标出点到 z 轴的投影 r sin theta 与三族坐标曲面。</desc>
   <rect x="0" y="0" width="560" height="430" fill="#ffffff"/>
 
   <circle cx="220" cy="250" r="140" fill="none" stroke="#B4B2A9" stroke-width="1"/>

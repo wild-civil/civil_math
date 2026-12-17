@@ -47,6 +47,14 @@ recommendedReading:
     url: https://www.khanacademy.org/math/statistics-probability/probability-library
     note: 概率基础的分步讲解与配套练习，适合对照本文做即时训练。
 ---
+:::definition[概率与随机变量]
+
+**随机变量**是从样本空间 $\Omega$ 到实数的函数 $X:\Omega\to\mathbb{R}$；离散型由分布律 $P(X=x_k)=p_k$（$\sum p_k=1$）描述，期望 $E(X)=\sum x_kp_k$，方差 $\operatorname{Var}(X)=E[(X-E(X))^2]$。
+
+**术语**：样本空间（sample space）、随机变量（random variable）、分布（distribution）、期望（expectation）、方差（variance）、条件概率（conditional probability）。
+
+:::
+
 
 :::tip[交互工具]
 

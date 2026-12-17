@@ -32,6 +32,14 @@ recommendedReading:
     url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-4-graphs-of-logarithmic-functions
     note: 对数图像与指数图像的镜像关系。
 ---
+:::definition[指数函数与对数函数]
+
+固定 $a>0$ 且 $a\ne1$，$f(x)=a^x$ 叫**指数函数**；它的反函数 $g(x)=\log_a x$（$x>0$）叫**对数函数**，满足 $\log_a(a^x)=x$ 与 $a^{\log_a x}=x$。以 $e=\lim_{n\to\infty}(1+1/n)^n$ 为底时记作 $\ln x$。
+
+**术语**：指数函数（exponential function）、对数函数（logarithmic function）、底数（base）、反函数（inverse function）、自然对数（natural logarithm）。
+
+:::
+
 
 ## 引子：两种互相对偶的问题
 

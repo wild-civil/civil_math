@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
-<title>配方法的面积模型</title>
-<desc>一个边长为 x 加二分之 b 的大正方形，由一个 x 平方正方形、两个二分之 b 乘 x 的矩形和一个二分之 b 平方的小正方形拼成，用来说明补上的那一项。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="title desc">
+<title id="title">配方法的面积模型</title>
+<desc id="desc">一个边长为 x 加二分之 b 的大正方形，由一个 x 平方正方形、两个二分之 b 乘 x 的矩形和一个二分之 b 平方的小正方形拼成，用来说明补上的那一项。</desc>
 <rect x="0" y="0" width="680" height="300" fill="#fbfcfe"/>
 <text x="40" y="40" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">把 x² + bx 补成一个完整正方形</text>
 <rect x="80" y="80" width="160" height="160" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>

@@ -1,6 +1,6 @@
-<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>z 的三次根均匀分布在圆上</title>
-  <desc>复平面上方程 z 的三次方等于 8 的三个根，模都是 2，辐角相差 120 度，均匀分布在半径为 2 的圆上。</desc>
+<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">z 的三次根均匀分布在圆上</title>
+  <desc id="desc">复平面上方程 z 的三次方等于 8 的三个根，模都是 2，辐角相差 120 度，均匀分布在半径为 2 的圆上。</desc>
   <rect x="0" y="0" width="560" height="420" fill="#ffffff"/>
 
   <line x1="40" y1="210" x2="530" y2="210" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>

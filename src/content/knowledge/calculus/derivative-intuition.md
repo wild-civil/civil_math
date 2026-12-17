@@ -28,6 +28,14 @@ recommendedReading:
     url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
     note: 配有讲义、例题和练习的单变量微积分课程，可用于系统复习。
 ---
+:::definition[导数]
+
+设 $f$ 在 $x_0$ 的邻域有定义，若极限 $f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}$ 存在，称 $f$ 在 $x_0$ **可导**，这个极限叫**导数**；它既是瞬时变化率，也是图像在该点切线的斜率。
+
+**术语**：导数（derivative）、可导（differentiable）、差商（difference quotient）、瞬时变化率（instantaneous rate of change）、切线（tangent line）。
+
+:::
+
 
 ## 先把问题说清楚：某一刻变化得多快？
 

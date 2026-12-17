@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" role="img">
-<title>二元一次方程组的解是两条直线的交点</title>
-<desc>坐标系中，3x+2y=21 与 x+y=8 两条直线相交于点 (5,3)，该点坐标同时满足两个方程，是方程组的唯一解。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" role="img" aria-labelledby="title desc">
+<title id="title">二元一次方程组的解是两条直线的交点</title>
+<desc id="desc">坐标系中，3x+2y=21 与 x+y=8 两条直线相交于点 (5,3)，该点坐标同时满足两个方程，是方程组的唯一解。</desc>
 <rect width="680" height="400" fill="#fbfcfe"/>
 <text x="36" y="30" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">两个条件相交，通常只剩一个点</text>
 

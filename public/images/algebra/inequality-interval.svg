@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
-<title>不等式组的解集是数轴上各段的公共部分</title>
-<desc>三条数轴分别画出 x 小于 3、x 大于等于负一，以及两者重叠得到的负一小于等于 x 小于 3；实心点表示端点可取，空心点表示不可取。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="title desc">
+<title id="title">不等式组的解集是数轴上各段的公共部分</title>
+<desc id="desc">三条数轴分别画出 x 小于 3、x 大于等于负一，以及两者重叠得到的负一小于等于 x 小于 3；实心点表示端点可取，空心点表示不可取。</desc>
 <rect width="680" height="300" fill="#fbfcfe"/>
 <text x="36" y="34" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">分别解、叠起来、读公共部分</text>
 

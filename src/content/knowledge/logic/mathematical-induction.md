@@ -44,6 +44,14 @@ recommendedReading:
     url: "https://math.libretexts.org/Courses/Cosumnes_River_College/Math_372%3A_College_Algebra_for_Calculus_(2e)/04%3A_Sequences_Summations_and_Logic/4.05%3A_Mathematical_Induction"
     note: 明确把归纳原理当作自然数的公理，从等差数列的递推定义过渡到通项公式证明。
 ---
+:::definition[数学归纳法]
+
+设 $P(n)$ 是关于正整数 $n$ 的命题。若 $P(1)$ 成立，且由 $P(k)$ 成立总能推出 $P(k+1)$ 成立，则 $P(n)$ 对一切正整数 $n$ 成立。它的依据是皮亚诺公理中的**归纳原理**，而不是「验了很多个所以都对」。
+
+**术语**：数学归纳法（mathematical induction）、归纳基础（base case）、归纳步骤（inductive step）、归纳假设（induction hypothesis）、皮亚诺公理（Peano axioms）。
+
+:::
+
 
 ## 引子：一列永远推不完的多米诺骨牌
 

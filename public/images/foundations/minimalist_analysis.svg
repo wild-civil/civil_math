@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="100%" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, &#39;PingFang SC&#39;, &#39;Microsoft YaHei&#39;, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="100%" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, &#39;PingFang SC&#39;, &#39;Microsoft YaHei&#39;, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">齐次、线性、次、幂、阶的极简辨析卡片</title>
+<desc id="desc">五张卡片分别说明变量相乘的指数和、单一底数的乘方次数、最高导数阶数、各项同次，以及可加性与比例性。</desc>
+
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#fafbfd" />

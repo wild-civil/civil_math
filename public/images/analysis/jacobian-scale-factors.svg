@@ -1,6 +1,6 @@
-<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>尺度因子：把坐标增量翻译成实际长度</title>
-  <desc>球坐标中沿径向位移 dr，沿极角方向位移 r dtheta，沿方位角方向位移 r sin theta dphi，三者相乘得体积元。</desc>
+<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">尺度因子：把坐标增量翻译成实际长度</title>
+  <desc id="desc">球坐标中沿径向位移 dr，沿极角方向位移 r dtheta，沿方位角方向位移 r sin theta dphi，三者相乘得体积元。</desc>
   <rect x="0" y="0" width="680" height="400" fill="#ffffff"/>
 
   <g transform="translate(60,205)">

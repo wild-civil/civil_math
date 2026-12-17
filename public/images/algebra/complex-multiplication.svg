@@ -1,6 +1,6 @@
-<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title>复数乘法的几何意义：模相乘、辐角相加</title>
-  <desc>复平面上 z1 模为 1.5、辐角 30 度；乘以 z2 后，模放大为 z2 的模倍，辐角增加 z2 的辐角。</desc>
+<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" aria-labelledby="title desc">
+  <title id="title">复数乘法的几何意义：模相乘、辐角相加</title>
+  <desc id="desc">复平面上 z1 模为 1.5、辐角 30 度；乘以 z2 后，模放大为 z2 的模倍，辐角增加 z2 的辐角。</desc>
   <rect x="0" y="0" width="560" height="420" fill="#ffffff"/>
 
   <line x1="40" y1="220" x2="530" y2="220" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>

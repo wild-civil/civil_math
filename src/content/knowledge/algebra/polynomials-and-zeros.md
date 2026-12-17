@@ -23,6 +23,14 @@ recommendedReading:
     url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/5-introduction-to-polynomial-and-rational-functions
     note: 继续学习多项式图像、多项式除法和零点。
 ---
+:::definition[多项式、方程与零点]
+
+形如 $p(x)=a_nx^n+\cdots+a_1x+a_0$（$a_n\ne0$）的式子叫**多项式**，$n$ 叫次数；使 $p(x)=0$ 的 $x$ 既是方程的**根**，也是函数 $y=p(x)$ 图像的**零点**。若 $p(x)=(x-r)^m q(x)$ 且 $q(r)\ne0$，称 $r$ 为 $m$ 重根。
+
+**术语**：多项式（polynomial）、次数（degree）、根（root）、零点（zero）、重数（multiplicity）、因式分解（factorization）。
+
+:::
+
 
 ## 一个方程，两种看法
 

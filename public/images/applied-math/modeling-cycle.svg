@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
-<title>数学建模的循环流程</title>
-<desc>从真实问题出发，经过明确问题、作出假设与选取变量、建立模型、求解、检验、修正模型，最后表达结论与适用范围，并可回到假设重新迭代。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="title desc">
+<title id="title">数学建模的循环流程</title>
+<desc id="desc">从真实问题出发，经过明确问题、作出假设与选取变量、建立模型、求解、检验、修正模型，最后表达结论与适用范围，并可回到假设重新迭代。</desc>
 <rect x="0" y="0" width="680" height="300" fill="#fbfcfe"/>
 <text x="40" y="40" font-family="sans-serif" font-size="18" font-weight="600" fill="#1f2937">从真实问题到结论：一条可复核的链</text>
 <g font-family="sans-serif" font-size="13" text-anchor="middle">
