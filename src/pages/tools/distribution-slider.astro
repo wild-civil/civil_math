@@ -5,237 +5,574 @@ import InlineMath from '../../components/InlineMath.astro';
 
 <ToolShell
   title="概率分布参数滑块"
-  description="拖动参数观察正态分布、二项分布、泊松分布与指数分布的密度或质量函数如何变化。"
+  description="16 种连续与离散分布自由切换，拖动参数观察 PDF / PMF、均值、方差与分布形状如何变化。"
   kicker="概率统计"
   backHref="/knowledge/probability/random-variables/"
   backLabel="回到随机变量"
 >
-  <div slot="intro">用同一张图比较参数对形状、中心、离散程度与尾部的影响。</div>
+  <div slot="intro">从钟形曲线到重尾分布，从二项计数到等待时间：选一个分布，拖一拖参数，看它怎样变。</div>
 
   <div slot="controls">
     <div class="panel-section">
-      <label for="dist-select">分布</label>
+      <label for="dist-select">选择分布</label>
       <select id="dist-select">
-        <option value="normal">正态分布 Normal</option>
-        <option value="binomial">二项分布 Binomial</option>
-        <option value="poisson">泊松分布 Poisson</option>
-        <option value="exponential">指数分布 Exponential</option>
+        <optgroup label="连续分布">
+          <option value="normal">正态分布 Normal</option>
+          <option value="uniform">均匀分布 Uniform</option>
+          <option value="exponential">指数分布 Exponential</option>
+          <option value="beta">Beta 分布</option>
+          <option value="gamma">Gamma 分布</option>
+          <option value="chi2">卡方分布 Chi-squared</option>
+          <option value="t">Student t 分布</option>
+          <option value="lognormal">对数正态分布 Log-normal</option>
+          <option value="cauchy">柯西分布 Cauchy</option>
+          <option value="weibull">Weibull 分布</option>
+        </optgroup>
+        <optgroup label="离散分布">
+          <option value="binomial">二项分布 Binomial</option>
+          <option value="poisson">泊松分布 Poisson</option>
+          <option value="bernoulli">伯努利分布 Bernoulli</option>
+          <option value="geometric">几何分布 Geometric</option>
+          <option value="negbin">负二项分布 Negative binomial</option>
+          <option value="discreteUniform">离散均匀分布</option>
+        </optgroup>
       </select>
+      <p class="field-hint">切换分布时，参数区会自动换成该分布真正需要的滑块；相同含义的参数会尽量沿用当前值。</p>
     </div>
-    <div class="panel-section" data-params="normal">
-      <div class="slider-row"><label for="dist-mu">均值 μ</label><output id="dist-mu-output">0.0</output></div>
-      <input id="dist-mu" type="range" min="-4" max="4" step="0.1" value="0" />
+
+    <div class="panel-section dist-status" id="dist-status" aria-live="polite"></div>
+
+    <div class="panel-section param-section">
+      <div class="slider-row"><label>参数调节</label><span id="dist-param-count">—</span></div>
+      <div id="dist-params" class="param-list"></div>
+      <p class="field-hint">滑块支持键盘左右方向键微调；悬停在图上可以读取具体数值。默认锁定坐标，参数变化会直接画成曲线形状变化，而不是只改坐标轴刻度。</p>
     </div>
-    <div class="panel-section" data-params="normal">
-      <div class="slider-row"><label for="dist-sigma">标准差 σ</label><output id="dist-sigma-output">1.0</output></div>
-      <input id="dist-sigma" type="range" min="0.3" max="3" step="0.1" value="1" />
-    </div>
-    <div class="panel-section" data-params="binomial">
-      <div class="slider-row"><label for="dist-n">试验次数 n</label><output id="dist-n-output">12</output></div>
-      <input id="dist-n" type="range" min="1" max="40" step="1" value="12" />
-    </div>
-    <div class="panel-section" data-params="binomial">
-      <div class="slider-row"><label for="dist-p">成功概率 p</label><output id="dist-p-output">0.50</output></div>
-      <input id="dist-p" type="range" min="0.01" max="0.99" step="0.01" value="0.5" />
-    </div>
-    <div class="panel-section" data-params="poisson exponential">
-      <div class="slider-row"><label for="dist-lambda">率 λ</label><output id="dist-lambda-output">3.0</output></div>
-      <input id="dist-lambda" type="range" min="0.2" max="12" step="0.1" value="3" />
-    </div>
+
     <div class="panel-section check-grid">
+      <label><input id="dist-lock-view" type="checkbox" checked /> 锁定坐标范围</label>
+      <label><input id="dist-baseline" type="checkbox" checked /> 显示默认参数参考线</label>
       <label><input id="dist-mean-line" type="checkbox" checked /> 显示均值线</label>
+      <label><input id="dist-spread" type="checkbox" checked /> 显示 ±1 标准差带</label>
       <label><input id="dist-grid" type="checkbox" checked /> 显示网格</label>
     </div>
+
     <div class="panel-section action-row">
       <button type="button" id="dist-reset" class="primary">恢复默认</button>
+      <button type="button" id="dist-fit">适配视图</button>
+      <button type="button" id="dist-copy">复制参数</button>
       <button type="button" id="dist-fullscreen">全屏</button>
     </div>
-    <div class="panel-section readout" id="dist-readout"></div>
+
+    <div class="panel-section readout" id="dist-readout" aria-live="polite"></div>
     <div class="panel-section error" id="dist-error" hidden></div>
   </div>
 
   <div slot="stage">
     <canvas id="dist-canvas" aria-label="概率分布图"></canvas>
-    <div class="stage-badge">连续分布画密度曲线，离散分布画概率质量柱</div>
+    <div class="stage-badge">拖动滑块 · 悬停看数值 · V 适配 · R 重置 · F 全屏</div>
+    <div class="dist-hover" id="dist-hover" hidden></div>
     <div class="legend">
-      <span><i class="dot" style="background:#3976a3"></i>密度 / 概率</span>
+      <span><i class="dot" style="background:#3976a3"></i>当前参数</span>
+      <span><i class="dot" style="background:#aab7ad"></i>默认参数</span>
       <span><i class="dot" style="background:#d36d4a"></i>均值</span>
+      <span><i class="dot" style="background:#8fb59b"></i>±1 标准差</span>
     </div>
   </div>
 
   <div slot="note">
-    连续随机变量用 PDF 的**高度**表示密度，单点概率为零；离散随机变量用 PMF 柱高表示 <InlineMath tex={String.raw`P(X=k)`} />。两类图的纵轴含义不同，不能直接混比。
+    <p>连续随机变量用 PDF 的<strong>高度</strong>表示密度，单点概率为零；离散随机变量用 PMF 柱高表示 <InlineMath tex={String.raw`P(X=k)`} />。两类图的纵轴含义不同，不能直接混比。</p>
+    <p>均值和方差不存在的分布（如柯西分布、自由度较小的 t 分布）会明确写「无定义」，不会硬凑一个数字。默认开启<strong>锁定坐标范围</strong>：拖动参数时坐标轴不动，曲线自己变胖、变瘦、变偏；灰色参考线是默认参数，方便直接比较。若峰值超出画面，按 <strong>V</strong> 或点「适配视图」。快捷键：<strong>R</strong> 恢复默认、<strong>V</strong> 适配视图、<strong>F</strong> 切换全屏。</p>
+    <details>
+      <summary>查看全部 16 种分布速查表</summary>
+      <div class="catalog-scroll">
+        <table>
+          <thead><tr><th>分布</th><th>类型</th><th>参数</th><th>均值</th><th>方差</th></tr></thead>
+          <tbody>
+            <tr><td>正态 Normal</td><td>连续</td><td>μ, σ</td><td>μ</td><td>σ²</td></tr>
+            <tr><td>均匀 Uniform</td><td>连续</td><td>中心 μ, 半宽 s</td><td>μ</td><td>s²/3</td></tr>
+            <tr><td>指数 Exponential</td><td>连续</td><td>率 λ</td><td>1/λ</td><td>1/λ²</td></tr>
+            <tr><td>Beta</td><td>连续</td><td>α, β</td><td>α/(α+β)</td><td>αβ/((α+β)²(α+β+1))</td></tr>
+            <tr><td>Gamma</td><td>连续</td><td>形状 k, 尺度 θ</td><td>kθ</td><td>kθ²</td></tr>
+            <tr><td>卡方 Chi-squared</td><td>连续</td><td>自由度 ν</td><td>ν</td><td>2ν</td></tr>
+            <tr><td>Student t</td><td>连续</td><td>自由度 ν</td><td>ν 大于 1 时为 0</td><td>ν 大于 2 时为 ν/(ν−2)</td></tr>
+            <tr><td>对数正态 Log-normal</td><td>连续</td><td>μ, σ</td><td>exp(μ+σ²/2)</td><td>(exp(σ²)−1) exp(2μ+σ²)</td></tr>
+            <tr><td>柯西 Cauchy</td><td>连续</td><td>位置 μ, 尺度 γ</td><td>无定义</td><td>无定义</td></tr>
+            <tr><td>Weibull</td><td>连续</td><td>形状 k, 尺度 λ</td><td>λ Γ(1+1/k)</td><td>λ² 乘 Γ(1+2/k) 与均值平方之差</td></tr>
+            <tr><td>二项 Binomial</td><td>离散</td><td>n, p</td><td>np</td><td>np(1−p)</td></tr>
+            <tr><td>泊松 Poisson</td><td>离散</td><td>率 λ</td><td>λ</td><td>λ</td></tr>
+            <tr><td>伯努利 Bernoulli</td><td>离散</td><td>p</td><td>p</td><td>p(1−p)</td></tr>
+            <tr><td>几何 Geometric</td><td>离散</td><td>p</td><td>1/p</td><td>(1−p)/p²</td></tr>
+            <tr><td>负二项 Negative binomial</td><td>离散</td><td>r, p</td><td>r(1−p)/p</td><td>r(1−p)/p²</td></tr>
+            <tr><td>离散均匀</td><td>离散</td><td>点数 m</td><td>(m+1)/2</td><td>(m²−1)/12</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
   </div>
 </ToolShell>
 
+<style is:global>
+  .dist-status{padding:12px;border:1px solid #dce9dc;border-radius:10px;background:linear-gradient(135deg,#f1f7f0,#fbfcf8)}
+  .dist-status-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .dist-status-top strong{font-size:14px;color:#315e43}
+  .dist-type{padding:2px 8px;border-radius:999px;background:#dcecf1;color:#2b6a86;font-size:10px;font-weight:750;letter-spacing:.04em}
+  .dist-type.discrete{background:#f3e8fa;color:#704391}
+  .dist-formula{font-size:12px;line-height:1.6;color:#4b6254;overflow-x:auto}
+  .dist-formula .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+  .dist-formula .katex{font-size:.94em}
+  .dist-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .dist-stats span{padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #dce9dc;color:#315e43;font-size:11px;font-variant-numeric:tabular-nums}
+  .dist-status .dist-hint{margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.65}
+  .param-section .slider-row>span{padding:2px 8px;border-radius:999px;background:var(--pale);color:var(--green);font-size:11px}
+  .param-list{display:grid;gap:12px;margin-top:10px}
+  .param-row{padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .param-row .slider-row{font-size:12px}
+  .param-row .field-hint{margin-top:4px}
+  .dist-hover{position:absolute;z-index:3;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fffffff2;color:#315e43;font-size:11px;line-height:1.6;pointer-events:none;box-shadow:0 6px 18px #23352f14;white-space:nowrap}
+  .dist-hover[hidden]{display:none}
+  .catalog-scroll{overflow-x:auto}
+  .catalog-scroll table{min-width:640px;font-size:11px}
+  html[data-theme="dark"] .dist-status{background:linear-gradient(135deg,#1c2a1e,#182019);border-color:var(--line)}
+  html[data-theme="dark"] .dist-status-top strong,html[data-theme="dark"] .dist-formula,html[data-theme="dark"] .dist-stats span{color:#d9e2db}
+  html[data-theme="dark"] .dist-type{background:#203442;color:#bcdcf5}
+  html[data-theme="dark"] .dist-type.discrete{background:#30243f;color:#dfc6f5}
+  html[data-theme="dark"] .dist-stats span,html[data-theme="dark"] .param-row{background:#121a14;border-color:var(--line)}
+  html[data-theme="dark"] .dist-hover{background:#182019f2;border-color:var(--line);color:#d9e2db}
+  @media(max-width:620px){.dist-hover{display:none}}
+</style>
+
 <script>
+  import { renderMathInto } from '../../scripts/math-render';
+
+  type Values = Record<string, number>;
+  type EvalFn = (x: number, p: Values) => number;
+
+  interface ParamSpec {
+    label: string;
+    min: number;
+    max: number;
+    step: number;
+    value: number;
+    format: (value: number) => string;
+    hint: string;
+  }
+
+  interface DistSpec {
+    key: string;
+    label: string;
+    type: 'continuous' | 'discrete';
+    params: string[];
+    formula: string;
+    hint: string;
+    eval: EvalFn;
+    range: (p: Values) => [number, number];
+    mean: (p: Values) => number | null;
+    variance: (p: Values) => number | null;
+  }
+
   const stage = document.querySelector<HTMLElement>('#tool-stage')!;
   const canvas = document.querySelector<HTMLCanvasElement>('#dist-canvas')!;
   const ctx = canvas.getContext('2d')!;
   const select = document.querySelector<HTMLSelectElement>('#dist-select')!;
-  const muInput = document.querySelector<HTMLInputElement>('#dist-mu')!;
-  const sigmaInput = document.querySelector<HTMLInputElement>('#dist-sigma')!;
-  const nInput = document.querySelector<HTMLInputElement>('#dist-n')!;
-  const pInput = document.querySelector<HTMLInputElement>('#dist-p')!;
-  const lambdaInput = document.querySelector<HTMLInputElement>('#dist-lambda')!;
+  const statusEl = document.querySelector<HTMLElement>('#dist-status')!;
+  const paramList = document.querySelector<HTMLElement>('#dist-params')!;
+  const paramCount = document.querySelector<HTMLElement>('#dist-param-count')!;
   const meanLineInput = document.querySelector<HTMLInputElement>('#dist-mean-line')!;
+  const spreadInput = document.querySelector<HTMLInputElement>('#dist-spread')!;
   const gridInput = document.querySelector<HTMLInputElement>('#dist-grid')!;
+  const lockViewInput = document.querySelector<HTMLInputElement>('#dist-lock-view')!;
+  const baselineInput = document.querySelector<HTMLInputElement>('#dist-baseline')!;
   const readout = document.querySelector<HTMLElement>('#dist-readout')!;
   const errorBox = document.querySelector<HTMLElement>('#dist-error')!;
+  const hover = document.querySelector<HTMLElement>('#dist-hover')!;
 
-  function logFactorial(k: number) {
-    let sum = 0;
-    for (let i = 2; i <= k; i += 1) sum += Math.log(i);
-    return sum;
+  const fixed1 = (value: number) => value.toFixed(1);
+  const fixed2 = (value: number) => value.toFixed(2);
+
+  const paramSpecs: Record<string, ParamSpec> = {
+    mu: { label: '位置 μ', min: -4, max: 4, step: 0.1, value: 0, format: fixed1, hint: '决定分布中心或对数尺度上的中心。' },
+    sigma: { label: '尺度 σ', min: 0.2, max: 3, step: 0.1, value: 1, format: fixed1, hint: '越大越分散；均匀分布里表示半宽。' },
+    alpha: { label: '形状 α', min: 0.3, max: 8, step: 0.1, value: 2, format: fixed1, hint: 'Beta 分布的第一形状参数，偏向 x=1 时会抬高右端。' },
+    beta: { label: '形状 β', min: 0.3, max: 8, step: 0.1, value: 2, format: fixed1, hint: 'Beta 分布的第二形状参数，偏向 x=0 时会抬高左端。' },
+    shape: { label: '形状 k', min: 0.3, max: 8, step: 0.1, value: 2, format: fixed1, hint: '控制 Gamma / Weibull 的起点形状与尾部。' },
+    scale: { label: '尺度 θ 或 λ', min: 0.2, max: 5, step: 0.1, value: 1.5, format: fixed1, hint: '横向拉伸尺度；越大，分布越往右铺开。' },
+    df: { label: '自由度 ν', min: 1, max: 30, step: 1, value: 5, format: (v) => String(Math.round(v)), hint: '自由度越小，尾部越厚；t 分布的矩可能不存在。' },
+    rate: { label: '率 λ', min: 0.2, max: 12, step: 0.1, value: 3, format: fixed1, hint: '单位时间或单位区间内事件发生的平均强度。' },
+    gamma: { label: '尺度 γ', min: 0.2, max: 5, step: 0.1, value: 1, format: fixed1, hint: '柯西分布的半宽，控制重尾铺开的程度。' },
+    n: { label: '试验次数 n', min: 1, max: 40, step: 1, value: 12, format: (v) => String(Math.round(v)), hint: '独立伯努利试验的总次数。' },
+    p: { label: '成功概率 p', min: 0.01, max: 0.99, step: 0.01, value: 0.5, format: fixed2, hint: '每次试验成功的概率；等待时间类分布会随 p 变小而拉长。' },
+    r: { label: '目标成功数 r', min: 1, max: 20, step: 1, value: 4, format: (v) => String(Math.round(v)), hint: '负二项分布中，累计要等到第 r 次成功。' },
+    m: { label: '取值点数 m', min: 1, max: 20, step: 1, value: 8, format: (v) => String(Math.round(v)), hint: '离散均匀分布在 1 到 m 上等概率取值。' },
+  };
+
+  const values: Values = Object.fromEntries(Object.entries(paramSpecs).map(([key, spec]) => [key, spec.value]));
+  const defaults: Values = { ...values };
+  let lockedView: { key: string; xmin: number; xmax: number; ymax: number } | null = null;
+
+  const LANCZOS = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+
+  function logGamma(z: number): number {
+    if (!Number.isFinite(z) || z <= 0) return NaN;
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+    const w = z - 1;
+    let x = 0.99999999999980993;
+    for (let i = 0; i < LANCZOS.length; i += 1) x += LANCZOS[i] / (w + i + 1);
+    const t = w + LANCZOS.length - 0.5;
+    return 0.5 * Math.log(2 * Math.PI) + (w + 0.5) * Math.log(t) - t + Math.log(x);
   }
 
-  function binomialPmf(k: number, n: number, p: number) {
-    if (k < 0 || k > n) return 0;
-    const logChoose = logFactorial(n) - logFactorial(k) - logFactorial(n - k);
-    return Math.exp(logChoose + k * Math.log(p) + (n - k) * Math.log(1 - p));
+  const gammaFn = (z: number) => Math.exp(logGamma(z));
+  const logFactorial = (k: number) => logGamma(k + 1);
+  const logChoose = (n: number, k: number) => logFactorial(n) - logFactorial(k) - logFactorial(n - k);
+  const logBeta = (a: number, b: number) => logGamma(a) + logGamma(b) - logGamma(a + b);
+  const safePdf = (logValue: number) => Number.isFinite(logValue) ? Math.exp(Math.min(700, Math.max(-700, logValue))) : 0;
+
+  const normal: EvalFn = (x, p) => Math.exp(-0.5 * ((x - p.mu) / p.sigma) ** 2) / (p.sigma * Math.sqrt(2 * Math.PI));
+  const uniform: EvalFn = (x, p) => (x >= p.mu - p.sigma && x <= p.mu + p.sigma) ? 1 / (2 * p.sigma) : 0;
+  const exponential: EvalFn = (x, p) => x < 0 ? 0 : p.rate * Math.exp(-p.rate * x);
+  const beta: EvalFn = (x, p) => (x <= 0 || x >= 1) ? 0 : safePdf((p.alpha - 1) * Math.log(x) + (p.beta - 1) * Math.log(1 - x) - logBeta(p.alpha, p.beta));
+  const gamma: EvalFn = (x, p) => x <= 0 ? 0 : safePdf((p.shape - 1) * Math.log(x) - x / p.scale - logGamma(p.shape) - p.shape * Math.log(p.scale));
+  const chi2: EvalFn = (x, p) => x <= 0 ? 0 : safePdf((p.df / 2 - 1) * Math.log(x) - x / 2 - logGamma(p.df / 2) - (p.df / 2) * Math.log(2));
+  const t: EvalFn = (x, p) => safePdf(logGamma((p.df + 1) / 2) - logGamma(p.df / 2) - 0.5 * Math.log(p.df * Math.PI) - ((p.df + 1) / 2) * Math.log1p(x * x / p.df));
+  const lognormal: EvalFn = (x, p) => x <= 0 ? 0 : Math.exp(-0.5 * ((Math.log(x) - p.mu) / p.sigma) ** 2) / (x * p.sigma * Math.sqrt(2 * Math.PI));
+  const cauchy: EvalFn = (x, p) => 1 / (Math.PI * p.gamma * (1 + ((x - p.mu) / p.gamma) ** 2));
+  const weibull: EvalFn = (x, p) => x < 0 ? 0 : (p.shape / p.scale) * Math.pow(x / p.scale, p.shape - 1) * Math.exp(-Math.pow(x / p.scale, p.shape));
+
+  const binomial: EvalFn = (k, p) => {
+    const n = Math.round(p.n);
+    if (k < 0 || k > n || !Number.isInteger(k)) return 0;
+    return Math.exp(logChoose(n, k) + k * Math.log(p.p) + (n - k) * Math.log(1 - p.p));
+  };
+  const poisson: EvalFn = (k, p) => k < 0 || !Number.isInteger(k) ? 0 : Math.exp(-p.rate + k * Math.log(p.rate) - logFactorial(k));
+  const bernoulli: EvalFn = (k, p) => k === 0 ? 1 - p.p : k === 1 ? p.p : 0;
+  const geometric: EvalFn = (k, p) => k < 1 || !Number.isInteger(k) ? 0 : Math.pow(1 - p.p, k - 1) * p.p;
+  const negbin: EvalFn = (k, p) => {
+    const r = Math.round(p.r);
+    if (k < 0 || !Number.isInteger(k)) return 0;
+    return Math.exp(logChoose(k + r - 1, k) + r * Math.log(p.p) + k * Math.log(1 - p.p));
+  };
+  const discreteUniform: EvalFn = (k, p) => (k >= 1 && k <= Math.round(p.m) && Number.isInteger(k)) ? 1 / Math.round(p.m) : 0;
+
+  const distributions: DistSpec[] = [
+    { key: 'normal', label: '正态分布', type: 'continuous', params: ['mu', 'sigma'], formula: 'X ~ N(μ, σ²)；f(x) = exp(−(x−μ)²/(2σ²)) / (σ√(2π))', hint: 'μ 移动中心，σ 控制胖瘦；约 68% 的概率落在均值 ±1σ 内。', eval: normal, range: (p) => [p.mu - 4.5 * p.sigma, p.mu + 4.5 * p.sigma], mean: (p) => p.mu, variance: (p) => p.sigma ** 2 },
+    { key: 'uniform', label: '均匀分布', type: 'continuous', params: ['mu', 'sigma'], formula: 'X ~ U(μ−s, μ+s)；f(x) = 1/(2s)', hint: '区间内密度处处相同；这里用中心 μ 与半宽 s 表示。', eval: uniform, range: (p) => [p.mu - 1.2 * p.sigma, p.mu + 1.2 * p.sigma], mean: (p) => p.mu, variance: (p) => p.sigma ** 2 / 3 },
+    { key: 'exponential', label: '指数分布', type: 'continuous', params: ['rate'], formula: 'X ~ Exp(λ)；f(x) = λ exp(−λx)，x ≥ 0', hint: '描述泊松过程中两次事件之间的等待时间，具有无记忆性。', eval: exponential, range: (p) => [0, Math.max(6, 6 / p.rate)], mean: (p) => 1 / p.rate, variance: (p) => 1 / p.rate ** 2 },
+    { key: 'beta', label: 'Beta 分布', type: 'continuous', params: ['alpha', 'beta'], formula: 'X ~ Beta(α, β)；f(x) = x^(α−1)(1−x)^(β−1)/B(α,β)', hint: '取值在 0 到 1 之间，常用来描述比例、概率本身的不确定性。', eval: beta, range: () => [0, 1], mean: (p) => p.alpha / (p.alpha + p.beta), variance: (p) => p.alpha * p.beta / ((p.alpha + p.beta) ** 2 * (p.alpha + p.beta + 1)) },
+    { key: 'gamma', label: 'Gamma 分布', type: 'continuous', params: ['shape', 'scale'], formula: 'X ~ Gamma(k, θ)；f(x) = x^(k−1) exp(−x/θ)/(Γ(k)θ^k)', hint: '指数分布的推广：k 个等待时间之和；k=1 时就是指数分布。', eval: gamma, range: (p) => [0, Math.max(6, p.shape * p.scale + 4 * Math.sqrt(p.shape) * p.scale)], mean: (p) => p.shape * p.scale, variance: (p) => p.shape * p.scale ** 2 },
+    { key: 'chi2', label: '卡方分布', type: 'continuous', params: ['df'], formula: 'X ~ χ²(ν)；等价于 Gamma(ν/2, 2)', hint: 'ν 个独立标准正态变量平方之和；自由度增大时逐渐接近钟形。', eval: chi2, range: (p) => [0, Math.max(8, p.df + 4 * Math.sqrt(2 * p.df))], mean: (p) => p.df, variance: (p) => 2 * p.df },
+    { key: 't', label: 'Student t 分布', type: 'continuous', params: ['df'], formula: 'X ~ t(ν)；f(x) ∝ (1+x²/ν)^(−(ν+1)/2)', hint: '小样本下替代正态；自由度越小尾部越厚。ν ≤ 1 时均值不存在，ν ≤ 2 时方差不存在。', eval: t, range: () => [-5, 5], mean: (p) => p.df > 1 ? 0 : null, variance: (p) => p.df > 2 ? p.df / (p.df - 2) : null },
+    { key: 'lognormal', label: '对数正态分布', type: 'continuous', params: ['mu', 'sigma'], formula: 'ln X ~ N(μ, σ²)；f(x) = exp(−(ln x−μ)²/(2σ²))/(xσ√(2π))', hint: '取对数后是正态，因此右偏、不能取负值，常描述收入、粒径与乘性增长。', eval: lognormal, range: (p) => [0, Math.min(60, Math.exp(p.mu + 3 * p.sigma))], mean: (p) => Math.exp(p.mu + p.sigma ** 2 / 2), variance: (p) => (Math.exp(p.sigma ** 2) - 1) * Math.exp(2 * p.mu + p.sigma ** 2) },
+    { key: 'cauchy', label: '柯西分布', type: 'continuous', params: ['mu', 'gamma'], formula: 'X ~ Cauchy(μ, γ)；f(x) = 1/(πγ(1+((x−μ)/γ)²))', hint: '典型重尾分布；尾部太厚，均值与方差都不存在，样本均值也不会稳定收敛。', eval: cauchy, range: (p) => [p.mu - 8 * p.gamma, p.mu + 8 * p.gamma], mean: () => null, variance: () => null },
+    { key: 'weibull', label: 'Weibull 分布', type: 'continuous', params: ['shape', 'scale'], formula: 'X ~ Weibull(k, λ)；f(x) = (k/λ)(x/λ)^(k−1) exp(−(x/λ)^k)', hint: '可靠性与寿命分析常用；k 小于 1 时失效率递减，k 大于 1 时失效率递增。', eval: weibull, range: (p) => [0, Math.min(30, p.scale * Math.pow(6.9, 1 / p.shape))], mean: (p) => p.scale * gammaFn(1 + 1 / p.shape), variance: (p) => p.scale ** 2 * (gammaFn(1 + 2 / p.shape) - gammaFn(1 + 1 / p.shape) ** 2) },
+    { key: 'binomial', label: '二项分布', type: 'discrete', params: ['n', 'p'], formula: 'X ~ Bin(n, p)；P(X=k) = C(n,k) p^k (1−p)^(n−k)', hint: 'n 次独立试验里成功的次数；n 大、p 适中时形状接近正态。', eval: binomial, range: (p) => [-0.5, Math.round(p.n) + 0.5], mean: (p) => p.n * p.p, variance: (p) => p.n * p.p * (1 - p.p) },
+    { key: 'poisson', label: '泊松分布', type: 'discrete', params: ['rate'], formula: 'X ~ Pois(λ)；P(X=k) = exp(−λ) λ^k / k!', hint: '单位时间或单位空间内稀有事件发生次数；均值与方差都等于 λ。', eval: poisson, range: (p) => [-0.5, Math.ceil(p.rate + 5 * Math.sqrt(p.rate) + 4)], mean: (p) => p.rate, variance: (p) => p.rate },
+    { key: 'bernoulli', label: '伯努利分布', type: 'discrete', params: ['p'], formula: 'X ~ Bernoulli(p)；P(X=1)=p，P(X=0)=1−p', hint: '一次试验的 0 或 1；二项分布就是 n 个独立伯努利结果之和。', eval: bernoulli, range: () => [-0.5, 1.5], mean: (p) => p.p, variance: (p) => p.p * (1 - p.p) },
+    { key: 'geometric', label: '几何分布', type: 'discrete', params: ['p'], formula: 'P(X=k) = (1−p)^(k−1) p，k = 1, 2, …', hint: '这里 X 表示「首次成功所需的试验次数」，具有无记忆性。', eval: geometric, range: (p) => [0.5, Math.min(120, Math.ceil(1 / p.p + 5 * Math.sqrt(1 - p.p) / p.p + 4))], mean: (p) => 1 / p.p, variance: (p) => (1 - p.p) / p.p ** 2 },
+    { key: 'negbin', label: '负二项分布', type: 'discrete', params: ['r', 'p'], formula: 'P(X=k) = C(k+r−1,k) p^r (1−p)^k', hint: '这里 X 表示「达到第 r 次成功前的失败次数」，用来放宽泊松分布均值等于方差的限制。', eval: negbin, range: (p) => {
+      const mean = p.r * (1 - p.p) / p.p;
+      const sd = Math.sqrt(p.r * (1 - p.p) / p.p ** 2);
+      return [-0.5, Math.min(120, Math.ceil(mean + 4 * sd + 4))];
+    }, mean: (p) => p.r * (1 - p.p) / p.p, variance: (p) => p.r * (1 - p.p) / p.p ** 2 },
+    { key: 'discreteUniform', label: '离散均匀分布', type: 'discrete', params: ['m'], formula: 'P(X=k) = 1/m，k = 1, 2, …, m', hint: '公平骰子的抽象：每个整数取值概率完全相同。', eval: discreteUniform, range: (p) => [-0.5, Math.round(p.m) + 0.5], mean: (p) => (p.m + 1) / 2, variance: (p) => (p.m ** 2 - 1) / 12 },
+  ];
+
+  const formulaTex: Record<string, string> = {
+    normal: String.raw`X\sim N(\mu,\sigma^2),\quad f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}`,
+    uniform: String.raw`X\sim U(\mu-s,\mu+s),\quad f(x)=\frac{1}{2s}`,
+    exponential: String.raw`X\sim \mathrm{Exp}(\lambda),\quad f(x)=\lambda e^{-\lambda x},\ x\ge 0`,
+    beta: String.raw`X\sim \mathrm{Beta}(\alpha,\beta),\quad f(x)=\frac{x^{\alpha-1}(1-x)^{\beta-1}}{B(\alpha,\beta)}`,
+    gamma: String.raw`X\sim \Gamma(k,\theta),\quad f(x)=\frac{x^{k-1}e^{-x/\theta}}{\Gamma(k)\theta^k}`,
+    chi2: String.raw`X\sim \chi^2(\nu),\quad f(x)=\frac{x^{\nu/2-1}e^{-x/2}}{2^{\nu/2}\Gamma(\nu/2)}`,
+    t: String.raw`X\sim t(\nu),\quad f(x)\propto\left(1+\frac{x^2}{\nu}\right)^{-(\nu+1)/2}`,
+    lognormal: String.raw`\ln X\sim N(\mu,\sigma^2),\quad f(x)=\frac{1}{x\sigma\sqrt{2\pi}}e^{-\frac{(\ln x-\mu)^2}{2\sigma^2}}`,
+    cauchy: String.raw`X\sim \mathrm{Cauchy}(\mu,\gamma),\quad f(x)=\frac{1}{\pi\gamma\left(1+\left(\frac{x-\mu}{\gamma}\right)^2\right)}`,
+    weibull: String.raw`X\sim \mathrm{Weibull}(k,\lambda),\quad f(x)=\frac{k}{\lambda}\left(\frac{x}{\lambda}\right)^{k-1}e^{-(x/\lambda)^k}`,
+    binomial: String.raw`X\sim \mathrm{Bin}(n,p),\quad P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}`,
+    poisson: String.raw`X\sim \mathrm{Pois}(\lambda),\quad P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!}`,
+    bernoulli: String.raw`X\sim \mathrm{Bernoulli}(p),\quad P(X=1)=p,\ P(X=0)=1-p`,
+    geometric: String.raw`P(X=k)=(1-p)^{k-1}p,\quad k=1,2,\ldots`,
+    negbin: String.raw`P(X=k)=\binom{k+r-1}{k}p^r(1-p)^k`,
+    discreteUniform: String.raw`P(X=k)=\frac{1}{m},\quad k=1,2,\ldots,m`,
+  };
+
+  const specOf = (key: string) => distributions.find((item) => item.key === key) ?? distributions[0];
+  const fmt = (value: number | null) => value === null || !Number.isFinite(value) ? '无定义' : value.toFixed(3);
+
+  let current: {
+    spec: DistSpec;
+    values: Array<{ x: number; y: number }>;
+    xmin: number; xmax: number; ymax: number;
+    left: number; top: number; plotW: number; plotH: number;
+    sx: (x: number) => number; sy: (y: number) => number;
+    mean: number | null; variance: number | null;
+  } | null = null;
+
+  function renderParams() {
+    const spec = specOf(select.value);
+    paramList.textContent = '';
+    for (const key of spec.params) {
+      const def = paramSpecs[key];
+      const row = document.createElement('div');
+      row.className = 'param-row';
+      row.innerHTML = `<div class="slider-row"><label for="dist-${key}">${def.label}</label><output id="dist-${key}-output">${def.format(values[key])}</output></div><input id="dist-${key}" type="range" min="${def.min}" max="${def.max}" step="${def.step}" value="${values[key]}" /><p class="field-hint">${def.hint}</p>`;
+      const input = row.querySelector<HTMLInputElement>('input')!;
+      const output = row.querySelector<HTMLOutputElement>('output')!;
+      input.addEventListener('input', () => {
+        values[key] = Number(input.value);
+        output.textContent = def.format(values[key]);
+        scheduleDraw();
+      });
+      paramList.append(row);
+    }
+    paramCount.textContent = `${spec.params.length} 个参数`;
   }
 
-  function poissonPmf(k: number, lambda: number) {
-    return Math.exp(-lambda + k * Math.log(lambda) - logFactorial(k));
+  function renderStatus(spec: DistSpec) {
+    const mean = spec.mean(values);
+    const variance = spec.variance(values);
+    statusEl.innerHTML = `<div class="dist-status-top"><span class="dist-type ${spec.type === 'discrete' ? 'discrete' : ''}">${spec.type === 'discrete' ? '离散 PMF' : '连续 PDF'}</span><strong>${spec.label}</strong></div><div class="dist-formula" id="dist-formula" title="${spec.formula}"></div><div class="dist-stats"><span>E[X] = ${fmt(mean)}</span><span>Var(X) = ${fmt(variance)}</span></div><p class="dist-hint">${spec.hint}</p>`;
+    const formulaEl = statusEl.querySelector<HTMLElement>('#dist-formula')!;
+    renderMathInto(formulaEl, formulaTex[spec.key] ?? spec.key, true);
   }
 
-  function normalPdf(x: number, mu: number, sigma: number) {
-    return Math.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * Math.sqrt(2 * Math.PI));
-  }
-
-  function exponentialPdf(x: number, lambda: number) {
-    return x < 0 ? 0 : lambda * Math.exp(-lambda * x);
+  function sample(spec: DistSpec, range: [number, number] = spec.range(values), p: Values = values) {
+    const [xmin, xmax] = range;
+    const points: Array<{ x: number; y: number }> = [];
+    if (spec.type === 'discrete') {
+      const start = Math.ceil(xmin), end = Math.floor(xmax);
+      for (let k = start; k <= end && points.length <= 140; k += 1) points.push({ x: k, y: spec.eval(k, p) });
+    } else {
+      const pad = (xmax - xmin) * 0.0006;
+      for (let i = 0; i <= 420; i += 1) {
+        const x = xmin + pad + (xmax - xmin - 2 * pad) * i / 420;
+        points.push({ x, y: spec.eval(x, p) });
+      }
+    }
+    return { xmin, xmax, points };
   }
 
   function draw() {
     errorBox.hidden = true;
+    hover.hidden = true;
     const width = stage.clientWidth, height = stage.clientHeight;
     if (!width || !height) return;
+    const spec = specOf(select.value);
+    renderStatus(spec);
     const dpr = Math.min(window.devicePixelRatio, 2);
     canvas.width = width * dpr; canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const dark = document.documentElement.dataset.theme === 'dark';
     const textColor = dark ? '#b8c9bc' : '#506257';
     const gridColor = dark ? '#26362b' : '#e1e9df';
-    const barColor = dark ? '#7db3d5' : '#3976a3';
+    const curveColor = dark ? '#7db3d5' : '#3976a3';
     const meanColor = dark ? '#e39475' : '#d36d4a';
+    const spreadColor = dark ? '#8fb59b22' : '#8fb59b28';
     ctx.fillStyle = dark ? '#101713' : '#f7faf5';
     ctx.fillRect(0, 0, width, height);
 
-    const kind = select.value;
-    const mu = Number(muInput.value), sigma = Number(sigmaInput.value);
-    const n = Number(nInput.value), p = Number(pInput.value), lambda = Number(lambdaInput.value);
-    document.querySelector<HTMLOutputElement>('#dist-mu-output')!.textContent = mu.toFixed(1);
-    document.querySelector<HTMLOutputElement>('#dist-sigma-output')!.textContent = sigma.toFixed(1);
-    document.querySelector<HTMLOutputElement>('#dist-n-output')!.textContent = String(n);
-    document.querySelector<HTMLOutputElement>('#dist-p-output')!.textContent = p.toFixed(2);
-    document.querySelector<HTMLOutputElement>('#dist-lambda-output')!.textContent = lambda.toFixed(1);
+    try {
+      const locked = lockViewInput.checked && lockedView && lockedView.key === spec.key ? lockedView : null;
+      const range: [number, number] = locked ? [locked.xmin, locked.xmax] : spec.range(values);
+      const { xmin, xmax, points } = sample(spec, range);
+      if (!Number.isFinite(xmin) || !Number.isFinite(xmax) || xmax <= xmin || points.length < 2) throw new Error('当前参数下没有可绘制的取值区间。');
+      const peak = Math.max(...points.map((item) => Number.isFinite(item.y) ? item.y : 0), 1e-6);
+      const ymax = locked ? locked.ymax : peak * 1.18;
+      const overflow = peak > ymax;
+      if (lockViewInput.checked && !locked) lockedView = { key: spec.key, xmin, xmax, ymax };
+      if (!lockViewInput.checked) lockedView = null;
+      const mean = spec.mean(values), variance = spec.variance(values);
+      const left = 62, right = 24, top = 30, bottom = 46;
+      const plotW = width - left - right, plotH = height - top - bottom;
+      const sx = (x: number) => left + (x - xmin) / (xmax - xmin) * plotW;
+      const sy = (y: number) => top + plotH - y / ymax * plotH;
+      current = { spec, values: points, xmin, xmax, ymax, left, top, plotW, plotH, sx, sy, mean, variance };
 
-    let xmin = 0, xmax = 1, ymax = 1, mean = 0, variance = 0, formula = '', discrete = false;
-    let values: Array<{ x: number; y: number }> = [];
-    if (kind === 'normal') {
-      xmin = mu - 4.5 * sigma; xmax = mu + 4.5 * sigma;
-      mean = mu; variance = sigma * sigma; formula = 'X ~ N(μ, σ²)；f(x) = exp(−(x−μ)²/(2σ²)) / (σ√(2π))';
-      for (let i = 0; i <= 400; i += 1) {
-        const x = xmin + (xmax - xmin) * i / 400;
-        values.push({ x, y: normalPdf(x, mu, sigma) });
+      if (gridInput.checked) {
+        ctx.strokeStyle = gridColor; ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let i = 0; i <= 8; i += 1) {
+          const y = top + plotH * i / 8;
+          ctx.moveTo(left, y); ctx.lineTo(left + plotW, y);
+        }
+        ctx.stroke();
       }
-    } else if (kind === 'binomial') {
-      discrete = true; xmin = -0.5; xmax = n + 0.5;
-      mean = n * p; variance = n * p * (1 - p); formula = 'X ~ Bin(n, p)；P(X=k) = C(n,k) p^k (1−p)^(n−k)';
-      for (let k = 0; k <= n; k += 1) values.push({ x: k, y: binomialPmf(k, n, p) });
-    } else if (kind === 'poisson') {
-      discrete = true; xmin = -0.5; xmax = Math.ceil(lambda + 5 * Math.sqrt(lambda) + 4);
-      mean = lambda; variance = lambda; formula = 'X ~ Pois(λ)；P(X=k) = e^(−λ) λ^k / k!';
-      for (let k = 0; k <= xmax; k += 1) values.push({ x: k, y: poissonPmf(k, lambda) });
-    } else {
-      xmin = 0; xmax = Math.max(6, 6 / lambda);
-      mean = 1 / lambda; variance = 1 / (lambda * lambda); formula = 'X ~ Exp(λ)；f(x) = λ e^(−λx), x ≥ 0';
-      for (let i = 0; i <= 400; i += 1) {
-        const x = xmin + (xmax - xmin) * i / 400;
-        values.push({ x, y: exponentialPdf(x, lambda) });
+
+      if (spreadInput.checked && mean !== null && variance !== null && variance > 0) {
+        const sd = Math.sqrt(variance);
+        const lo = Math.max(xmin, mean - sd), hi = Math.min(xmax, mean + sd);
+        if (hi > lo) {
+          ctx.fillStyle = spreadColor;
+          ctx.fillRect(sx(lo), top, sx(hi) - sx(lo), plotH);
+          ctx.strokeStyle = dark ? '#8fb59b66' : '#8fb59b88';
+          ctx.lineWidth = 1; ctx.setLineDash([4, 5]);
+          ctx.beginPath(); ctx.moveTo(sx(lo), top); ctx.lineTo(sx(lo), top + plotH); ctx.moveTo(sx(hi), top); ctx.lineTo(sx(hi), top + plotH); ctx.stroke();
+          ctx.setLineDash([]);
+        }
       }
-    }
-    ymax = Math.max(...values.map((item) => item.y), 1e-6) * 1.18;
 
-    const left = 58, right = 20, top = 24, bottom = 42;
-    const plotW = width - left - right, plotH = height - top - bottom;
-    const sx = (x: number) => left + (x - xmin) / (xmax - xmin) * plotW;
-    const sy = (y: number) => top + plotH - y / ymax * plotH;
+      ctx.strokeStyle = dark ? '#6f8a77' : '#8fa695'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(left, top + plotH); ctx.lineTo(left + plotW, top + plotH); ctx.stroke();
 
-    if (gridInput.checked) {
-      ctx.strokeStyle = gridColor; ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let i = 0; i <= 8; i += 1) {
-        const y = top + plotH * i / 8;
-        ctx.moveTo(left, y); ctx.lineTo(left + plotW, y);
+      ctx.fillStyle = textColor; ctx.font = '11px ui-monospace, Consolas, monospace';
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 4; i += 1) {
+        const value = ymax * i / 4;
+        ctx.fillText(value.toFixed(2), left - 9, sy(value) + 4);
       }
-      ctx.stroke();
-    }
-    ctx.strokeStyle = dark ? '#6f8a77' : '#8fa695'; ctx.lineWidth = 1.3;
-    ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(left, top + plotH); ctx.lineTo(left + plotW, top + plotH); ctx.stroke();
-
-    ctx.fillStyle = textColor; ctx.font = '11px ui-monospace, Consolas, monospace';
-    ctx.textAlign = 'right';
-    for (let i = 0; i <= 4; i += 1) {
-      const value = ymax * i / 4;
-      ctx.fillText(value.toFixed(2), left - 8, sy(value) + 4);
-    }
-    ctx.textAlign = 'center';
-    for (let i = 0; i <= 5; i += 1) {
-      const value = xmin + (xmax - xmin) * i / 5;
-      ctx.fillText(discrete ? Math.round(value).toString() : value.toFixed(1), sx(value), top + plotH + 18);
-    }
-
-    if (discrete) {
-      const barWidth = Math.max(2, plotW / Math.max(values.length, 1) * 0.65);
-      for (const item of values) {
-        const px = sx(item.x), py = sy(item.y);
-        ctx.fillStyle = barColor;
-        ctx.fillRect(px - barWidth / 2, py, barWidth, top + plotH - py);
+      ctx.textAlign = 'center';
+      for (let i = 0; i <= 5; i += 1) {
+        const value = xmin + (xmax - xmin) * i / 5;
+        ctx.fillText(spec.type === 'discrete' ? Math.round(value).toString() : value.toFixed(1), sx(value), top + plotH + 19);
       }
-    } else {
-      ctx.strokeStyle = barColor; ctx.lineWidth = 2.4; ctx.beginPath();
-      values.forEach((item, index) => {
-        const px = sx(item.x), py = sy(item.y);
-        if (index === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      });
-      ctx.stroke();
-      ctx.lineTo(sx(values[values.length - 1].x), top + plotH);
-      ctx.lineTo(sx(values[0].x), top + plotH);
-      ctx.closePath();
-      ctx.fillStyle = dark ? '#3976a333' : '#3976a322';
-      ctx.fill();
-    }
+      ctx.textAlign = 'left';
+      ctx.fillStyle = textColor;
+      ctx.fillText(spec.type === 'discrete' ? 'P(X = k)' : 'f(x)', left + 4, top - 10);
 
-    if (meanLineInput.checked && mean >= xmin && mean <= xmax) {
-      ctx.strokeStyle = meanColor; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
-      ctx.beginPath(); ctx.moveTo(sx(mean), top); ctx.lineTo(sx(mean), top + plotH); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = meanColor; ctx.textAlign = 'left';
-      ctx.fillText(`均值 ${mean.toFixed(2)}`, Math.min(width - 90, sx(mean) + 6), top + 14);
-    }
+      if (baselineInput.checked) {
+        const baselinePoints = sample(spec, [xmin, xmax], defaults).points;
+        ctx.save();
+        ctx.strokeStyle = dark ? '#9aa99e' : '#aab7ad';
+        ctx.fillStyle = dark ? '#9aa99e44' : '#aab7ad44';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 4]);
+        if (spec.type === 'discrete') {
+          for (const item of baselinePoints) {
+            const px = sx(item.x), py = sy(Math.min(item.y, ymax));
+            ctx.fillRect(px - 2, py, 4, Math.max(0, top + plotH - py));
+          }
+        } else {
+          ctx.beginPath();
+          baselinePoints.forEach((item, index) => {
+            const px = sx(item.x), py = sy(Math.min(item.y, ymax));
+            if (index === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
 
-    readout.textContent = `${formula}；当前 E[X] = ${mean.toFixed(3)}，Var(X) = ${variance.toFixed(3)}。`;
+      if (overflow) {
+        ctx.fillStyle = meanColor; ctx.textAlign = 'right';
+        ctx.fillText('峰值超出纵轴 · 按 V 适配', left + plotW - 6, top - 10);
+      }
+
+      if (spec.type === 'discrete') {
+        const barWidth = Math.max(2, plotW / Math.max(points.length, 1) * 0.66);
+        for (const item of points) {
+          const px = sx(item.x), py = sy(Math.min(item.y, ymax));
+          ctx.fillStyle = curveColor;
+          const barH = top + plotH - py;
+          ctx.beginPath();
+          ctx.roundRect(px - barWidth / 2, py, barWidth, Math.max(0, barH), Math.min(4, barWidth / 2));
+          ctx.fill();
+        }
+      } else {
+        const gradient = ctx.createLinearGradient(0, top, 0, top + plotH);
+        gradient.addColorStop(0, dark ? '#3976a344' : '#3976a32c');
+        gradient.addColorStop(1, dark ? '#3976a308' : '#3976a305');
+        ctx.beginPath();
+        points.forEach((item, index) => {
+          const px = sx(item.x), py = sy(Math.min(item.y, ymax));
+          if (index === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.lineTo(sx(points[points.length - 1].x), top + plotH);
+        ctx.lineTo(sx(points[0].x), top + plotH);
+        ctx.closePath();
+        ctx.fillStyle = gradient; ctx.fill();
+        ctx.beginPath();
+        points.forEach((item, index) => {
+          const px = sx(item.x), py = sy(Math.min(item.y, ymax));
+          if (index === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.strokeStyle = curveColor; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.stroke();
+      }
+
+      if (meanLineInput.checked && mean !== null && mean >= xmin && mean <= xmax) {
+        ctx.strokeStyle = meanColor; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(sx(mean), top); ctx.lineTo(sx(mean), top + plotH); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = meanColor; ctx.textAlign = 'left';
+        ctx.fillText(`均值 ${mean.toFixed(2)}`, Math.min(width - 96, sx(mean) + 7), top + 15);
+      }
+
+      const parameterText = spec.params.map((key) => `${paramSpecs[key].label} = ${paramSpecs[key].format(values[key])}`).join('；');
+      const viewNote = lockViewInput.checked ? '坐标已锁定：参数变化体现为曲线形状变化。' : '坐标自动适配：参数变化会重新缩放坐标轴。';
+      readout.textContent = `${spec.label}（${spec.type === 'discrete' ? '离散' : '连续'}）：${parameterText}。E[X] = ${fmt(mean)}，Var(X) = ${fmt(variance)}。${viewNote}`;
+    } catch (error) {
+      errorBox.hidden = false;
+      errorBox.textContent = error instanceof Error ? error.message : String(error);
+      current = null;
+    }
   }
 
   const scheduleDraw = () => requestAnimationFrame(draw);
-  const syncParams = () => {
-    const kind = select.value;
-    document.querySelectorAll<HTMLElement>('[data-params]').forEach((section) => {
-      section.hidden = !(section.dataset.params ?? '').split(' ').includes(kind);
-    });
+
+  function sync() {
+    lockedView = null;
+    renderParams();
     scheduleDraw();
-  };
-  [select,muInput,sigmaInput,nInput,pInput,lambdaInput,meanLineInput,gridInput].forEach((input) => input.addEventListener('input', syncParams));
-  [select,meanLineInput,gridInput].forEach((input) => input.addEventListener('change', syncParams));
-  document.querySelector<HTMLButtonElement>('#dist-reset')!.addEventListener('click', () => {
-    select.value = 'normal'; muInput.value = '0'; sigmaInput.value = '1'; nInput.value = '12'; pInput.value = '0.5'; lambdaInput.value = '3'; syncParams();
+  }
+
+  function fitView() {
+    lockedView = null;
+    scheduleDraw();
+  }
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else stage.requestFullscreen?.();
+  }
+
+  function reset() {
+    select.value = 'normal';
+    for (const [key, spec] of Object.entries(paramSpecs)) values[key] = spec.value;
+    sync();
+  }
+
+  [meanLineInput, spreadInput, gridInput, baselineInput].forEach((input) => input.addEventListener('change', scheduleDraw));
+  lockViewInput.addEventListener('change', () => { if (!lockViewInput.checked) lockedView = null; scheduleDraw(); });
+  select.addEventListener('change', sync);
+  document.querySelector<HTMLButtonElement>('#dist-reset')!.addEventListener('click', reset);
+  document.querySelector<HTMLButtonElement>('#dist-fit')!.addEventListener('click', fitView);
+  document.querySelector<HTMLButtonElement>('#dist-fullscreen')!.addEventListener('click', toggleFullscreen);
+  document.querySelector<HTMLButtonElement>('#dist-copy')!.addEventListener('click', async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(readout.textContent ?? '');
+      button.textContent = '已复制';
+    } catch {
+      button.textContent = '复制失败';
+    }
+    window.setTimeout(() => { button.textContent = '复制参数'; }, 1400);
   });
-  document.querySelector<HTMLButtonElement>('#dist-fullscreen')!.addEventListener('click', () => {
-    if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen?.();
+
+  document.addEventListener('keydown', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName)) return;
+    const key = event.key.toLowerCase();
+    if (key === 'r') reset();
+    if (key === 'v') fitView();
+    if (key === 'f') toggleFullscreen();
   });
+
+  canvas.addEventListener('pointermove', (event) => {
+    if (!current) return;
+    const rect = canvas.getBoundingClientRect();
+    const px = event.clientX - rect.left, py = event.clientY - rect.top;
+    const { left, top, plotW, plotH, xmin, xmax, values: points, spec } = current;
+    if (px < left || px > left + plotW || py < top || py > top + plotH) { hover.hidden = true; return; }
+    const x = xmin + (px - left) / plotW * (xmax - xmin);
+    let nearest = points[0];
+    for (const item of points) if (Math.abs(item.x - x) < Math.abs(nearest.x - x)) nearest = item;
+    const label = spec.type === 'discrete' ? `P(X = ${Math.round(nearest.x)})` : 'f(x)';
+    hover.innerHTML = `<strong>${spec.label}</strong><br />x = ${nearest.x.toFixed(2)}<br />${label} = ${nearest.y.toFixed(4)}`;
+    hover.hidden = false;
+    hover.style.left = `${Math.min(rect.width - 150, px + 14)}px`;
+    hover.style.top = `${Math.max(12, py - 56)}px`;
+  });
+  canvas.addEventListener('pointerleave', () => { hover.hidden = true; });
+
   new MutationObserver(scheduleDraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   new ResizeObserver(scheduleDraw).observe(stage);
-  syncParams();
+  sync();
 </script>

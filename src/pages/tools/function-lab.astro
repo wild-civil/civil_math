@@ -264,6 +264,7 @@ const curveColors = ['#2f7d53', '#2f6fb5', '#c25757', '#9a6bb5'];
 
   type Expr = (x: number, y: number, a: number) => number;
   type Token = { type: 'number' | 'identifier' | 'operator' | 'paren' | 'comma'; value: string };
+  const fallbackCurveColors = ['#2f7d53', '#2f6fb5', '#c25757', '#9a6bb5'];
 
   const functions: Record<string, { arity: number; fn: (...args: number[]) => number }> = {
     sin: { arity: 1, fn: Math.sin }, cos: { arity: 1, fn: Math.cos }, tan: { arity: 1, fn: Math.tan },
@@ -526,7 +527,7 @@ const curveColors = ['#2f7d53', '#2f6fb5', '#c25757', '#9a6bb5'];
     curveRows.forEach((row, index) => {
       const show = row.querySelector<HTMLInputElement>('.curve-show')?.checked;
       const expr = row.querySelector<HTMLInputElement>('.curve-expr')?.value ?? '';
-      const color = row.querySelector<HTMLInputElement>('.curve-color')?.value ?? curveColors[index];
+      const color = row.querySelector<HTMLInputElement>('.curve-color')?.value ?? fallbackCurveColors[index] ?? '#2f7d53';
       if (!show || !expr.trim()) return;
       try {
         const fn = parseExpression(expr);

@@ -131,7 +131,9 @@ const scenarios = [
   .status[data-kind="hyperbola"]{background:#f3edfa;color:#68408e}
   .status[data-kind="circle"]{background:#e9f1fa;color:#285985}
   .readout{font-size:12px;color:var(--muted);line-height:1.7}
-  .equation{padding:10px;border-radius:8px;background:#f1f6ef;color:#314b3a;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.8}
+  .equation{padding:10px;border-radius:8px;background:#f1f6ef;color:#314b3a;font-size:12px;line-height:1.8;overflow-x:auto}
+  .equation .katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+  .equation .katex{font-size:1em}
   .error{padding:10px;border:1px solid #e6a3a3;border-radius:7px;background:#fff3f3;color:#9d2b2b;font-size:12px;line-height:1.6}
   .lab-stage{position:relative;min-height:calc(100vh - 180px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f7faf5;box-shadow:0 6px 20px #23352f08}
   #scene-canvas{display:block;width:100%;height:100%;min-height:calc(100vh - 182px)}
@@ -155,6 +157,7 @@ const scenarios = [
 <script>
   import * as THREE from 'three';
   import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+  import { renderMathInto } from '../../scripts/math-render';
 
   const alphaInput = document.querySelector<HTMLInputElement>('#alpha-input')!;
   const betaInput = document.querySelector<HTMLInputElement>('#beta-input')!;
@@ -385,6 +388,7 @@ const scenarios = [
     directrices: number[];
     spheres: Array<{ centerY: number; radius: number; directrixS: number; focusS: number }>;
     equation: string;
+    equationTex: string;
   }
 
   function conicGeometry(alpha: number, beta: number, d: number): ConicGeometry {
@@ -397,14 +401,17 @@ const scenarios = [
     const center = Math.abs(A) > 1e-5 ? -B / (2 * A) : -C / Math.max(B, 1e-9);
     const q = Math.abs(A) > 1e-5 ? C - B * B / (4 * A) : 0;
     let a2 = 0, b2 = 0, c2 = 0, p = 0;
-    let foci: number[] = [], directrices: number[] = [], equation = '';
+    let foci: number[] = [], directrices: number[] = [], equation = '', equationTex = '';
 
     const shift = `s ${center >= 0 ? '−' : '+'} ${Math.abs(center).toFixed(3)}`;
+    const texSign = center >= 0 ? '-' : '+';
+    const texShift = `s${texSign}${Math.abs(center).toFixed(3)}`;
     if (Math.abs(A) < 1e-5) {
       p = B / 4;
       foci = [center + p];
       directrices = [center - p];
       equation = `t² = ${Number((4 * p).toFixed(3))} · (${shift})　（抛物线）`;
+      equationTex = String.raw`t^2=${Number((4 * p).toFixed(3))}\left(${texShift}\right)`;
     } else if (A < 0) {
       a2 = q / Math.abs(A);
       b2 = q;
@@ -415,6 +422,7 @@ const scenarios = [
       foci = [center - c, center + c];
       directrices = e > 1e-6 ? [center - directrixOffset, center + directrixOffset] : [];
       equation = `(${shift})² / ${a2.toFixed(3)} + t² / ${b2.toFixed(3)} = 1　（${e < 1e-6 ? '圆' : '椭圆'}）`;
+      equationTex = String.raw`\frac{\left(${texShift}\right)^2}{${a2.toFixed(3)}}+\frac{t^2}{${b2.toFixed(3)}}=1`;
     } else {
       a2 = Math.abs(q) / A;
       b2 = Math.abs(q);
@@ -425,6 +433,7 @@ const scenarios = [
       foci = [center - c, center + c];
       directrices = e > 1e-6 ? [center - directrixOffset, center + directrixOffset] : [];
       equation = `(${shift})² / ${a2.toFixed(3)} − t² / ${b2.toFixed(3)} = 1　（双曲线）`;
+      equationTex = String.raw`\frac{\left(${texShift}\right)^2}{${a2.toFixed(3)}}-\frac{t^2}{${b2.toFixed(3)}}=1`;
     }
 
     const spheres: ConicGeometry['spheres'] = [];
@@ -444,10 +453,10 @@ const scenarios = [
         if (!spheres.some((item) => Math.abs(item.centerY - centerY) < 1e-4)) spheres.push({ centerY, radius, focusS, directrixS });
       }
     }
-    return { A, B, C, center, q, a2, b2, c2, p, foci, directrices, spheres, equation };
+    return { A, B, C, center, q, a2, b2, c2, p, foci, directrices, spheres, equation, equationTex };
   }
 
-  function addDandelinGeometry(alpha: number, beta: number, d: number, geometry: ConicGeometry) {
+  function addDandelinGeometry(beta: number, d: number, geometry: ConicGeometry) {
     const cb = Math.cos(radians(beta)), sb = Math.sin(radians(beta));
     const n = new THREE.Vector3(cb, sb, 0);
     const v = new THREE.Vector3(-sb, cb, 0);
@@ -510,7 +519,7 @@ const scenarios = [
     addPlane(alpha, beta, d);
     addCurve(alpha, beta, d);
     const conic = conicGeometry(alpha, beta, d);
-    addDandelinGeometry(alpha, beta, d, conic);
+    addDandelinGeometry(beta, d, conic);
     axes = new THREE.AxesHelper(coneHeight * 0.75);
     root.add(axes);
     root.rotation.y = radians(spin);
@@ -518,7 +527,8 @@ const scenarios = [
     const type = classify(alpha, beta);
     statusEl.dataset.kind = type.kind;
     statusEl.textContent = `当前截线：${type.label}`;
-    equationEl.innerHTML = `截平面坐标 s、t 中：<br /><strong>${conic.equation}</strong><br />焦点 s = ${conic.foci.filter(Number.isFinite).map((value) => value.toFixed(2)).join('，') || '—'}；准线 s = ${conic.directrices.filter(Number.isFinite).map((value) => value.toFixed(2)).join('，') || '无有限准线'}。`;
+    equationEl.innerHTML = `截平面坐标 s、t 中：<div id="conic-equation-tex" title="${conic.equation}"></div>焦点 s = ${conic.foci.filter(Number.isFinite).map((value) => value.toFixed(2)).join('，') || '—'}；准线 s = ${conic.directrices.filter(Number.isFinite).map((value) => value.toFixed(2)).join('，') || '无有限准线'}。`;
+    renderMathInto(equationEl.querySelector<HTMLElement>('#conic-equation-tex')!, conic.equationTex, true);
     const e = Math.abs(Math.cos(radians(beta))) / Math.cos(radians(alpha));
     const coverage = intersectionInfo.upper > 0 && intersectionInfo.lower > 0
       ? '截线同时穿过上下两个锥面'

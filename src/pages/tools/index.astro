@@ -41,8 +41,8 @@ const tools = [
     href: '/tools/distribution-slider/',
     kicker: '概率统计',
     title: '分布参数滑块',
-    desc: '拖动参数比较正态、二项、泊松与指数分布的 PDF / PMF、均值和方差。',
-    tags: ['PDF', 'PMF', 'Normal', 'Poisson'],
+    desc: '16 种连续/离散分布自由切换，动态参数、公式、均值方差、悬停读数与分布速查表。',
+    tags: ['16 种分布', 'PDF / PMF', '参数联动', '悬停读数'],
   },
 ];
 ---
@@ -53,11 +53,12 @@ const tools = [
       <p class="eyebrow">交互工具</p>
       <h1>工具中心</h1>
       <p>这里放可以直接动手的数学工具。它们和正文分开，但都服务于同一件事：把抽象关系变成看得见、调得动的对象。</p>
+      <p class="tools-count">当前共 <strong>{tools.length}</strong> 个工具 · 覆盖函数、几何、微分方程、线性代数、复数与概率统计</p>
     </header>
 
     <div class="tool-grid">
-      {tools.map((tool) => <a class="tool-card" href={tool.href}>
-        <span class="tool-kicker">{tool.kicker}</span>
+      {tools.map((tool, index) => <a class="tool-card" href={tool.href}>
+        <div class="tool-card-top"><span class="tool-kicker">{tool.kicker}</span><span class="tool-index">{String(index + 1).padStart(2, '0')}</span></div>
         <h2>{tool.title}</h2>
         <p>{tool.desc}</p>
         <div class="tool-tags">{tool.tags.map((tag) => <span>{tag}</span>)}</div>
@@ -74,21 +75,28 @@ const tools = [
 
 <style>
   .tools-page{max-width:1080px;margin:0 auto;padding:56px 24px 90px}
-  .tools-header h1{margin:8px 0 10px;font-size:40px}
-  .tools-header>p:last-child{max-width:720px;color:var(--muted)}
+  .tools-header{position:relative;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .tools-header::after{content:"";position:absolute;left:0;bottom:-1px;width:110px;height:2px;background:linear-gradient(90deg,var(--green),transparent)}
+  .tools-header h1{margin:8px 0 10px;font-size:40px;letter-spacing:-.02em}
+  .tools-header>p:not(.tools-count){max-width:720px;color:var(--muted);line-height:1.8}
+  .tools-count{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--pale);color:var(--muted);font-size:12px}
+  .tools-count strong{color:var(--green);font-size:14px}
   .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:32px}
-  .tool-card{display:block;padding:24px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
-  .tool-card:hover{transform:translateY(-2px);border-color:#9fbea6;box-shadow:0 10px 28px #263d2a12}
-  .tool-kicker{color:var(--green);font-size:12px;font-weight:700;letter-spacing:.08em}
-  .tool-card h2{margin:8px 0 10px;font-size:22px}
-  .tool-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+  .tool-card{display:flex;flex-direction:column;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(155deg,#fff,#f7faf4);text-decoration:none;box-shadow:0 6px 20px #23352f08;transition:transform .18s,border-color .18s,box-shadow .18s}
+  .tool-card:hover{transform:translateY(-3px);border-color:#9fbea6;box-shadow:0 12px 30px #263d2a14}
+  .tool-card-top{display:flex;align-items:center;justify-content:space-between}
+  .tool-kicker{color:var(--green);font-size:12px;font-weight:750;letter-spacing:.08em}
+  .tool-index{color:#9aafa0;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+  .tool-card h2{margin:12px 0 10px;font-size:22px;letter-spacing:-.01em}
+  .tool-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}
   .tool-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-  .tool-tags span{padding:2px 8px;border-radius:99px;background:var(--pale);color:var(--green);font-size:11px}
-  .tool-enter{display:block;margin-top:18px;color:var(--green);font-size:13px;font-weight:700}
-  .tools-note{margin-top:34px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:#f7faf5}
+  .tool-tags span{padding:3px 9px;border-radius:99px;background:var(--pale);color:var(--green);font-size:11px}
+  .tool-enter{display:block;margin-top:auto;padding-top:18px;color:var(--green);font-size:13px;font-weight:700}
+  .tools-note{margin-top:34px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(140deg,#f7faf5,#fff)}
   .tools-note h2{margin:0 0 8px;font-size:20px}
   .tools-note p{margin:0;color:var(--muted);line-height:1.8}
-  html[data-theme="dark"] .tool-card{background:#182019}
-  html[data-theme="dark"] .tools-note{background:#151c17;border-color:var(--line)}
+  html[data-theme="dark"] .tool-card{background:linear-gradient(155deg,#182019,#141c16)}
+  html[data-theme="dark"] .tools-note{background:linear-gradient(140deg,#151c17,#121a14);border-color:var(--line)}
   html[data-theme="dark"] .tools-note p{color:#a4b2a8}
+  @media(prefers-reduced-motion:reduce){.tool-card{transition:none}.tool-card:hover{transform:none}}
 </style>
