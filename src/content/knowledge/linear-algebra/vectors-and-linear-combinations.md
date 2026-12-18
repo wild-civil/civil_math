@@ -33,7 +33,7 @@ recommendedReading:
 
 :::tip[交互工具]
 
-打开[向量线性组合 3D](/tools/vector-combination-3d/)：拖动两个向量与系数，观察 $a\mathbf u+b\mathbf v$ 和它们张成的平面。
+打开[向量与线性组合实验室](/tools/vector-combination-3d/)：在 2D Tab 里用 $u+v$、$u-v$ 看平行四边形法则，再切到 3D 观察 $a\mathbf u+b\mathbf v$ 和它们张成的平面。
 
 :::
 

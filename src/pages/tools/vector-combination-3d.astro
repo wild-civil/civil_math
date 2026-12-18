@@ -4,15 +4,19 @@ import InlineMath from '../../components/InlineMath.astro';
 ---
 
 <ToolShell
-  title="向量线性组合 3D"
-  description="在三维空间里观察两个向量张成的平面，以及 a·u+b·v 如何随系数变化。"
+  title="向量与线性组合实验室"
+  description="2D 平面看清 u+v、u−v 与平行四边形法则，3D 空间观察两个向量张成的平面；可自由切换线性组合与具体运算。"
   kicker="线性代数"
   backHref="/knowledge/linear-algebra/vectors-and-linear-combinations/"
   backLabel="回到向量与线性组合"
 >
-  <div slot="intro">拖动向量端点或调整系数，观察 <InlineMath tex={String.raw`\mathbf w=a\mathbf u+b\mathbf v`} /> 的位置。</div>
+  <div slot="intro">两个 Tab 共用一个控制面板：2D 平面把 <InlineMath tex={String.raw`\mathbf u+\mathbf v`} />、<InlineMath tex={String.raw`\mathbf u-\mathbf v`} /> 的平行四边形法则看清楚，3D 空间再看张成的平面。切换状态会写进网址。</div>
 
   <div slot="controls">
+    <div class="mode-tabs" role="tablist" aria-label="向量工具模式">
+      <button type="button" class="mode-tab" data-mode="2d" role="tab" aria-selected="false">2D 平面运算</button>
+      <button type="button" class="mode-tab is-selected" data-mode="3d" role="tab" aria-selected="true">3D 张成平面</button>
+    </div>
     <div class="panel-section">
       <label>预设</label>
       <div class="preset-grid">
@@ -21,6 +25,16 @@ import InlineMath from '../../components/InlineMath.astro';
         <button type="button" class="preset" data-ux="1" data-uy="0" data-uz="0" data-vx="2" data-vy="0" data-vz="0">共线</button>
         <button type="button" class="preset" data-ux="0" data-uy="1" data-uz="0" data-vx="0" data-vy="0" data-vz="1">坐标平面</button>
       </div>
+    </div>
+    <div class="panel-section">
+      <label for="vector-op">运算</label>
+      <select id="vector-op">
+        <option value="combo" selected>线性组合：a·u + b·v</option>
+        <option value="add">加法：u + v</option>
+        <option value="sub">减法：u − v</option>
+        <option value="twominus">数乘与减法：2u − v</option>
+      </select>
+      <p class="field-hint">切到具体运算后，系数由运算决定并锁定；切回线性组合即可自由拖动 a、b。</p>
     </div>
     <div class="panel-section">
       <label>向量 u</label>
@@ -54,27 +68,49 @@ import InlineMath from '../../components/InlineMath.astro';
       <button type="button" id="vector-reset" class="primary">重置视角</button>
       <button type="button" id="vector-fullscreen">全屏</button>
     </div>
-    <div class="panel-section readout" id="vector-readout"></div>
+    <div class="panel-section readout vector-readout" id="vector-readout" aria-live="polite"></div>
   </div>
 
   <div slot="stage">
-    <canvas id="vector-canvas" aria-label="三维向量线性组合"></canvas>
-    <div class="stage-badge">拖动旋转 · 滚轮缩放 · 右键平移</div>
-    <div class="legend">
-      <span><i class="dot" style="background:#2f7d53"></i>u</span>
-      <span><i class="dot" style="background:#3976a3"></i>v</span>
-      <span><i class="dot" style="background:#d36d4a"></i>a·u+b·v</span>
+    <div class="mode-panel" data-panel="2d" hidden>
+      <canvas id="vector-canvas-2d" aria-label="二维向量加法与平行四边形法则"></canvas>
+      <div class="stage-badge">2D 平面 · 虚线补成平行四边形</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#2f7d53"></i>u</span>
+        <span><i class="dot" style="background:#3976a3"></i>v</span>
+        <span><i class="dot" style="background:#d36d4a"></i>结果 w</span>
+      </div>
+    </div>
+    <div class="mode-panel" data-panel="3d">
+      <canvas id="vector-canvas" aria-label="三维向量线性组合"></canvas>
+      <div class="stage-badge">拖动旋转 · 滚轮缩放 · 右键平移</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#2f7d53"></i>u</span>
+        <span><i class="dot" style="background:#3976a3"></i>v</span>
+        <span><i class="dot" style="background:#d36d4a"></i>a·u+b·v</span>
+      </div>
     </div>
   </div>
 
   <div slot="note">
-    当 u 与 v 共线时，它们张成的是一条直线而不是平面；当二者线性无关时，所有 <InlineMath tex={String.raw`a\mathbf u+b\mathbf v`} /> 会铺满一个平面。
+    <p>切到具体运算时，浅绿箭头是 <InlineMath tex={String.raw`a\mathbf u`} />、浅蓝箭头是 <InlineMath tex={String.raw`b\mathbf v`} />，两条虚线把它们补成平行四边形，红色箭头就是结果：这就是向量加法的平行四边形法则（等价地看，首尾相接就是三角形法则）。减法只是把 <InlineMath tex={String.raw`\mathbf v`} /> 反向。详见<a href="/knowledge/linear-algebra/vectors-and-linear-combinations/#向量运算">《向量与线性组合》「向量运算」</a>。</p>
+    <p>2D Tab 里只取 u、v 的 x、y 分量，把同一组运算摊平到纸面上：绿、蓝箭头是 <InlineMath tex={String.raw`a\mathbf u`} /> 与 <InlineMath tex={String.raw`b\mathbf v`} />，两条虚线补成平行四边形，红色箭头就是结果。这时「显示张成平面」与「自动旋转」不适用。</p>
+    <p>切回 3D：当 u 与 v 共线时，它们张成的是一条直线而不是平面；当二者线性无关时，所有 <InlineMath tex={String.raw`a\mathbf u+b\mathbf v`} /> 会铺满一个平面。</p>
   </div>
 </ToolShell>
 
 <style is:global>
   .triple-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
   .triple-grid input{text-align:center}
+  .vector-readout{white-space:pre-line;font-variant-numeric:tabular-nums}
+  .mode-tabs{display:flex;gap:8px;margin:0 0 12px}
+  .mode-tab{flex:1;padding:8px 6px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .16s,color .16s}
+  .mode-tabs .mode-tab.is-selected{background:var(--green);border-color:var(--green);color:#fff}
+  .mode-panel[hidden]{display:none}
+  .triple-grid input.is-dim{opacity:.45}
+  html[data-theme="dark"] .mode-tab{background:#121a14;border-color:var(--line);color:#e6ece6}
+  html[data-theme="dark"] .mode-tabs .mode-tab.is-selected{background:var(--green);color:#102016;border-color:var(--green)}
+  @media(prefers-reduced-motion:reduce){.mode-tab{transition:none}}
 </style>
 
 <script>
@@ -97,6 +133,11 @@ import InlineMath from '../../components/InlineMath.astro';
   const componentsInput = document.querySelector<HTMLInputElement>('#show-components')!;
   const autoInput = document.querySelector<HTMLInputElement>('#auto-rotate')!;
   const readout = document.querySelector<HTMLElement>('#vector-readout')!;
+  const opSelect = document.querySelector<HTMLSelectElement>('#vector-op')!;
+  const opCoefs: Record<string, [number, number]> = { add: [1, 1], sub: [1, -1], twominus: [2, -1] };
+  const fmtVec = (x: THREE.Vector3, digits = 1) => `(${x.toArray().map((n) => n.toFixed(digits)).join(', ')})`;
+  const fmtCoef = (n: number) => n.toFixed(1).replace(/\.0$/, '');
+  let comboA = Number(aInput.value), comboB = Number(bInput.value);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -140,7 +181,11 @@ import InlineMath from '../../components/InlineMath.astro';
 
   function update() {
     const u = readVector('u'), v = readVector('v');
-    const a = Number(aInput.value), b = Number(bInput.value);
+    const fixed = opCoefs[opSelect.value];
+    if (!fixed) { comboA = Number(aInput.value); comboB = Number(bInput.value); }
+    const a = fixed ? fixed[0] : comboA, b = fixed ? fixed[1] : comboB;
+    aInput.disabled = !!fixed; bInput.disabled = !!fixed;
+    aInput.value = String(a); bInput.value = String(b);
     aOutput.textContent = a.toFixed(1); bOutput.textContent = b.toFixed(1);
     if (![u.x,u.y,u.z,v.x,v.y,v.z,a,b].every(Number.isFinite)) return;
     const au = u.clone().multiplyScalar(a), bv = v.clone().multiplyScalar(b), w = au.clone().add(bv);
@@ -186,6 +231,7 @@ import InlineMath from '../../components/InlineMath.astro';
       componentArrows.forEach((item) => group.add(item));
       const connectors: number[] = [];
       if (au.lengthSq() > 1e-6) connectors.push(...au.toArray(), ...w.toArray());
+      if (bv.lengthSq() > 1e-6) connectors.push(...bv.toArray(), ...w.toArray());
       const connectorGeometry = new THREE.BufferGeometry();
       connectorGeometry.setAttribute('position', new THREE.Float32BufferAttribute(connectors, 3));
       const connector = new THREE.LineSegments(connectorGeometry, new THREE.LineDashedMaterial({ color: 0x8fb4cf, dashSize: 0.15, gapSize: 0.08 }));
@@ -194,7 +240,17 @@ import InlineMath from '../../components/InlineMath.astro';
     }
 
     const cross = new THREE.Vector3().crossVectors(u, v);
-    readout.textContent = `u = (${u.toArray().map((n) => n.toFixed(1)).join(', ')})，v = (${v.toArray().map((n) => n.toFixed(1)).join(', ')})；w = (${w.toArray().map((n) => n.toFixed(2)).join(', ')})；${cross.lengthSq() < 1e-6 ? 'u 与 v 共线' : 'u 与 v 线性无关，张成一个平面'}。`;
+    const op = opSelect.value;
+    const expr = op === 'add' ? `u + v = ${fmtVec(u)} + ${fmtVec(v)}`
+      : op === 'sub' ? `u − v = ${fmtVec(u)} − ${fmtVec(v)}`
+      : op === 'twominus' ? `2u − v = 2${fmtVec(u)} − ${fmtVec(v)}`
+      : `${fmtCoef(a)}u ${b < 0 ? '−' : '+'} ${fmtCoef(Math.abs(b))}v = ${fmtCoef(a)}${fmtVec(u)} ${b < 0 ? '−' : '+'} ${fmtCoef(Math.abs(b))}${fmtVec(v)}`;
+    readout.textContent = [
+      `u = ${fmtVec(u)}   v = ${fmtVec(v)}`,
+      `${expr} = ${fmtVec(w, 2)}`,
+      `结果 w = ${fmtVec(w, 2)}`,
+      cross.lengthSq() < 1e-6 ? 'u 与 v 共线' : 'u 与 v 线性无关，张成一个平面',
+    ].join('\n');
   }
 
   function styleScene() {
@@ -217,26 +273,150 @@ import InlineMath from '../../components/InlineMath.astro';
     camera.updateProjectionMatrix();
   };
 
-  ['ux','uy','uz','vx','vy','vz'].forEach((id) => document.querySelector<HTMLInputElement>(`#${id}`)!.addEventListener('input', () => requestAnimationFrame(update)));
-  [aInput,bInput].forEach((input) => input.addEventListener('input', () => requestAnimationFrame(update)));
-  [planeInput,latticeInput,componentsInput].forEach((input) => input.addEventListener('change', () => requestAnimationFrame(update)));
+
+  let mode: '2d' | '3d' = '3d';
+  const canvas2d = document.querySelector<HTMLCanvasElement>('#vector-canvas-2d')!;
+  const ctx2 = canvas2d.getContext('2d')!;
+  const VIEW2 = 3;
+  let W2 = 0, H2 = 0, s2 = 1;
+  const px2 = (x: number) => W2 / 2 + x * s2;
+  const py2 = (y: number) => H2 / 2 - y * s2;
+
+  function arrow2(x: number, y: number, color: string, text: string, thin = false) {
+    const ex = px2(x), ey = py2(y);
+    if (Math.hypot(ex - px2(0), ey - py2(0)) < 2) return;
+    ctx2.strokeStyle = color; ctx2.fillStyle = color; ctx2.lineWidth = thin ? 1.6 : 2.6;
+    ctx2.beginPath(); ctx2.moveTo(px2(0), py2(0)); ctx2.lineTo(ex, ey); ctx2.stroke();
+    const ang = Math.atan2(ey - py2(0), ex - px2(0)), head = thin ? 8 : 11;
+    ctx2.beginPath(); ctx2.moveTo(ex, ey);
+    ctx2.lineTo(ex - head * Math.cos(ang - 0.42), ey - head * Math.sin(ang - 0.42));
+    ctx2.lineTo(ex - head * Math.cos(ang + 0.42), ey - head * Math.sin(ang + 0.42));
+    ctx2.closePath(); ctx2.fill();
+    if (text) { ctx2.font = '13px sans-serif'; ctx2.fillText(text, ex + 8, ey - 8); }
+  }
+
+  function draw2D() {
+    W2 = stage.clientWidth; H2 = stage.clientHeight;
+    if (!W2 || !H2) return;
+    const dpr = Math.min(window.devicePixelRatio, 2);
+    canvas2d.width = W2 * dpr; canvas2d.height = H2 * dpr;
+    ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    s2 = Math.min(W2, H2) / (2 * VIEW2);
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const green = dark ? '#8fc79c' : '#2f7d53';
+    const blue = dark ? '#7db3d5' : '#3976a3';
+    const orange = dark ? '#e39475' : '#d36d4a';
+    ctx2.fillStyle = dark ? '#101713' : '#f7faf5';
+    ctx2.fillRect(0, 0, W2, H2);
+
+    if (latticeInput.checked) {
+      ctx2.lineWidth = 1; ctx2.strokeStyle = dark ? '#26352b' : '#dfe8dd';
+      for (let k = -VIEW2; k <= VIEW2; k += 1) {
+        ctx2.beginPath(); ctx2.moveTo(px2(k), 0); ctx2.lineTo(px2(k), H2); ctx2.stroke();
+        ctx2.beginPath(); ctx2.moveTo(0, py2(k)); ctx2.lineTo(W2, py2(k)); ctx2.stroke();
+      }
+    }
+    ctx2.strokeStyle = dark ? '#6f8a77' : '#8fa695'; ctx2.lineWidth = 1.4;
+    ctx2.beginPath(); ctx2.moveTo(0, py2(0)); ctx2.lineTo(W2, py2(0));
+    ctx2.moveTo(px2(0), 0); ctx2.lineTo(px2(0), H2); ctx2.stroke();
+    ctx2.font = '11px sans-serif'; ctx2.fillStyle = dark ? '#8fa695' : '#7b8e7f';
+    for (let k = -VIEW2; k <= VIEW2; k += 1) {
+      if (k === 0) continue;
+      ctx2.fillText(String(k), px2(k) + 4, py2(0) + 15);
+      ctx2.fillText(String(k), px2(0) + 5, py2(k) - 3);
+    }
+    ctx2.fillText('x', W2 - 18, py2(0) - 8); ctx2.fillText('y', px2(0) + 8, 16);
+
+    const ux = Number((document.querySelector<HTMLInputElement>('#ux')!).value);
+    const uy = Number((document.querySelector<HTMLInputElement>('#uy')!).value);
+    const vx = Number((document.querySelector<HTMLInputElement>('#vx')!).value);
+    const vy = Number((document.querySelector<HTMLInputElement>('#vy')!).value);
+    const fixed2 = opCoefs[opSelect.value];
+    const a2 = fixed2 ? fixed2[0] : Number(aInput.value);
+    const b2 = fixed2 ? fixed2[1] : Number(bInput.value);
+    const au = [a2 * ux, a2 * uy], bv = [b2 * vx, b2 * vy];
+    const w = [au[0] + bv[0], au[1] + bv[1]];
+
+    if (componentsInput.checked) {
+      ctx2.setLineDash([5, 4]); ctx2.strokeStyle = dark ? '#8fb4cf' : '#8fb59b'; ctx2.lineWidth = 1.4;
+      ctx2.beginPath();
+      ctx2.moveTo(px2(au[0]), py2(au[1])); ctx2.lineTo(px2(w[0]), py2(w[1]));
+      ctx2.moveTo(px2(bv[0]), py2(bv[1])); ctx2.lineTo(px2(w[0]), py2(w[1]));
+      ctx2.stroke(); ctx2.setLineDash([]);
+      arrow2(au[0], au[1], dark ? '#8fc79c' : '#8fbd9b', '', true);
+      arrow2(bv[0], bv[1], dark ? '#7db3d5' : '#8fb4cf', '', true);
+    }
+    arrow2(ux, uy, green, 'u');
+    arrow2(vx, vy, blue, 'v');
+    arrow2(w[0], w[1], orange, 'w');
+
+    const f2 = (x: number, y: number, d = 1) => `(${x.toFixed(d)}, ${y.toFixed(d)})`;
+    const op = opSelect.value;
+    const expr2 = op === 'add' ? `u + v = ${f2(ux, uy)} + ${f2(vx, vy)}`
+      : op === 'sub' ? `u − v = ${f2(ux, uy)} − ${f2(vx, vy)}`
+      : op === 'twominus' ? `2u − v = 2${f2(ux, uy)} − ${f2(vx, vy)}`
+      : `${fmtCoef(a2)}u ${b2 < 0 ? '−' : '+'} ${fmtCoef(Math.abs(b2))}v = ${fmtCoef(a2)}${f2(ux, uy)} ${b2 < 0 ? '−' : '+'} ${fmtCoef(Math.abs(b2))}${f2(vx, vy)}`;
+    readout.textContent = [
+      `u = ${f2(ux, uy)}   v = ${f2(vx, vy)}`,
+      `${expr2} = ${f2(w[0], w[1], 2)}`,
+      `结果 w = ${f2(w[0], w[1], 2)}`,
+      '2D 只取 x、y 分量；张成平面与自动旋转仅在 3D 有效',
+    ].join('\n');
+  }
+
+  const refresh = () => { update(); if (mode === '2d') draw2D(); };
+
+  const modeTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.mode-tab'));
+  const modePanels = Array.from(document.querySelectorAll<HTMLElement>('.mode-panel'));
+  const setMode = (next: string, sync = true) => {
+    mode = next === '2d' ? '2d' : '3d';
+    modeTabs.forEach((tab) => {
+      const on = tab.dataset.mode === mode;
+      tab.classList.toggle('is-selected', on);
+      tab.setAttribute('aria-selected', String(on));
+    });
+    modePanels.forEach((panel) => { panel.hidden = panel.dataset.panel !== mode; });
+    ['uz', 'vz'].forEach((id) => {
+      const el = document.querySelector<HTMLInputElement>(`#${id}`)!;
+      el.disabled = mode === '2d';
+      el.classList.toggle('is-dim', mode === '2d');
+    });
+    if (sync) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('view', mode);
+      history.replaceState(null, '', url);
+    }
+    requestAnimationFrame(() => { resize(); refresh(); });
+  };
+  modeTabs.forEach((tab) => tab.addEventListener('click', () => setMode(tab.dataset.mode ?? '3d')));
+  setMode(new URLSearchParams(window.location.search).get('view') ?? '3d', false);
+
+  ['ux','uy','uz','vx','vy','vz'].forEach((id) => document.querySelector<HTMLInputElement>(`#${id}`)!.addEventListener('input', () => requestAnimationFrame(refresh)));
+  [aInput,bInput].forEach((input) => input.addEventListener('input', () => requestAnimationFrame(refresh)));
+  [planeInput,latticeInput,componentsInput].forEach((input) => input.addEventListener('change', () => requestAnimationFrame(refresh)));
+  opSelect.addEventListener('change', () => {
+    if (opCoefs[opSelect.value]) componentsInput.checked = true;
+    else { aInput.value = String(comboA); bInput.value = String(comboB); }
+    requestAnimationFrame(refresh);
+  });
   autoInput.addEventListener('change', () => { controls.autoRotate = autoInput.checked; });
   document.querySelectorAll<HTMLButtonElement>('.preset').forEach((button) => button.addEventListener('click', () => {
     for (const id of ['ux','uy','uz','vx','vy','vz']) {
       const value = button.dataset[id];
       if (value !== undefined) (document.querySelector<HTMLInputElement>(`#${id}`)!).value = value;
     }
-    requestAnimationFrame(update);
+    requestAnimationFrame(refresh);
   }));
   document.querySelector<HTMLButtonElement>('#vector-reset')!.addEventListener('click', resetView);
   document.querySelector<HTMLButtonElement>('#vector-fullscreen')!.addEventListener('click', () => {
     if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen?.();
   });
-  new MutationObserver(() => requestAnimationFrame(styleScene)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  new ResizeObserver(resize).observe(stage);
+  new MutationObserver(() => { styleScene(); refresh(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new ResizeObserver(() => { resize(); refresh(); }).observe(stage);
 
   function animate() {
     requestAnimationFrame(animate);
+    if (mode !== '3d') return;
     controls.update();
     renderer.render(scene, camera);
   }
@@ -244,6 +424,6 @@ import InlineMath from '../../components/InlineMath.astro';
   styleScene();
   resize();
   resetView();
-  update();
+  refresh();
   animate();
 </script>

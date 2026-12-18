@@ -1,0 +1,486 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import InlineMath from '../../components/InlineMath.astro';
+---
+
+<ToolShell
+  title="矩阵变换实验室"
+  description="拖动矩阵元素，看 2D 平面的单位方格与单位圆怎么变形，再切到 3D 看单位立方体变成平行六面体；行列式的面积、体积与定向都能直接读出来。"
+  kicker="线性代数"
+  backHref="/knowledge/linear-algebra/matrices-and-systems/"
+  backLabel="回到矩阵与线性方程组"
+>
+  <div slot="intro">矩阵的列就是基向量的像。两个 Tab 看同一件事的两个维度：<strong>① 2D 平面</strong>看方格、单位圆和不转向的方向，<strong>② 3D 空间</strong>看立方体、体积与手性。切换状态会写进网址。</div>
+
+  <div slot="controls">
+    <div class="mode-tabs" role="tablist" aria-label="矩阵变换实验室模式">
+      <button type="button" class="mode-tab is-selected" data-mode="2d" role="tab" aria-selected="true">① 2D 平面</button>
+      <button type="button" class="mode-tab" data-mode="3d" role="tab" aria-selected="false">② 3D 空间</button>
+    </div>
+
+    <div class="mode-panel" data-panel="2d">
+      <div class="panel-section">
+        <label>二阶矩阵 A</label>
+        <div class="matrix-grid"><input id="a11" type="number" step="0.1" value="1.5" aria-label="a11" /><input id="a12" type="number" step="0.1" value="0.5" aria-label="a12" /><input id="a21" type="number" step="0.1" value="0.4" aria-label="a21" /><input id="a22" type="number" step="0.1" value="1.2" aria-label="a22" /></div>
+        <p class="field-hint">两列分别是 <InlineMath tex={String.raw`a_1=Ae_1`} /> 与 <InlineMath tex={String.raw`a_2=Ae_2`} />，改数字就是改基向量去了哪儿。</p>
+      </div>
+      <div class="panel-section">
+        <label>快速预设</label>
+        <div class="preset-grid">
+          <button type="button" class="preset preset-2d" data-a11="1" data-a12="0" data-a21="0" data-a22="1">单位</button>
+          <button type="button" class="preset preset-2d" data-a11="0" data-a12="-1" data-a21="1" data-a22="0">旋转 90°</button>
+          <button type="button" class="preset preset-2d" data-a11="1" data-a12="1" data-a21="0" data-a22="1">剪切</button>
+          <button type="button" class="preset preset-2d" data-a11="-1" data-a12="0" data-a21="0" data-a22="1">镜像</button>
+          <button type="button" class="preset preset-2d" data-a11="1" data-a12="2" data-a21="0.5" data-a22="1">压成直线</button>
+        </div>
+      </div>
+      <div class="panel-section check-grid">
+        <label><input id="m-show-original" type="checkbox" checked /> 显示原网格与单位方格</label>
+        <label><input id="m-show-image" type="checkbox" checked /> 显示变形后的网格</label>
+        <label><input id="m-show-circle" type="checkbox" checked /> 显示单位圆与它的像</label>
+        <label><input id="m-show-basis" type="checkbox" checked /> 显示基向量与像</label>
+        <label><input id="m-show-eigen" type="checkbox" checked /> 显示不转向的方向</label>
+      </div>
+      <div class="panel-section action-row">
+        <button type="button" id="m-reset-2d" class="primary">重置</button>
+      </div>
+      <div class="panel-section readout matrix-readout" id="m-readout-2d" aria-live="polite"></div>
+    </div>
+
+    <div class="mode-panel" data-panel="3d" hidden>
+      <div class="panel-section">
+        <label>三阶矩阵 A</label>
+        <div class="matrix-grid three"><input id="b11" type="number" step="0.1" value="1.2" aria-label="b11" /><input id="b12" type="number" step="0.1" value="0.3" aria-label="b12" /><input id="b13" type="number" step="0.1" value="0" aria-label="b13" /><input id="b21" type="number" step="0.1" value="0" aria-label="b21" /><input id="b22" type="number" step="0.1" value="0.9" aria-label="b22" /><input id="b23" type="number" step="0.1" value="0.4" aria-label="b23" /><input id="b31" type="number" step="0.1" value="0" aria-label="b31" /><input id="b32" type="number" step="0.1" value="0" aria-label="b32" /><input id="b33" type="number" step="0.1" value="1.1" aria-label="b33" /></div>
+        <p class="field-hint">三列是 <InlineMath tex={String.raw`e_1,e_2,e_3`} /> 的像；它们张成的平行六面体体积就是 <InlineMath tex={String.raw`|\det A|`} />。</p>
+      </div>
+      <div class="panel-section">
+        <label>快速预设</label>
+        <div class="preset-grid">
+          <button type="button" class="preset preset-3d" data-b11="1" data-b12="0" data-b13="0" data-b21="0" data-b22="1" data-b23="0" data-b31="0" data-b32="0" data-b33="1">单位</button>
+          <button type="button" class="preset preset-3d" data-b11="1.4" data-b12="0" data-b13="0" data-b21="0" data-b22="0.7" data-b23="0" data-b31="0" data-b32="0" data-b33="1.8">拉伸</button>
+          <button type="button" class="preset preset-3d" data-b11="0" data-b12="-1" data-b13="0" data-b21="1" data-b22="0" data-b23="0" data-b31="0" data-b32="0" data-b33="1">绕 z 转 90°</button>
+          <button type="button" class="preset preset-3d" data-b11="1" data-b12="0.8" data-b13="0" data-b21="0" data-b22="1" data-b23="0.5" data-b31="0" data-b32="0" data-b33="1">剪切</button>
+          <button type="button" class="preset preset-3d" data-b11="1" data-b12="0" data-b13="0" data-b21="0" data-b22="1" data-b23="0" data-b31="0" data-b32="0" data-b33="0">压成平面</button>
+        </div>
+      </div>
+      <div class="panel-section check-grid">
+        <label><input id="n-show-original" type="checkbox" checked /> 显示原单位立方体</label>
+        <label><input id="n-show-image" type="checkbox" checked /> 显示平行六面体</label>
+        <label><input id="n-show-basis" type="checkbox" checked /> 显示基向量与像</label>
+        <label><input id="n-auto-rotate" type="checkbox" /> 自动旋转</label>
+      </div>
+      <div class="panel-section action-row">
+        <button type="button" id="n-reset-view" class="primary">重置视角</button>
+        <button type="button" id="n-fullscreen">全屏</button>
+      </div>
+      <div class="panel-section readout matrix-readout" id="m-readout-3d" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div slot="stage">
+    <div class="mode-panel" data-panel="2d">
+      <canvas id="m-canvas-2d" aria-label="二维矩阵变换示意"></canvas>
+      <div class="stage-badge hover-card" id="m-hover">鼠标移到画布上：读 z → A z</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#2f7d53"></i>A e₁</span>
+        <span><i class="dot" style="background:#3976a3"></i>A e₂</span>
+        <span><i class="dot" style="background:#d36d4a"></i>单位圆像</span>
+        <span><i class="dot" style="background:#8a63b8"></i>不转向方向</span>
+      </div>
+    </div>
+    <div class="mode-panel" data-panel="3d" hidden>
+      <canvas id="m-canvas-3d" aria-label="三维矩阵变换示意"></canvas>
+      <div class="stage-badge">灰色：原单位立方体 · 彩色：变换后的平行六面体</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#2f7d53"></i>A e₁</span>
+        <span><i class="dot" style="background:#3976a3"></i>A e₂</span>
+        <span><i class="dot" style="background:#d6ad42"></i>A e₃</span>
+      </div>
+    </div>
+  </div>
+
+  <div slot="note">
+    <div class="mode-panel" data-panel="2d">
+      <p>核心恒等式 <InlineMath tex={String.raw`Ax=x_1a_1+x_2a_2`} />：两条实心箭头是基向量被送到的位置，其余每个点都按同一组系数被搬走。因此直线仍是直线、原点不动、平行等距的网格仍平行等距。</p>
+      <p><InlineMath tex={String.raw`\det A=ad-bc`} /> 是单位方格像的**有向面积**；为负只表示定向翻转，面积取 <InlineMath tex={String.raw`|\det A|`} />。紫色虚线是实特征方向，那条线上的点变换后只被拉伸不转向。详见<a href="/knowledge/linear-algebra/matrices-and-systems/">《矩阵与线性方程组》</a>。</p>
+    </div>
+    <div class="mode-panel" data-panel="3d" hidden>
+      <p>三阶时三列就是 <InlineMath tex={String.raw`Ae_1,Ae_2,Ae_3`} />，它们张成的平行六面体的有向体积等于 <InlineMath tex={String.raw`\det A`} />。行列式为零时三列线性相关，立方体被压成一张平面甚至一条线，对应的方程组就不再有唯一解；行列式为负表示手性被翻转。</p>
+      <p>与 2D 对照着看：同一句「列向量是基的像」在二维给出面积，在三维给出体积。想先把一个点与两个向量玩熟，去<a href="/tools/vector-combination-3d/">向量与线性组合实验室</a>。</p>
+    </div>
+  </div>
+</ToolShell>
+
+<style is:global>
+  .matrix-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  .matrix-grid.three{grid-template-columns:repeat(3,1fr)}
+  .matrix-grid input{text-align:center}
+  .matrix-readout{white-space:pre-line;font-variant-numeric:tabular-nums}
+  .mode-tabs{display:flex;gap:8px;margin:0 0 12px}
+  .mode-tab{flex:1;padding:8px 6px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .16s,color .16s}
+  .mode-tabs .mode-tab.is-selected{background:var(--green);border-color:var(--green);color:#fff}
+  .mode-panel[hidden]{display:none}
+  .stage-badge.hover-card{font-variant-numeric:tabular-nums}
+  html[data-theme="dark"] .mode-tab{background:#121a14;border-color:var(--line);color:#e6ece6}
+  html[data-theme="dark"] .mode-tabs .mode-tab.is-selected{background:var(--green);color:#102016;border-color:var(--green)}
+  @media(prefers-reduced-motion:reduce){.mode-tab{transition:none}}
+</style>
+
+<script>
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+  (function initTabs() {
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.mode-tab'));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('.mode-panel'));
+    const setMode = (mode: string, sync = true) => {
+      const target = mode === '3d' ? '3d' : '2d';
+      tabs.forEach((tab) => {
+        const on = tab.dataset.mode === target;
+        tab.classList.toggle('is-selected', on);
+        tab.setAttribute('aria-selected', String(on));
+      });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== target; });
+      if (sync) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('view', target);
+        history.replaceState(null, '', url);
+      }
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      setMode(tab.dataset.mode ?? '2d');
+      window.dispatchEvent(new CustomEvent('matrixlab:mode'));
+    }));
+    setMode(new URLSearchParams(window.location.search).get('view') ?? '2d', false);
+  })();
+
+  (function init2D() {
+    const stage = document.querySelector<HTMLElement>('#tool-stage')!;
+    const canvas = document.querySelector<HTMLCanvasElement>('#m-canvas-2d')!;
+    const ctx = canvas.getContext('2d')!;
+    const readout = document.querySelector<HTMLElement>('#m-readout-2d')!;
+    const hover = document.querySelector<HTMLElement>('#m-hover')!;
+    const originalInput = document.querySelector<HTMLInputElement>('#m-show-original')!;
+    const imageInput = document.querySelector<HTMLInputElement>('#m-show-image')!;
+    const circleInput = document.querySelector<HTMLInputElement>('#m-show-circle')!;
+    const basisInput = document.querySelector<HTMLInputElement>('#m-show-basis')!;
+    const eigenInput = document.querySelector<HTMLInputElement>('#m-show-eigen')!;
+    const ids = ['a11', 'a12', 'a21', 'a22'];
+    const input = (id: string) => document.querySelector<HTMLInputElement>(`#${id}`)!;
+    const VIEW = 3.2;
+    let W = 0, H = 0, s = 1, cx = 0, cy = 0;
+    let hoverPoint: [number, number] | null = null;
+
+    const px = (x: number) => cx + x * s;
+    const py = (y: number) => cy - y * s;
+    const fmt = (n: number, d = 2) => n.toFixed(d);
+    const apply = (x: number, y: number, m: number[]): [number, number] => [m[0] * x + m[1] * y, m[2] * x + m[3] * y];
+
+    function line(points: number[][], color: string, width: number, dash: number[] = [], alpha = 1) {
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.globalAlpha = alpha;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      points.forEach(([x, y], i) => { if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+
+    function arrow(x: number, y: number, color: string, text: string, thin = false) {
+      const ex = px(x), ey = py(y);
+      if (Math.hypot(ex - cx, ey - cy) < 3) return;
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = thin ? 1.6 : 3;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+      const ang = Math.atan2(ey - cy, ex - cx), head = thin ? 9 : 12;
+      ctx.beginPath(); ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - head * Math.cos(ang - 0.42), ey - head * Math.sin(ang - 0.42));
+      ctx.lineTo(ex - head * Math.cos(ang + 0.42), ey - head * Math.sin(ang + 0.42));
+      ctx.closePath(); ctx.fill();
+      if (text) { ctx.font = '13px sans-serif'; ctx.fillText(text, ex + 9, ey - 9); }
+    }
+
+    function eigenDirections(m: number[]): [number, number][] {
+      const tr = m[0] + m[3], det = m[0] * m[3] - m[1] * m[2];
+      const disc = tr * tr - 4 * det;
+      if (disc < -1e-6) return [];
+      const root = Math.sqrt(Math.max(0, disc));
+      const lambdas = root < 1e-6 ? [tr / 2] : [(tr + root) / 2, (tr - root) / 2];
+      const out: [number, number][] = [];
+      for (const l of lambdas) {
+        const r1 = [m[0] - l, m[1]], r2 = [m[2], m[3] - l];
+        const v: [number, number] = Math.abs(r1[0]) + Math.abs(r1[1]) > 1e-6 ? [r1[1], -r1[0]] : [r2[1], -r2[0]];
+        const norm = Math.hypot(v[0], v[1]);
+        if (norm > 1e-6) out.push([v[0] / norm, v[1] / norm]);
+      }
+      return out;
+    }
+
+    function draw() {
+      W = stage.clientWidth; H = stage.clientHeight;
+      if (!W || !H) return;
+      const dpr = Math.min(window.devicePixelRatio, 2);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = W / 2; cy = H / 2; s = Math.min(W, H) / (2 * VIEW);
+      const dark = document.documentElement.dataset.theme === 'dark';
+      const green = dark ? '#8fc79c' : '#2f7d53';
+      const blue = dark ? '#7db3d5' : '#3976a3';
+      const orange = dark ? '#e39475' : '#d36d4a';
+      const purple = dark ? '#b99ad4' : '#8a63b8';
+      const gridColor = dark ? '#26352b' : '#dfe8dd';
+      const faint = dark ? '#53695a' : '#c5d1c6';
+      ctx.fillStyle = dark ? '#101713' : '#f7faf5';
+      ctx.fillRect(0, 0, W, H);
+
+      const m = ids.map((id) => Number(input(id).value));
+      if (!m.every(Number.isFinite)) return;
+      const det = m[0] * m[3] - m[1] * m[2];
+      const a1: [number, number] = [m[0], m[2]], a2: [number, number] = [m[1], m[3]];
+
+      if (originalInput.checked) {
+        for (let k = -VIEW; k <= VIEW; k += 1) {
+          line([[px(k), 0], [px(k), H]], gridColor, 1);
+          line([[0, py(k)], [W, py(k)]], gridColor, 1);
+        }
+      }
+      if (imageInput.checked) {
+        for (let k = -VIEW; k <= VIEW; k += 1) {
+          const vLine: number[][] = [], hLine: number[][] = [];
+          for (let i = 0; i <= 80; i += 1) {
+            const q = -VIEW + 2 * VIEW * i / 80;
+            const [vx, vy] = apply(k, q, m), [hx, hy] = apply(q, k, m);
+            vLine.push([px(vx), py(vy)]); hLine.push([px(hx), py(hy)]);
+          }
+          line(vLine, blue, 1.1, [], 0.55);
+          line(hLine, green, 1.1, [], 0.55);
+        }
+      }
+
+      ctx.strokeStyle = dark ? '#6f8a77' : '#8fa695'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(0, py(0)); ctx.lineTo(W, py(0)); ctx.moveTo(px(0), 0); ctx.lineTo(px(0), H); ctx.stroke();
+      ctx.font = '11px sans-serif'; ctx.fillStyle = dark ? '#8fa695' : '#7b8e7f';
+      for (let k = -3; k <= 3; k += 1) {
+        if (k === 0) continue;
+        ctx.fillText(String(k), px(k) + 4, py(0) + 15);
+        ctx.fillText(String(k), px(0) + 5, py(k) - 3);
+      }
+
+      const quad = (pts: [number, number][]) => pts.map(([x, y]) => [px(x), py(y)] as number[]);
+      if (originalInput.checked) {
+        ctx.fillStyle = dark ? '#4a5c4d' : '#e8efe6';
+        ctx.beginPath();
+        quad([[0, 0], [1, 0], [1, 1], [0, 1]]).forEach(([x, y], i) => { if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.closePath(); ctx.fill();
+      }
+      const p0 = apply(0, 0, m), p1 = apply(1, 0, m), p2 = apply(1, 1, m), p3 = apply(0, 1, m);
+      ctx.fillStyle = dark ? '#6b3f30' : '#f6dfd6'; ctx.globalAlpha = 0.65;
+      ctx.beginPath();
+      quad([p0, p1, p2, p3]).forEach(([x, y], i) => { if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+      line([...quad([p0, p1, p2, p3]), [px(p0[0]), py(p0[1])]], orange, 2.2);
+
+      if (circleInput.checked) {
+        const unit: number[][] = [], image: number[][] = [];
+        for (let i = 0; i <= 160; i += 1) {
+          const t = 2 * Math.PI * i / 160;
+          unit.push([px(Math.cos(t)), py(Math.sin(t))]);
+          const [x, y] = apply(Math.cos(t), Math.sin(t), m);
+          image.push([px(x), py(y)]);
+        }
+        line(unit, faint, 1.4, [5, 4]);
+        line(image, orange, 2.2);
+      }
+
+      if (eigenInput.checked) {
+        for (const [dx, dy] of eigenDirections(m)) {
+          line([[px(-VIEW * dx), py(-VIEW * dy)], [px(VIEW * dx), py(VIEW * dy)]], purple, 2, [8, 5]);
+        }
+      }
+
+      if (basisInput.checked) {
+        arrow(1, 0, dark ? '#5e7b66' : '#9dc4a8', '', true);
+        arrow(0, 1, dark ? '#5b7f9c' : '#a8c2dd', '', true);
+        arrow(a1[0], a1[1], green, 'Ae₁');
+        arrow(a2[0], a2[1], blue, 'Ae₂');
+      }
+
+      if (hoverPoint) {
+        const [x, y] = hoverPoint, [wx, wy] = apply(x, y, m);
+        ctx.strokeStyle = purple; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(px(x), py(y), 6, 0, Math.PI * 2); ctx.stroke();
+        line([[px(x), py(y)], [px(wx), py(wy)]], purple, 1.2, [4, 4]);
+        ctx.fillStyle = orange;
+        ctx.beginPath(); ctx.arc(px(wx), py(wy), 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      const dirs = eigenDirections(m);
+      readout.textContent = [
+        `A = [ ${fmt(m[0], 1)}  ${fmt(m[1], 1)} ; ${fmt(m[2], 1)}  ${fmt(m[3], 1)} ]`,
+        `Ae₁ = (${fmt(a1[0], 1)}, ${fmt(a1[1], 1)})   Ae₂ = (${fmt(a2[0], 1)}, ${fmt(a2[1], 1)})`,
+        `det A = ${fmt(det)}  →  面积 ×${fmt(Math.abs(det))}${det < 0 ? '，定向翻转' : det > 0 ? '，定向不变' : '，塌成线或点'}`,
+        Math.abs(det) < 1e-6 ? '两列线性相关：整张平面被压扁，A 不可逆' : '两列线性无关：张成整个平面，A 可逆',
+        `不转向的实方向：${dirs.length} 条${dirs.length ? '（紫色虚线）' : '（纯旋转，无实特征方向）'}`,
+      ].join('\n');
+      if (hoverPoint) {
+        const [x, y] = hoverPoint, [wx, wy] = apply(x, y, m);
+        hover.textContent = `z = (${fmt(x, 1)}, ${fmt(y, 1)}) → A z = (${fmt(wx)}, ${fmt(wy)})`;
+      }
+    }
+
+    const schedule = () => requestAnimationFrame(draw);
+    ids.forEach((id) => input(id).addEventListener('input', schedule));
+    [originalInput, imageInput, circleInput, basisInput, eigenInput].forEach((el) => el.addEventListener('change', schedule));
+    document.querySelectorAll<HTMLButtonElement>('.preset-2d').forEach((button) => button.addEventListener('click', () => {
+      ids.forEach((id) => { const v = button.dataset[id]; if (v !== undefined) input(id).value = v; });
+      schedule();
+    }));
+    document.querySelector<HTMLButtonElement>('#m-reset-2d')!.addEventListener('click', () => {
+      const defaults: Record<string, string> = { a11: '1.5', a12: '0.5', a21: '0.4', a22: '1.2' };
+      ids.forEach((id) => { input(id).value = defaults[id]; });
+      [originalInput, imageInput, circleInput, basisInput, eigenInput].forEach((el) => { el.checked = true; });
+      hoverPoint = null;
+      hover.textContent = '鼠标移到画布上：读 z → A z';
+      schedule();
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      const rect = canvas.getBoundingClientRect();
+      hoverPoint = [(event.clientX - rect.left - cx) / s, (cy - (event.clientY - rect.top)) / s];
+      schedule();
+    });
+    canvas.addEventListener('pointerleave', () => { hoverPoint = null; hover.textContent = '鼠标移到画布上：读 z → A z'; schedule(); });
+    new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    new ResizeObserver(schedule).observe(stage);
+    window.addEventListener('matrixlab:mode', schedule);
+    schedule();
+  })();
+
+  (function init3D() {
+    const stage = document.querySelector<HTMLElement>('#tool-stage')!;
+    const canvas = document.querySelector<HTMLCanvasElement>('#m-canvas-3d')!;
+    const readout = document.querySelector<HTMLElement>('#m-readout-3d')!;
+    const originalInput = document.querySelector<HTMLInputElement>('#n-show-original')!;
+    const imageInput = document.querySelector<HTMLInputElement>('#n-show-image')!;
+    const basisInput = document.querySelector<HTMLInputElement>('#n-show-basis')!;
+    const autoInput = document.querySelector<HTMLInputElement>('#n-auto-rotate')!;
+    const ids = ['b11','b12','b13','b21','b22','b23','b31','b32','b33'];
+    const input = (id: string) => document.querySelector<HTMLInputElement>(`#${id}`)!;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 1000);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = 0.08;
+    scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+    const light = new THREE.DirectionalLight(0xffffff, 2);
+    light.position.set(6, 10, 8); scene.add(light);
+    scene.add(new THREE.AxesHelper(4), new THREE.GridHelper(10, 20, 0x9aad9e, 0xd7e1d7));
+    const group = new THREE.Group(); scene.add(group);
+    const faceMaterial = new THREE.MeshBasicMaterial({ color: 0x6da884, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false });
+
+    function clearGroup() {
+      for (const child of [...group.children]) {
+        group.remove(child);
+        const withGeometry = child as THREE.Mesh | THREE.Line;
+        if (withGeometry.geometry) withGeometry.geometry.dispose();
+      }
+    }
+
+    const corners: [number, number, number][] = [];
+    for (const i of [0, 1]) for (const j of [0, 1]) for (const k of [0, 1]) corners.push([i, j, k]);
+    const edges: [number, number][] = [];
+    for (let a = 0; a < 8; a += 1) for (let b = a + 1; b < 8; b += 1) {
+      const diff = corners[a].filter((v, idx) => v !== corners[b][idx]).length;
+      if (diff === 1) edges.push([a, b]);
+    }
+    const faces: number[][] = [[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];
+
+    function lineSegments(pts: number[], color: number, opacity = 1) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+      return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity }));
+    }
+
+    function arrow3(v: THREE.Vector3, color: number) {
+      const len = v.length();
+      if (len < 1e-6) return null;
+      return new THREE.ArrowHelper(v.clone().normalize(), new THREE.Vector3(), len, color, len * 0.14, len * 0.08);
+    }
+
+    function det3(m: number[]) {
+      const [a,b,c,d,e,f,g,h,i] = m;
+      return a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
+    }
+
+    function update() {
+      const m = ids.map((id) => Number(input(id).value));
+      if (!m.every(Number.isFinite)) return;
+      const det = det3(m);
+      const col = (j: number) => new THREE.Vector3(m[j], m[3 + j], m[6 + j]);
+      const c1 = col(0), c2 = col(1), c3 = col(2);
+      const at = (corner: [number, number, number]) => c1.clone().multiplyScalar(corner[0])
+        .add(c2.clone().multiplyScalar(corner[1])).add(c3.clone().multiplyScalar(corner[2]));
+      clearGroup();
+
+      if (originalInput.checked) {
+        const pts: number[] = [];
+        edges.forEach(([a, b]) => pts.push(...corners[a], ...corners[b]));
+        group.add(lineSegments(pts, 0x9aad9e, 0.8));
+      }
+      if (imageInput.checked) {
+        const pts: number[] = [], triangles: number[] = [];
+        edges.forEach(([a, b]) => pts.push(...at(corners[a]).toArray(), ...at(corners[b]).toArray()));
+        group.add(lineSegments(pts, 0xd36d4a));
+        faces.forEach((face) => {
+          const q = face.map((idx) => at(corners[idx]));
+          triangles.push(...q[0].toArray(), ...q[1].toArray(), ...q[2].toArray(), ...q[0].toArray(), ...q[2].toArray(), ...q[3].toArray());
+        });
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(triangles, 3));
+        g.computeVertexNormals();
+        group.add(new THREE.Mesh(g, faceMaterial));
+      }
+      if (basisInput.checked) {
+        const base = [new THREE.Vector3(1,0,0), new THREE.Vector3(0,1,0), new THREE.Vector3(0,0,1)];
+        base.forEach((v) => { const h = arrow3(v, 0xb6c8b9); if (h) group.add(h); });
+        [c1, c2, c3].forEach((v, idx) => { const h = arrow3(v, [0x2f7d53, 0x3976a3, 0xd6ad42][idx]); if (h) group.add(h); });
+      }
+      const fmt = (n: number, d = 2) => n.toFixed(d);
+      readout.textContent = [
+        `Ae₁ = (${fmt(c1.x,1)}, ${fmt(c1.y,1)}, ${fmt(c1.z,1)})`,
+        `Ae₂ = (${fmt(c2.x,1)}, ${fmt(c2.y,1)}, ${fmt(c2.z,1)})   Ae₃ = (${fmt(c3.x,1)}, ${fmt(c3.y,1)}, ${fmt(c3.z,1)})`,
+        `det A = ${fmt(det)}  →  体积 ×${fmt(Math.abs(det))}${det < 0 ? '，手性翻转' : det > 0 ? '，手性不变' : '，塌成平面或线'}`,
+        Math.abs(det) < 1e-6 ? '三列线性相关：立方体被压扁，A 不可逆' : '三列线性无关：张成整个空间，A 可逆',
+      ].join('\n');
+    }
+
+    const schedule = () => requestAnimationFrame(update);
+    ids.forEach((id) => input(id).addEventListener('input', schedule));
+    [originalInput, imageInput, basisInput].forEach((el) => el.addEventListener('change', schedule));
+    document.querySelectorAll<HTMLButtonElement>('.preset-3d').forEach((button) => button.addEventListener('click', () => {
+      ids.forEach((id) => { const v = button.dataset[id]; if (v !== undefined) input(id).value = v; });
+      schedule();
+    }));
+    autoInput.addEventListener('change', () => { controls.autoRotate = autoInput.checked; });
+    const resetView = () => { camera.position.set(6, 5, 8); controls.target.set(0.6, 0.6, 0.6); controls.update(); };
+    document.querySelector<HTMLButtonElement>('#n-reset-view')!.addEventListener('click', resetView);
+    document.querySelector<HTMLButtonElement>('#n-fullscreen')!.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen?.();
+    });
+    const resize = () => {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    };
+    const styleScene = () => {
+      renderer.setClearColor(document.documentElement.dataset.theme === 'dark' ? 0x101713 : 0xf7faf5, 1);
+    };
+    new MutationObserver(styleScene).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    new ResizeObserver(() => { resize(); }).observe(stage);
+    window.addEventListener('matrixlab:mode', () => requestAnimationFrame(resize));
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    styleScene(); resize(); resetView(); update(); animate();
+  })();
+</script>

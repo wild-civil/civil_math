@@ -1,0 +1,505 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import InlineMath from '../../components/InlineMath.astro';
+---
+
+<ToolShell
+  title="复数实验室"
+  description="同一个复平面上先玩一个点：拖动读出实部、虚部、模与辐角；再切到整张平面，看网格与单位圆在 z²、exp(z)、1/z 等映射下怎样变形。"
+  kicker="复数"
+  backHref="/knowledge/algebra/complex-numbers/"
+  backLabel="回到复数"
+>
+  <div slot="intro">两个 Tab 是同一条阅读路径：<strong>① 单点沙盘</strong>先把一个点看懂，<strong>② 变换动画</strong>再看整张平面怎么被搬动。切换状态会写进网址，可以直接分享或刷新后接着看。</div>
+
+  <div slot="controls">
+    <div class="mode-tabs" role="tablist" aria-label="复数实验室模式">
+      <button type="button" class="mode-tab is-selected" data-mode="point" role="tab" aria-selected="true">① 一个点</button>
+      <button type="button" class="mode-tab" data-mode="plane" role="tab" aria-selected="false">② 整张平面</button>
+    </div>
+
+    <div class="mode-panel" data-panel="point">
+      <div class="panel-section">
+        <div class="slider-row"><label for="sandbox-a">实部 a</label><output id="sandbox-a-output">1.3</output></div>
+        <input id="sandbox-a" type="range" min="-3" max="3" step="0.1" value="1.3" />
+      </div>
+      <div class="panel-section">
+        <div class="slider-row"><label for="sandbox-b">虚部 b</label><output id="sandbox-b-output">0.8</output></div>
+        <input id="sandbox-b" type="range" min="-3" max="3" step="0.1" value="0.8" />
+      </div>
+      <div class="panel-section check-grid">
+        <label><input id="sandbox-square" type="checkbox" /> 显示 z²</label>
+        <label><input id="sandbox-inverse" type="checkbox" /> 显示 1/z</label>
+        <label><input id="sandbox-conjugate" type="checkbox" /> 显示共轭</label>
+      </div>
+      <div class="panel-section">
+        <label>快速定位</label>
+        <div class="preset-grid">
+          <button type="button" class="preset" data-a="1.3" data-b="0.8">第一象限</button>
+          <button type="button" class="preset" data-a="-1" data-b="1">第二象限</button>
+          <button type="button" class="preset" data-a="1" data-b="1">1 + i</button>
+          <button type="button" class="preset" data-a="0.71" data-b="0.71">单位圆 45°</button>
+        </div>
+        <p class="field-hint">也可以直接在画布上拖动蓝色的点 z。</p>
+      </div>
+      <div class="panel-section action-row">
+        <button type="button" id="sandbox-reset" class="primary">重置</button>
+      </div>
+      <div class="panel-section readout sandbox-readout" id="sandbox-readout" aria-live="polite"></div>
+    </div>
+
+    <div class="mode-panel" data-panel="plane" hidden>
+      <div class="panel-section">
+        <label for="transform-select">变换</label>
+        <select id="transform-select">
+          <optgroup label="入门：先看简单的几何动作">
+            <option value="rotate" selected>旋转缩放：w = ρ e^(iθ) z</option>
+            <option value="conjugate">共轭：w = conj(z)</option>
+            <option value="square">平方：w = z²</option>
+          </optgroup>
+          <optgroup label="进阶：整张平面的非线性变形">
+            <option value="cube">三次：w = z³</option>
+            <option value="reciprocal">倒数：w = 1/z</option>
+            <option value="exp">指数：w = exp(z)</option>
+            <option value="sin">正弦：w = sin(z)</option>
+            <option value="mobius">Möbius：w = (z-1)/(z+1)</option>
+          </optgroup>
+        </select>
+        <p class="field-hint">默认「旋转缩放」，对应《复数》里「乘法＝转角 + 拉伸」。看不懂其它变换很正常，它们是复变函数的内容。</p>
+      </div>
+      <div class="panel-section">
+        <div class="slider-row"><label for="transform-t">变换进度 t</label><output id="transform-t-output">0.00</output></div>
+        <input id="transform-t" type="range" min="0" max="1" step="0.01" value="0" />
+        <p class="field-hint">t = 0 是原样，t = 1 是变换完成；慢慢拖，看方格一步步走过去。</p>
+      </div>
+      <div class="panel-section">
+        <div class="slider-row"><label for="transform-a">ρ（放大倍数）</label><output id="transform-a-output">1.2</output></div>
+        <input id="transform-a" type="range" min="-2" max="2" step="0.1" value="1.2" />
+      </div>
+      <div class="panel-section">
+        <div class="slider-row"><label for="transform-b">θ（转角）</label><output id="transform-b-output">45°</output></div>
+        <input id="transform-b" type="range" min="-180" max="180" step="5" value="45" />
+        <p class="field-hint">ρ 与 θ 只对「旋转缩放」生效，其它变换用不到这两个滑块。</p>
+      </div>
+      <div class="panel-section">
+        <div class="slider-row"><label for="transform-density">网格密度</label><output id="transform-density-output">16</output></div>
+        <input id="transform-density" type="range" min="8" max="30" step="2" value="16" />
+      </div>
+      <div class="panel-section check-grid">
+        <label><input id="transform-original" type="checkbox" checked /> 显示原方格</label>
+        <label><input id="transform-circle" type="checkbox" checked /> 显示单位圆</label>
+        <label><input id="transform-play" type="checkbox" /> 自动播放</label>
+      </div>
+      <div class="panel-section action-row">
+        <button type="button" id="transform-reset" class="primary">重置</button>
+        <button type="button" id="transform-fullscreen">全屏</button>
+      </div>
+      <div class="panel-section readout transform-readout" id="transform-readout" aria-live="polite"></div>
+      <div class="panel-section error" id="transform-error" hidden></div>
+    </div>
+  </div>
+
+  <div slot="stage">
+    <div class="mode-panel" data-panel="point">
+      <canvas id="sandbox-canvas" aria-label="可拖动的复平面单点示意"></canvas>
+      <div class="stage-badge">拖动蓝点 z · 灰虚线是单位圆 r = 1</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#3976a3"></i>z</span>
+        <span><i class="dot" style="background:#d36d4a"></i>z²</span>
+        <span><i class="dot" style="background:#d6ad42"></i>1/z</span>
+        <span><i class="dot" style="background:#6d9d79"></i>共轭</span>
+      </div>
+    </div>
+    <div class="mode-panel" data-panel="plane" hidden>
+      <canvas id="complex-canvas" aria-label="复平面变换"></canvas>
+      <div class="stage-badge">灰色：原来的方格 · 彩色：变形后的方格</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#3976a3"></i>竖线变形后</span>
+        <span><i class="dot" style="background:#d36d4a"></i>横线变形后</span>
+        <span><i class="dot" style="background:#d6ad42"></i>单位圆变形后</span>
+      </div>
+    </div>
+  </div>
+
+  <div slot="note">
+    <div class="mode-panel" data-panel="point">
+      <p>模 <InlineMath tex={String.raw`r=|z|=\sqrt{a^2+b^2}`} /> 是原点到 z 的距离，辐角 θ 是与正实轴的夹角，于是有 <InlineMath tex={String.raw`z=r(\cos\theta+\mathrm i\sin\theta)=r e^{\mathrm i\theta}`} />。平方把模变成 <InlineMath tex={String.raw`r^2`} />、角变成 <InlineMath tex={String.raw`2\theta`} />；倒数把模变成 <InlineMath tex={String.raw`1/r`} />、角变成 <InlineMath tex={String.raw`-\theta`} />。这正是《复数》「三角形式」一节说的「模相乘、辐角相加」。</p>
+      <p>这里只有一个点在动；想看整个平面一起弯曲、旋转与翻转，切到上方 <strong>② 整张平面</strong>。辐角按 <InlineMath tex={String.raw`(-\pi,\pi]`} /> 的主值显示，平方后的角度会绕回这个区间。</p>
+    </div>
+    <div class="mode-panel" data-panel="plane" hidden>
+      <p>盯住读数里的参照点 <InlineMath tex={String.raw`z=1+\mathrm i`} />：它变成的 <InlineMath tex={String.raw`w`} /> 就是《复数》里「模相乘、辐角相加」的一个具体例子。想把这个点单独拖着看，切回 <strong>① 一个点</strong>。</p>
+      <p>动画用线性插值 <InlineMath tex={String.raw`w_t=(1-t)z+t f(z)`} /> 把点从原位置搬到目标位置，只是为了让眼睛看清几何变形，不代表解析延拓或连续形变本身。<InlineMath tex={String.raw`1/z`} /> 与 Möbius 变换在奇点附近会被截断；滚轮缩放、拖动画布可改变视窗。</p>
+    </div>
+  </div>
+</ToolShell>
+
+<style is:global>
+  .mode-tabs{display:flex;gap:8px;margin:0 0 12px}
+  .mode-tab{flex:1;padding:8px 6px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .16s,color .16s}
+  .mode-tabs .mode-tab.is-selected{background:var(--green);border-color:var(--green);color:#fff}
+  .mode-panel[hidden]{display:none}
+  .sandbox-readout,.transform-readout{white-space:pre-line;font-variant-numeric:tabular-nums}
+  html[data-theme="dark"] .mode-tab{background:#121a14;border-color:var(--line);color:#e6ece6}
+  html[data-theme="dark"] .mode-tabs .mode-tab.is-selected{background:var(--green);color:#102016;border-color:var(--green)}
+  @media(prefers-reduced-motion:reduce){.mode-tab{transition:none}}
+</style>
+
+<script>
+  (function initTabs() {
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.mode-tab'));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('.mode-panel'));
+    const setMode = (mode: string, sync = true) => {
+      const target = mode === 'plane' ? 'plane' : 'point';
+      tabs.forEach((tab) => {
+        const on = tab.dataset.mode === target;
+        tab.classList.toggle('is-selected', on);
+        tab.setAttribute('aria-selected', String(on));
+      });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== target; });
+      if (sync) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('mode', target);
+        history.replaceState(null, '', url);
+      }
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      setMode(tab.dataset.mode ?? 'point');
+      window.dispatchEvent(new CustomEvent('complexlab:mode'));
+    }));
+    setMode(new URLSearchParams(window.location.search).get('mode') ?? 'point', false);
+  })();
+
+  (function initPointSandbox() {
+    const stage = document.querySelector<HTMLElement>('#tool-stage')!;
+    const canvas = document.querySelector<HTMLCanvasElement>('#sandbox-canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const aInput = document.querySelector<HTMLInputElement>('#sandbox-a')!;
+    const bInput = document.querySelector<HTMLInputElement>('#sandbox-b')!;
+    const aOutput = document.querySelector<HTMLOutputElement>('#sandbox-a-output')!;
+    const bOutput = document.querySelector<HTMLOutputElement>('#sandbox-b-output')!;
+    const squareInput = document.querySelector<HTMLInputElement>('#sandbox-square')!;
+    const inverseInput = document.querySelector<HTMLInputElement>('#sandbox-inverse')!;
+    const conjugateInput = document.querySelector<HTMLInputElement>('#sandbox-conjugate')!;
+    const readout = document.querySelector<HTMLElement>('#sandbox-readout')!;
+
+    const VIEW = 3;
+    let W = 0, H = 0, scale = 1, cx = 0, cy = 0;
+    let dragging = false;
+
+    const px = (a: number) => cx + a * scale;
+    const py = (b: number) => cy - b * scale;
+    const deg = (rad: number) => rad * 180 / Math.PI;
+    const principal = (rad: number) => Math.atan2(Math.sin(rad), Math.cos(rad));
+    const fmt = (v: number) => v.toFixed(2);
+
+    function label(text: string, x: number, y: number, color: string) {
+      ctx.font = '13px sans-serif';
+      ctx.fillStyle = color;
+      ctx.fillText(text, x + 10, y - 9);
+    }
+
+    function dot(a: number, b: number, color: string, text: string, dark: boolean) {
+      const x = px(a), y = py(b);
+      if (x < 8 || x > W - 8 || y < 8 || y > H - 8) return;
+      ctx.beginPath();
+      ctx.arc(x, y, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = dark ? '#101713' : '#ffffff';
+      ctx.stroke();
+      label(text, x, y, color);
+    }
+
+    function draw() {
+      W = stage.clientWidth; H = stage.clientHeight;
+      if (!W || !H) return;
+      const dpr = Math.min(window.devicePixelRatio, 2);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = W / 2; cy = H / 2;
+      scale = Math.min(W, H) / (2 * VIEW);
+
+      const dark = document.documentElement.dataset.theme === 'dark';
+      ctx.fillStyle = dark ? '#101713' : '#f7faf5';
+      ctx.fillRect(0, 0, W, H);
+
+      const a = Number(aInput.value), b = Number(bInput.value);
+      const r = Math.hypot(a, b), theta = Math.atan2(b, a);
+      aOutput.textContent = fmt(a);
+      bOutput.textContent = fmt(b);
+
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = dark ? '#26352b' : '#dfe8dd';
+      for (let k = -VIEW; k <= VIEW; k += 1) {
+        ctx.beginPath(); ctx.moveTo(px(k), 0); ctx.lineTo(px(k), H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, py(k)); ctx.lineTo(W, py(k)); ctx.stroke();
+      }
+      ctx.strokeStyle = dark ? '#6f8a77' : '#8fa695';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, py(0)); ctx.lineTo(W, py(0));
+      ctx.moveTo(px(0), 0); ctx.lineTo(px(0), H);
+      ctx.stroke();
+      ctx.font = '11px sans-serif';
+      ctx.fillStyle = dark ? '#8fa695' : '#7b8e7f';
+      for (let k = -VIEW; k <= VIEW; k += 1) {
+        if (k === 0) continue;
+        ctx.fillText(String(k), px(k) + 4, py(0) + 15);
+        ctx.fillText(String(k), px(0) + 5, py(k) - 3);
+      }
+      ctx.fillText('Re', W - 28, py(0) - 8);
+      ctx.fillText('Im', px(0) + 8, 16);
+
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = dark ? '#53695a' : '#c5d1c6';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(cx, cy, scale, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(px(a), py(b)); ctx.lineTo(px(a), py(0));
+      ctx.moveTo(px(a), py(b)); ctx.lineTo(px(0), py(b));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const blue = dark ? '#7db3d5' : '#3976a3';
+      const orange = dark ? '#e39475' : '#d36d4a';
+      const yellow = dark ? '#e7c66b' : '#d6ad42';
+      const green = dark ? '#8fc79c' : '#6d9d79';
+
+      if (r > 0.001) {
+        ctx.strokeStyle = blue; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px(a), py(b)); ctx.stroke();
+        ctx.strokeStyle = orange; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, 34, 0, -theta, theta > 0); ctx.stroke();
+        label('θ', cx + 42 * Math.cos(theta / 2), cy - 42 * Math.sin(theta / 2), orange);
+        label('r', cx + (px(a) - cx) / 2, cy + (py(b) - cy) / 2, blue);
+      }
+
+      if (squareInput.checked) dot(a * a - b * b, 2 * a * b, orange, 'z²', dark);
+      if (inverseInput.checked && r > 0.02) dot(a / (r * r), -b / (r * r), yellow, '1/z', dark);
+      if (conjugateInput.checked) dot(a, -b, green, 'z̄', dark);
+      dot(a, b, blue, 'z', dark);
+
+      const squareAngle = deg(principal(2 * theta));
+      const inverseText = r > 0.02
+        ? `1/z : 模 ${fmt(1 / r)}   辐角 ${deg(-theta).toFixed(1)}°`
+        : '1/z : 原点没有倒数';
+      readout.textContent = [
+        `a = ${fmt(a)}    b = ${fmt(b)}`,
+        `r = |z| = ${fmt(r)}    θ = ${deg(theta).toFixed(1)}° (${fmt(theta)} rad)`,
+        'z = a + bi = r(cosθ + i sinθ) = r e^(iθ)',
+        `z² : 模 ${fmt(r * r)}   辐角 ${squareAngle.toFixed(1)}°`,
+        inverseText,
+      ].join('\n');
+    }
+
+    const scheduleDraw = () => requestAnimationFrame(draw);
+    [aInput, bInput].forEach((input) => input.addEventListener('input', scheduleDraw));
+    [squareInput, inverseInput, conjugateInput].forEach((input) => input.addEventListener('change', scheduleDraw));
+    document.querySelectorAll<HTMLButtonElement>('.preset[data-a]').forEach((button) => {
+      button.addEventListener('click', () => {
+        aInput.value = button.dataset.a!;
+        bInput.value = button.dataset.b!;
+        scheduleDraw();
+      });
+    });
+    document.querySelector<HTMLButtonElement>('#sandbox-reset')!.addEventListener('click', () => {
+      aInput.value = '1.3'; bInput.value = '0.8';
+      squareInput.checked = false; inverseInput.checked = false; conjugateInput.checked = false;
+      scheduleDraw();
+    });
+
+    const movePoint = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const a = (event.clientX - rect.left - cx) / scale;
+      const b = (cy - (event.clientY - rect.top)) / scale;
+      const clamp = (v: number) => Math.round(Math.max(-VIEW, Math.min(VIEW, v)) * 10) / 10;
+      aInput.value = String(clamp(a));
+      bInput.value = String(clamp(b));
+      scheduleDraw();
+    };
+    canvas.addEventListener('pointerdown', (event) => {
+      dragging = true;
+      canvas.setPointerCapture(event.pointerId);
+      movePoint(event);
+    });
+    canvas.addEventListener('pointermove', (event) => { if (dragging) movePoint(event); });
+    canvas.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('pointercancel', () => { dragging = false; });
+
+    new MutationObserver(scheduleDraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    new ResizeObserver(scheduleDraw).observe(stage);
+    window.addEventListener('complexlab:mode', scheduleDraw);
+    scheduleDraw();
+  })();
+
+  (function initPlaneTransform() {
+    type Complex = { re: number; im: number };
+    const c = (re: number, im: number): Complex => ({ re, im });
+    const add = (z: Complex, w: Complex) => c(z.re + w.re, z.im + w.im);
+    const sub = (z: Complex, w: Complex) => c(z.re - w.re, z.im - w.im);
+    const mul = (z: Complex, w: Complex) => c(z.re * w.re - z.im * w.im, z.re * w.im + z.im * w.re);
+    const div = (z: Complex, w: Complex) => {
+      const denom = w.re * w.re + w.im * w.im;
+      return c((z.re * w.re + z.im * w.im) / denom, (z.im * w.re - z.re * w.im) / denom);
+    };
+    const exp = (z: Complex) => c(Math.exp(z.re) * Math.cos(z.im), Math.exp(z.re) * Math.sin(z.im));
+    const sin = (z: Complex) => c(Math.sin(z.re) * Math.cosh(z.im), Math.cos(z.re) * Math.sinh(z.im));
+
+    const stage = document.querySelector<HTMLElement>('#tool-stage')!;
+    const canvas = document.querySelector<HTMLCanvasElement>('#complex-canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const select = document.querySelector<HTMLSelectElement>('#transform-select')!;
+    const tInput = document.querySelector<HTMLInputElement>('#transform-t')!;
+    const aInput = document.querySelector<HTMLInputElement>('#transform-a')!;
+    const bInput = document.querySelector<HTMLInputElement>('#transform-b')!;
+    const densityInput = document.querySelector<HTMLInputElement>('#transform-density')!;
+    const originalInput = document.querySelector<HTMLInputElement>('#transform-original')!;
+    const circleInput = document.querySelector<HTMLInputElement>('#transform-circle')!;
+    const playInput = document.querySelector<HTMLInputElement>('#transform-play')!;
+    const readout = document.querySelector<HTMLElement>('#transform-readout')!;
+    const errorBox = document.querySelector<HTMLElement>('#transform-error')!;
+
+    let view = 4;
+    let dragStart: { x: number; y: number; view: number } | null = null;
+
+    function f(z: Complex): Complex {
+      const a = Number(aInput.value), b = Number(bInput.value) * Math.PI / 180;
+      const kind = select.value;
+      if (kind === 'square') return mul(z, z);
+      if (kind === 'cube') return mul(mul(z, z), z);
+      if (kind === 'exp') return exp(z);
+      if (kind === 'reciprocal') return div(c(1, 0), z);
+      if (kind === 'sin') return sin(z);
+      if (kind === 'mobius') return div(sub(z, c(1, 0)), add(z, c(1, 0)));
+      if (kind === 'rotate') return mul(z, c(a * Math.cos(b), a * Math.sin(b)));
+      return c(z.re, -z.im);
+    }
+
+    function interpolate(z: Complex, t: number): Complex {
+      const target = f(z);
+      if (!Number.isFinite(target.re) || !Number.isFinite(target.im) || Math.abs(target.re) > 1e4 || Math.abs(target.im) > 1e4) return c(NaN, NaN);
+      return c((1 - t) * z.re + t * target.re, (1 - t) * z.im + t * target.im);
+    }
+
+    const sx = (x: number, width: number) => width / 2 + x / (2 * view) * width;
+    const sy = (y: number, height: number) => height / 2 - y / (2 * view) * height;
+
+    function drawPolyline(points: number[][], color: string, width: number, alpha = 1) {
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      let started = false;
+      for (const [px, py] of points) {
+        if (!Number.isFinite(px) || !Number.isFinite(py)) { started = false; continue; }
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+      ctx.stroke(); ctx.globalAlpha = 1;
+    }
+
+    function draw() {
+      errorBox.hidden = true;
+      const width = stage.clientWidth, height = stage.clientHeight;
+      if (!width || !height) return;
+      const dpr = Math.min(window.devicePixelRatio, 2);
+      canvas.width = width * dpr; canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dark = document.documentElement.dataset.theme === 'dark';
+      ctx.fillStyle = dark ? '#101713' : '#f7faf5';
+      ctx.fillRect(0, 0, width, height);
+      const t = Number(tInput.value), density = Number(densityInput.value);
+      document.querySelector<HTMLOutputElement>('#transform-t-output')!.textContent = t.toFixed(2);
+      document.querySelector<HTMLOutputElement>('#transform-a-output')!.textContent = Number(aInput.value).toFixed(1);
+      document.querySelector<HTMLOutputElement>('#transform-b-output')!.textContent = `${bInput.value}°`;
+      document.querySelector<HTMLOutputElement>('#transform-density-output')!.textContent = densityInput.value;
+
+      const range = 4;
+      const step = range / density;
+      const samples = 120;
+      const originalColor = dark ? '#53695a' : '#c5d1c6';
+
+      if (originalInput.checked) {
+        for (let k = -density; k <= density; k += 1) {
+          const value = k * step;
+          drawPolyline([[sx(value, width), 0], [sx(value, width), height]], originalColor, 1, 0.65);
+          drawPolyline([[0, sy(value, height)], [width, sy(value, height)]], originalColor, 1, 0.65);
+        }
+      }
+
+      for (let k = -density; k <= density; k += 1) {
+        const value = k * step;
+        const vertical: number[][] = [], horizontal: number[][] = [];
+        for (let i = 0; i <= samples; i += 1) {
+          const q = -range + 2 * range * i / samples;
+          const zv = c(value, q), zh = c(q, value);
+          const wv = interpolate(zv, t), wh = interpolate(zh, t);
+          vertical.push(Number.isFinite(wv.re) ? [sx(wv.re, width), sy(wv.im, height)] : [NaN, NaN]);
+          horizontal.push(Number.isFinite(wh.re) ? [sx(wh.re, width), sy(wh.im, height)] : [NaN, NaN]);
+        }
+        drawPolyline(vertical, dark ? '#7db3d5' : '#3976a3', 1.25);
+        drawPolyline(horizontal, dark ? '#e39475' : '#d36d4a', 1.25);
+      }
+
+      if (circleInput.checked) {
+        const circle: number[][] = [];
+        for (let i = 0; i <= 240; i += 1) {
+          const theta = 2 * Math.PI * i / 240;
+          const z = c(Math.cos(theta), Math.sin(theta));
+          const w = interpolate(z, t);
+          circle.push(Number.isFinite(w.re) ? [sx(w.re, width), sy(w.im, height)] : [NaN, NaN]);
+        }
+        drawPolyline(circle, dark ? '#e7c66b' : '#d6ad42', 2.4);
+        ctx.strokeStyle = dark ? '#53695a' : '#c5d1c6'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(sx(0, width), sy(0, height), width / (2 * view), 0, Math.PI * 2); ctx.stroke();
+      }
+
+      ctx.strokeStyle = dark ? '#6f8a77' : '#8fa695'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(0, sy(0, height)); ctx.lineTo(width, sy(0, height)); ctx.moveTo(sx(0, width), 0); ctx.lineTo(sx(0, width), height); ctx.stroke();
+
+      const probe = interpolate(c(1, 1), t);
+      const wText = Number.isFinite(probe.re) && Number.isFinite(probe.im)
+        ? `${probe.re.toFixed(2)} ${probe.im >= 0 ? '+' : '−'} ${Math.abs(probe.im).toFixed(2)}i`
+        : '此处无定义';
+      readout.textContent = [
+        `变换：${select.options[select.selectedIndex].text}`,
+        `t = ${t.toFixed(2)} · 视窗 ±${view.toFixed(1)}`,
+        `参照点 z = 1 + i → w = ${wText}`,
+      ].join('\n');
+    }
+
+    const scheduleDraw = () => requestAnimationFrame(draw);
+    [select,tInput,aInput,bInput,densityInput,originalInput,circleInput].forEach((input) => input.addEventListener('input', scheduleDraw));
+    [select,originalInput,circleInput].forEach((input) => input.addEventListener('change', scheduleDraw));
+    document.querySelector<HTMLButtonElement>('#transform-reset')!.addEventListener('click', () => { view = 4; tInput.value = '0'; scheduleDraw(); });
+    document.querySelector<HTMLButtonElement>('#transform-fullscreen')!.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen?.();
+    });
+    canvas.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      view = Math.max(1.2, Math.min(12, view * (event.deltaY > 0 ? 1.12 : 0.89)));
+      scheduleDraw();
+    }, { passive: false });
+    canvas.addEventListener('pointerdown', (event) => { dragStart = { x: event.clientX, y: event.clientY, view }; canvas.setPointerCapture(event.pointerId); });
+    canvas.addEventListener('pointermove', (event) => {
+      if (!dragStart || event.buttons === 0) return;
+      view = Math.max(1.2, Math.min(12, dragStart.view * (1 + (event.clientY - dragStart.y) / 220)));
+      scheduleDraw();
+    });
+    canvas.addEventListener('pointerup', () => { dragStart = null; });
+    new MutationObserver(scheduleDraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    new ResizeObserver(scheduleDraw).observe(stage);
+    window.addEventListener('complexlab:mode', scheduleDraw);
+
+    let direction = 1;
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!playInput.checked) return;
+      let t = Number(tInput.value) + direction * 0.004;
+      if (t >= 1) { t = 1; direction = -1; }
+      if (t <= 0) { t = 0; direction = 1; }
+      tInput.value = t.toFixed(3);
+      draw();
+    }
+    scheduleDraw(); animate();
+  })();
+</script>
