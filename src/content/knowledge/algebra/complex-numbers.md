@@ -38,7 +38,7 @@ recommendedReading:
 
 :::tip[交互工具]
 
-打开[复平面变换动画](/tools/complex-transform/)：连续观察网格与单位圆在 $z^2$、$\exp(z)$、$1/z$ 等映射下如何变形。
+先用[复数单点沙盘](/tools/complex-plane-sandbox/)拖动一个点，看清实部、虚部、模 $r$ 与辐角 $\theta$，以及 $z^2$、$1/z$ 怎样改变模和角；看懂一个点，再打开[复平面变换动画（进阶）](/tools/complex-transform/)观察网格与单位圆在 $z^2$、$\exp(z)$、$1/z$ 等映射下如何变形。
 
 :::
 

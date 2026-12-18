@@ -1,0 +1,228 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import InlineMath from '../../components/InlineMath.astro';
+---
+
+<ToolShell
+  title="复数单点沙盘"
+  description="拖动复平面上的一个点，实时观察实部、虚部、模与辐角，以及平方、倒数、共轭后的模角变化。"
+  kicker="复数 · 入门"
+  backHref="/knowledge/algebra/complex-numbers/"
+  backLabel="回到复数"
+>
+  <div slot="intro">先只盯住一个点。横轴是实部 a、纵轴是虚部 b，拖动它就能看到模 r 与辐角 θ 怎么变，以及 z²、1/z 把模和角变成什么。看懂一个点，再去看整个平面怎么变形。</div>
+
+  <div slot="controls">
+    <div class="panel-section">
+      <div class="slider-row"><label for="sandbox-a">实部 a</label><output id="sandbox-a-output">1.3</output></div>
+      <input id="sandbox-a" type="range" min="-3" max="3" step="0.1" value="1.3" />
+    </div>
+    <div class="panel-section">
+      <div class="slider-row"><label for="sandbox-b">虚部 b</label><output id="sandbox-b-output">0.8</output></div>
+      <input id="sandbox-b" type="range" min="-3" max="3" step="0.1" value="0.8" />
+    </div>
+    <div class="panel-section check-grid">
+      <label><input id="sandbox-square" type="checkbox" /> 显示 z²</label>
+      <label><input id="sandbox-inverse" type="checkbox" /> 显示 1/z</label>
+      <label><input id="sandbox-conjugate" type="checkbox" /> 显示共轭</label>
+    </div>
+    <div class="panel-section">
+      <label>快速定位</label>
+      <div class="preset-grid">
+        <button type="button" class="preset" data-a="1.3" data-b="0.8">第一象限</button>
+        <button type="button" class="preset" data-a="-1" data-b="1">第二象限</button>
+        <button type="button" class="preset" data-a="1" data-b="1">1 + i</button>
+        <button type="button" class="preset" data-a="0.71" data-b="0.71">单位圆 45°</button>
+      </div>
+      <p class="field-hint">也可以直接在画布上拖动蓝色的点 z。</p>
+    </div>
+    <div class="panel-section action-row">
+      <button type="button" id="sandbox-reset" class="primary">重置</button>
+    </div>
+    <div class="panel-section readout sandbox-readout" id="sandbox-readout" aria-live="polite"></div>
+  </div>
+
+  <div slot="stage">
+    <canvas id="sandbox-canvas" aria-label="可拖动的复平面单点示意"></canvas>
+    <div class="stage-badge">拖动蓝点 z · 灰虚线是单位圆 r = 1</div>
+    <div class="legend">
+      <span><i class="dot" style="background:#3976a3"></i>z</span>
+      <span><i class="dot" style="background:#d36d4a"></i>z²</span>
+      <span><i class="dot" style="background:#d6ad42"></i>1/z</span>
+      <span><i class="dot" style="background:#6d9d79"></i>共轭</span>
+    </div>
+  </div>
+
+  <div slot="note">
+    <p>模 <InlineMath tex={String.raw`r=|z|=\sqrt{a^2+b^2}`} /> 是原点到 z 的距离，辐角 θ 是与正实轴的夹角，于是有 <InlineMath tex={String.raw`z=r(\cos\theta+\mathrm i\sin\theta)=r e^{\mathrm i\theta}`} />。平方把模变成 <InlineMath tex={String.raw`r^2`} />、角变成 <InlineMath tex={String.raw`2\theta`} />；倒数把模变成 <InlineMath tex={String.raw`1/r`} />、角变成 <InlineMath tex={String.raw`-\theta`} />。这正是《复数》「三角形式」一节说的「模相乘、辐角相加」。</p>
+    <p>这里只有一个点在动；想看整个平面一起弯曲、旋转与翻转，再打开<a href="/tools/complex-transform/">复平面变换动画（进阶）</a>。辐角按 <InlineMath tex={String.raw`(-\pi,\pi]`} /> 的主值显示，平方后的角度会绕回这个区间。</p>
+  </div>
+</ToolShell>
+
+<style is:global>
+  .sandbox-readout{white-space:pre-line;font-variant-numeric:tabular-nums}
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('#tool-stage')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('#sandbox-canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const aInput = document.querySelector<HTMLInputElement>('#sandbox-a')!;
+  const bInput = document.querySelector<HTMLInputElement>('#sandbox-b')!;
+  const aOutput = document.querySelector<HTMLOutputElement>('#sandbox-a-output')!;
+  const bOutput = document.querySelector<HTMLOutputElement>('#sandbox-b-output')!;
+  const squareInput = document.querySelector<HTMLInputElement>('#sandbox-square')!;
+  const inverseInput = document.querySelector<HTMLInputElement>('#sandbox-inverse')!;
+  const conjugateInput = document.querySelector<HTMLInputElement>('#sandbox-conjugate')!;
+  const readout = document.querySelector<HTMLElement>('#sandbox-readout')!;
+
+  const VIEW = 3;
+  let W = 0, H = 0, scale = 1, cx = 0, cy = 0;
+  let dragging = false;
+
+  const px = (a: number) => cx + a * scale;
+  const py = (b: number) => cy - b * scale;
+  const deg = (rad: number) => rad * 180 / Math.PI;
+  const principal = (rad: number) => Math.atan2(Math.sin(rad), Math.cos(rad));
+  const fmt = (v: number) => v.toFixed(2);
+
+  function label(text: string, x: number, y: number, color: string) {
+    ctx.font = '13px sans-serif';
+    ctx.fillStyle = color;
+    ctx.fillText(text, x + 10, y - 9);
+  }
+
+  function dot(a: number, b: number, color: string, text: string, dark: boolean) {
+    const x = px(a), y = py(b);
+    if (x < 8 || x > W - 8 || y < 8 || y > H - 8) return;
+    ctx.beginPath();
+    ctx.arc(x, y, 6.5, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = dark ? '#101713' : '#ffffff';
+    ctx.stroke();
+    label(text, x, y, color);
+  }
+
+  function draw() {
+    W = stage.clientWidth; H = stage.clientHeight;
+    if (!W || !H) return;
+    const dpr = Math.min(window.devicePixelRatio, 2);
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W / 2; cy = H / 2;
+    scale = Math.min(W, H) / (2 * VIEW);
+
+    const dark = document.documentElement.dataset.theme === 'dark';
+    ctx.fillStyle = dark ? '#101713' : '#f7faf5';
+    ctx.fillRect(0, 0, W, H);
+
+    const a = Number(aInput.value), b = Number(bInput.value);
+    const r = Math.hypot(a, b), theta = Math.atan2(b, a);
+    aOutput.textContent = fmt(a);
+    bOutput.textContent = fmt(b);
+
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = dark ? '#26352b' : '#dfe8dd';
+    for (let k = -VIEW; k <= VIEW; k += 1) {
+      ctx.beginPath(); ctx.moveTo(px(k), 0); ctx.lineTo(px(k), H); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, py(k)); ctx.lineTo(W, py(k)); ctx.stroke();
+    }
+    ctx.strokeStyle = dark ? '#6f8a77' : '#8fa695';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(0, py(0)); ctx.lineTo(W, py(0));
+    ctx.moveTo(px(0), 0); ctx.lineTo(px(0), H);
+    ctx.stroke();
+    ctx.font = '11px sans-serif';
+    ctx.fillStyle = dark ? '#8fa695' : '#7b8e7f';
+    for (let k = -VIEW; k <= VIEW; k += 1) {
+      if (k === 0) continue;
+      ctx.fillText(String(k), px(k) + 4, py(0) + 15);
+      ctx.fillText(String(k), px(0) + 5, py(k) - 3);
+    }
+    ctx.fillText('Re', W - 28, py(0) - 8);
+    ctx.fillText('Im', px(0) + 8, 16);
+
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = dark ? '#53695a' : '#c5d1c6';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(cx, cy, scale, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(px(a), py(b)); ctx.lineTo(px(a), py(0));
+    ctx.moveTo(px(a), py(b)); ctx.lineTo(px(0), py(b));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const blue = dark ? '#7db3d5' : '#3976a3';
+    const orange = dark ? '#e39475' : '#d36d4a';
+    const yellow = dark ? '#e7c66b' : '#d6ad42';
+    const green = dark ? '#8fc79c' : '#6d9d79';
+
+    if (r > 0.001) {
+      ctx.strokeStyle = blue; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px(a), py(b)); ctx.stroke();
+      ctx.strokeStyle = orange; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, 34, 0, -theta, theta > 0); ctx.stroke();
+      label('θ', cx + 42 * Math.cos(theta / 2), cy - 42 * Math.sin(theta / 2), orange);
+      label('r', cx + (px(a) - cx) / 2, cy + (py(b) - cy) / 2, blue);
+    }
+
+    if (squareInput.checked) dot(a * a - b * b, 2 * a * b, orange, 'z²', dark);
+    if (inverseInput.checked && r > 0.02) dot(a / (r * r), -b / (r * r), yellow, '1/z', dark);
+    if (conjugateInput.checked) dot(a, -b, green, 'z̄', dark);
+    dot(a, b, blue, 'z', dark);
+
+    const squareAngle = deg(principal(2 * theta));
+    const inverseText = r > 0.02
+      ? `1/z : 模 ${fmt(1 / r)}   辐角 ${deg(-theta).toFixed(1)}°`
+      : '1/z : 原点没有倒数';
+    readout.textContent = [
+      `a = ${fmt(a)}    b = ${fmt(b)}`,
+      `r = |z| = ${fmt(r)}    θ = ${deg(theta).toFixed(1)}° (${fmt(theta)} rad)`,
+      'z = a + bi = r(cosθ + i sinθ) = r e^(iθ)',
+      `z² : 模 ${fmt(r * r)}   辐角 ${squareAngle.toFixed(1)}°`,
+      inverseText,
+    ].join('\n');
+  }
+
+  const scheduleDraw = () => requestAnimationFrame(draw);
+  [aInput, bInput].forEach((input) => input.addEventListener('input', scheduleDraw));
+  [squareInput, inverseInput, conjugateInput].forEach((input) => input.addEventListener('change', scheduleDraw));
+  document.querySelectorAll<HTMLButtonElement>('.preset[data-a]').forEach((button) => {
+    button.addEventListener('click', () => {
+      aInput.value = button.dataset.a!;
+      bInput.value = button.dataset.b!;
+      scheduleDraw();
+    });
+  });
+  document.querySelector<HTMLButtonElement>('#sandbox-reset')!.addEventListener('click', () => {
+    aInput.value = '1.3'; bInput.value = '0.8';
+    squareInput.checked = false; inverseInput.checked = false; conjugateInput.checked = false;
+    scheduleDraw();
+  });
+
+  const movePoint = (event: PointerEvent) => {
+    const rect = canvas.getBoundingClientRect();
+    const a = (event.clientX - rect.left - cx) / scale;
+    const b = (cy - (event.clientY - rect.top)) / scale;
+    const clamp = (v: number) => Math.round(Math.max(-VIEW, Math.min(VIEW, v)) * 10) / 10;
+    aInput.value = String(clamp(a));
+    bInput.value = String(clamp(b));
+    scheduleDraw();
+  };
+  canvas.addEventListener('pointerdown', (event) => {
+    dragging = true;
+    canvas.setPointerCapture(event.pointerId);
+    movePoint(event);
+  });
+  canvas.addEventListener('pointermove', (event) => { if (dragging) movePoint(event); });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('pointercancel', () => { dragging = false; });
+
+  new MutationObserver(scheduleDraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new ResizeObserver(scheduleDraw).observe(stage);
+  scheduleDraw();
+</script>

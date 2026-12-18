@@ -9,7 +9,7 @@
   <g stroke="#d58b2d" stroke-width="4" stroke-linecap="round">
     <path d="M245 242v16M680 150h20"/>
     <path d="M142 178h16M608 242v16M142 188h16M618 242v16"/>
-    <path d="M150 220h24v30M660 226v24h30" fill="none"/>
+    <path d="M150 220h24v30M660 250v-24h30" fill="none"/>
   </g>
   <g fill="#20314d" font-family="sans-serif" font-size="20" font-weight="700">
     <text x="130" y="275">A</text><text x="352" y="275">B</text><text x="132" y="94">C</text>
