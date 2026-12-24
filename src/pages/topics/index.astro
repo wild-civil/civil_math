@@ -8,7 +8,7 @@ const entries = (await getCollection('knowledge', ({ data }) => data.status === 
   .sort((a, b) => a.data.order - b.data.order);
 
 // 章节模板类标题（引子：…、常见误区（…）、47. 向前连接…）不当作概念收进速查。
-const skipPrefixes = ['引子', '常见误区', '向前连接', '知识脉络', '练习', '参考资料', '参考文献', '本章的知识脉络', '下一步'];
+const skipPrefixes = ['引子', '常见误区', '向前连接', '知识脉络', '练习', '想一想', '参考资料', '参考文献', '本章的知识脉络', '下一步'];
 
 const clean = (text: string) =>
   text.replace(/\$[^$]*\$/g, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();

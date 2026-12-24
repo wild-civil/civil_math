@@ -240,14 +240,34 @@ $$
 \boxed{\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta}
 $$
 
-正切公式由商数关系相除得到，分子分母同除 $\cos\alpha\cos\beta$：
+正切公式由商数关系 $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$ 相除得到。先把正弦、余弦的和角公式代入：
 
 $$
-\tan(\alpha+\beta)=\frac{\sin\alpha\cos\beta+\cos\alpha\sin\beta}{\cos\alpha\cos\beta-\sin\alpha\sin\beta}=\boxed{\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}}
+\tan(\alpha+\beta)=\frac{\sin(\alpha+\beta)}{\cos(\alpha+\beta)}
+=\frac{\sin\alpha\cos\beta+\cos\alpha\sin\beta}{\cos\alpha\cos\beta-\sin\alpha\sin\beta}.
 $$
 
+接下来的目标是让右边只出现 $\tan\alpha,\tan\beta$。观察每一项的形状：分子是 $\sin\alpha\cos\beta+\cos\alpha\sin\beta$，分母是 $\cos\alpha\cos\beta-\sin\alpha\sin\beta$，每一项都恰好含一个 $\cos\alpha$ 或 $\cos\beta$ 因子。为了凑出 $\dfrac{\sin\theta}{\cos\theta}$，**分子分母同时除以 $\cos\alpha\cos\beta$**（要求 $\cos\alpha\cos\beta\ne0$），逐项拆开就是：
+
 $$
-\tan(\alpha-\beta)=\boxed{\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}}
+\begin{aligned}
+\tan(\alpha+\beta)
+&=\frac{\dfrac{\sin\alpha\cos\beta}{\cos\alpha\cos\beta}+\dfrac{\cos\alpha\sin\beta}{\cos\alpha\cos\beta}}
+{\dfrac{\cos\alpha\cos\beta}{\cos\alpha\cos\beta}-\dfrac{\sin\alpha\sin\beta}{\cos\alpha\cos\beta}}\\[4pt]
+&=\frac{\dfrac{\sin\alpha}{\cos\alpha}+\dfrac{\sin\beta}{\cos\beta}}
+{1-\dfrac{\sin\alpha}{\cos\alpha}\cdot\dfrac{\sin\beta}{\cos\beta}}
+=\boxed{\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}}.
+\end{aligned}
+$$
+
+> **推导技巧：为什么偏偏同除 $\cos\alpha\cos\beta$？**
+> 因为目标是 $\tan$，而 $\tan\theta=\sin\theta/\cos\theta$ 需要“正弦除以余弦”。原式分子、分母的每一项都是“一个正弦乘一个余弦”，同除以 $\cos\alpha\cos\beta$ 后，每一项里的 $\cos$ 恰好约掉、$\sin$ 留下，自然变成 $\tan\alpha$ 或 $\tan\beta$。同除的因子必须满足 $\cos\alpha\cos\beta\ne0$；而且分子分母的**每一项**都要除，漏掉常数项就会算错。
+> 也可以反过来看：如果你先猜出结果是 $\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$，再把分子分母同乘 $\cos\alpha\cos\beta$，就会回到正弦余弦形式——这是验证公式的快捷方法。
+
+把 $\beta$ 换成 $-\beta$，并用 $\tan(-\beta)=-\tan\beta$，立即得到
+
+$$
+\tan(\alpha-\beta)=\boxed{\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}}.
 $$
 
 > **定义批注：** 正切公式要求 $\cos\alpha\cos\beta\ne0$ 且分母不为零。当 $\alpha+\beta=\frac{\pi}{2}+k\pi$ 时原式无定义，公式分母恰好为零——这不是矛盾，而是同一件事的两种表现。

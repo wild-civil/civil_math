@@ -53,6 +53,39 @@ const topicHref = (topic: string) => {
   const target = publishedByTitle.get(topic.trim()) ?? lessonTitles.get(topic.trim());
   return target ? `/knowledge/${target}/` : `/search/?q=${encodeURIComponent(topic.trim())}`;
 };
+// 双向链接：正文里指向本文的链接 + 把本文列进 next / prerequisites 的文章。
+const normalizeRelationKey = (value: string) => value.replace(/\s+/g, '').replace(/["“”]/g, '');
+const relatedByTitle = new Map<string, string>();
+for (const [title, id] of publishedByTitle) relatedByTitle.set(normalizeRelationKey(title), id);
+for (const [title, id] of lessonTitles) {
+  const key = normalizeRelationKey(title);
+  if (!relatedByTitle.has(key)) relatedByTitle.set(key, id);
+}
+const citedByIds = new Set<string>();
+const topicLinkedIds = new Set<string>();
+const knowledgeLinkPattern = /\]\(\/knowledge\/([^)#\s]+)(?:#[^)]*)?\)|<a\s+[^>]*href=["']\/knowledge\/([^)#"']+?)\/?(?:#[^"']*)?["']/g;
+for (const item of allEntries) {
+  if (item.id === entry.id) continue;
+  for (const match of (item.body ?? '').matchAll(knowledgeLinkPattern)) {
+    const target = (match[1] ?? match[2] ?? '').replace(/\/$/, '');
+    if (target === entry.id) citedByIds.add(item.id);
+  }
+  for (const token of [...(item.data.next ?? []), ...(item.data.prerequisites ?? [])]) {
+    if (relatedByTitle.get(normalizeRelationKey(token)) === entry.id) topicLinkedIds.add(item.id);
+  }
+}
+const backlinks = allEntries
+  .filter((item) => item.id !== entry.id && (citedByIds.has(item.id) || topicLinkedIds.has(item.id)))
+  .map((item) => ({ item, cited: citedByIds.has(item.id), topic: topicLinkedIds.has(item.id) }))
+  .sort((a, b) => (Number(b.cited) + Number(b.topic) - Number(a.cited) - Number(a.topic)) || a.item.data.order - b.item.data.order)
+  .slice(0, 10);
+// 供客户端把「向前连接」里的粗体主题词变成可点击链接：已发布文章标题 + 课程表课名。
+const topicLinkMap: Record<string, string> = {};
+for (const item of allEntries) topicLinkMap[normalizeRelationKey(item.data.title)] = `/knowledge/${item.id}/`;
+for (const [title, id] of lessonTitles) {
+  const key = normalizeRelationKey(title);
+  if (!topicLinkMap[key]) topicLinkMap[key] = `/knowledge/${id}/`;
+}
 const termHints = [...new Set(glossary.filter((item) => {
   const needles = [item.zh, ...(item.aliases ?? [])];
   return needles.some((needle) => needle && entry.body?.includes(needle));
@@ -151,11 +184,19 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
     {entry.data.next.length > 0 && <section class="reading-panel"><h2>后续主题线索</h2><div class="reading-links">{entry.data.next.map((topic) => <a class="pill pill-link" href={topicHref(topic)} target="_blank" rel="noopener noreferrer" title={`在新标签打开：${topic}`}>{topic}</a>)}</div></section>}
     {entry.data.recommendedReading.length > 0 && <section class="reading-panel"><h2>推荐阅读</h2><ul>{entry.data.recommendedReading.map((item) => <li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a><span>{item.note}</span></li>)}</ul></section>}
     {entry.data.references.length > 0 && <section class="reading-panel references"><h2>参考资料</h2><ol>{entry.data.references.map((item) => <li><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>{item.note && <span>{item.note}</span>}</li>)}</ol></section>}
+    {backlinks.length > 0 && <section class="reading-panel backlinks-panel">
+      <h2>知识网：引用本文的地方</h2>
+      <ul>{backlinks.map(({ item, cited, topic }) => <li>
+        <a href={`/knowledge/${item.id}/`}>{item.data.title}</a>
+        <span>{[cited && '正文引用', topic && '列为前置或后续主题'].filter(Boolean).join(' · ')}</span>
+      </li>)}</ul>
+    </section>}
     {termHints.length > 0 && <p class="term-line">本篇术语：{termHints.map((hint, index) => <>{index > 0 && ', '}{hint}</>)}</p>}
     {(previous || nextArticle) && <nav class="article-pagination" aria-label="上一篇和下一篇">
       {previous ? <a class="page-turn previous" href={`/knowledge/${previous.id}/`}><span>← 上一篇</span><strong>{previous.data.title}</strong><small>{previous.data.description}</small></a> : <span></span>}
       {nextArticle ? <a class="page-turn next" href={`/knowledge/${nextArticle.id}/`}><span>下一篇 →</span><strong>{nextArticle.data.title}</strong><small>{nextArticle.data.description}</small></a> : <span></span>}
     </nav>}
+    <div hidden id="topic-link-map" data-map={JSON.stringify(topicLinkMap)}></div>
   </article>
 
   {tocHeadings.length > 1 && <div class="toc-overlay" data-toc-overlay hidden></div>}
@@ -188,6 +229,58 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
   }
 
   const articleBody = page?.querySelector<HTMLElement>('.prose');
+  if (articleBody) {
+    // 给「想一想」里的提示折叠加专属配色，和练习题答案折叠区分开。
+    const headingKey = (heading: HTMLElement) =>
+      (heading.textContent ?? '').replace(/^\s*\d+(?:\.\d+)*[.、]?\s*/, '').trim();
+    const sectionHeading = (title: string) =>
+      Array.from(articleBody.querySelectorAll<HTMLElement>('h2')).find((heading) => headingKey(heading).startsWith(title));
+    const eachSectionNode = (heading: HTMLElement, run: (node: Element) => void) => {
+      let node: Element | null = heading.nextElementSibling;
+      while (node && node.tagName !== 'H2') {
+        run(node);
+        node = node.nextElementSibling;
+      }
+    };
+    const thinkHeading = sectionHeading('想一想');
+    if (thinkHeading) {
+      eachSectionNode(thinkHeading, (node) => {
+        if (node.matches('details')) node.classList.add('think-fold');
+      });
+    }
+    // 把「向前连接」列表项的粗体主题词变成跳转链接：命中文章/课名直达，否则落到站内搜索。
+    const forwardHeading = sectionHeading('向前连接');
+    if (forwardHeading) {
+      let topicMap: Record<string, string> = {};
+      try {
+        topicMap = JSON.parse(document.getElementById('topic-link-map')?.getAttribute('data-map') ?? '{}') as Record<string, string>;
+      } catch {
+        topicMap = {};
+      }
+      const normalizeTopic = (value: string) => value.replace(/\s+/g, '').replace(/["“”]/g, '');
+      const leadingStrong = (item: Element): HTMLElement | null => {
+        const first = item.firstElementChild;
+        if (!first) return null;
+        if (first.tagName === 'STRONG') return first as HTMLElement;
+        if (first.tagName === 'P' && first.firstElementChild?.tagName === 'STRONG') return first.firstElementChild as HTMLElement;
+        return null;
+      };
+      eachSectionNode(forwardHeading, (node) => {
+        if (!node.matches('ul, ol')) return;
+        node.querySelectorAll('li').forEach((item) => {
+          const strong = leadingStrong(item);
+          if (!strong || strong.closest('a')) return;
+          const term = (strong.textContent ?? '').trim().replace(/[：:]\s*$/, '');
+          if (!term) return;
+          const link = document.createElement('a');
+          link.className = 'forward-link';
+          link.href = topicMap[normalizeTopic(term)] ?? `/search/?q=${encodeURIComponent(term)}`;
+          link.textContent = strong.textContent;
+          strong.replaceWith(link);
+        });
+      });
+    }
+  }
   if (articleBody) {
     let sectionNumber = 0;
     let subsectionNumber = 0;

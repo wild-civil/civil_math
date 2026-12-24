@@ -7,7 +7,7 @@ level: 进阶
 studyTime: 6–8 小时
 prerequisites: [随机事件与概率, 概率与随机变量, 集合与逻辑记号, 极限：从逼近到严格定义, 积分学：从面积到微积分基本定理]
 next: [随机变量, 大数定律与中心极限定理, 测度与勒贝格积分, 随机过程, 统计推断]
-previousArticle: algebra/abstract-algebra
+previousArticle: differential-equations/pde-intro
 nextArticle: discrete-mathematics/graph-theory
 order: 65
 status: ready

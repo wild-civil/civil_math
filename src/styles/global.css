@@ -317,3 +317,17 @@ html[data-theme="dark"] .prose figure.geogebra-embed iframe{background:#f5f7f1}
 /* 术语首现英文上标：右侧留白保证与后文不粘连；文末对照行用逗号分隔 */
 .prose .term-en{font-size:.68em;line-height:0;vertical-align:super;color:var(--muted);font-weight:400;letter-spacing:0;margin:0 .18em 0 .1em;white-space:nowrap}
 .term-line{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.9}
+
+/* 想一想提示折叠：暖琥珀色，和练习题答案折叠的绿色区分开 */
+.prose details.think-fold{margin:16px 0 4px;border-color:#e6cfa4;border-left:4px solid #c4872e;background:linear-gradient(145deg,#fffdf7,#fcf3e0);box-shadow:0 5px 18px #8a5a1f0d}
+.prose details.think-fold:hover{border-color:#d6ae6d;box-shadow:0 8px 24px #8a5a1f17}
+.prose details.think-fold>summary{color:#7c4c13;font-weight:650}
+.prose details.think-fold>summary::after{border-right-color:#b37624;border-bottom-color:#b37624}
+.prose details.think-fold[open]>summary{background:#faefd9;border-bottom-color:#edd8b2}
+.prose a.forward-link{font-weight:700;text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:3px}
+.prose a.forward-link:hover{background:#e8f1e6}
+html[data-theme="dark"] .prose details.think-fold{background:linear-gradient(145deg,#231d13,#1b1710);border-color:#574425;border-left-color:#d29a45;color:#eadbc1}
+html[data-theme="dark"] .prose details.think-fold>summary{color:#f0cc92}
+html[data-theme="dark"] .prose details.think-fold>summary::after{border-right-color:#e0b063;border-bottom-color:#e0b063}
+html[data-theme="dark"] .prose details.think-fold[open]>summary{background:#2b2317;border-bottom-color:#4b3b22}
+html[data-theme="dark"] .prose a.forward-link:hover{background:#223027}

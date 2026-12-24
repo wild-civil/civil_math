@@ -2,12 +2,15 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { BRANCHES, plannedBranches } from '../../data/branches';
+import { BRANCH_PATHS } from '../../data/branch-paths';
 
 const all = (await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked'))
   .sort((a, b) => a.data.order - b.data.order);
+const byId = new Map(all.map((entry) => [entry.id, entry]));
 const sections = BRANCHES.map((branch) => ({
   ...branch,
   entries: all.filter((entry) => entry.data.branches.includes(branch.name)),
+  path: BRANCH_PATHS[branch.name] ?? [],
 }));
 ---
 
@@ -20,6 +23,25 @@ const sections = BRANCHES.map((branch) => ({
       <section id={section.name} style="margin-top:38px;scroll-margin-top:24px">
         <h2>{section.name}</h2>
         <p class="meta">{section.description}</p>
+        {section.path.length > 0 && (
+          <ol class="branch-path" aria-label={`${section.name}建议学习路线`}>
+            {section.path.map((step, stepIndex) => (
+              <li>
+                <span class="branch-path-index" aria-hidden="true">{stepIndex + 1}</span>
+                <div>
+                  <strong>{step.title}</strong>
+                  <span class="branch-path-links">
+                    {step.articles.map((id) => {
+                      const target = byId.get(id);
+                      return target ? <a href={`/knowledge/${id}/`}>{target.data.title}</a> : null;
+                    })}
+                  </span>
+                  {step.note && <small>{step.note}</small>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
         {section.entries.length ? (
           <div class="article-grid">
             {section.entries.map((entry) => (
@@ -38,3 +60,18 @@ const sections = BRANCHES.map((branch) => ({
     <p class="meta" style="margin-top:38px">规划中的分支：{plannedBranches.join('、')}。有对应文章后会在这里开放入口。</p>
   </div>
 </BaseLayout>
+
+<style>
+  .branch-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:16px 0 20px;padding:0;list-style:none}
+  .branch-path li{display:flex;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(160deg,#fbfdf9,#f4f8f1)}
+  .branch-path-index{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--pale);color:var(--green);font-size:11px;font-weight:750}
+  .branch-path strong{display:block;margin-bottom:6px;font-size:13px;color:#27402f}
+  .branch-path-links{display:flex;flex-wrap:wrap;gap:5px}
+  .branch-path-links a{padding:2px 8px;border:1px solid #dce8da;border-radius:99px;background:#fff;color:var(--green);font-size:11px;text-decoration:none}
+  .branch-path-links a:hover{border-color:#9bb9a1;background:#eef6ec}
+  .branch-path small{display:block;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.6}
+  html[data-theme="dark"] .branch-path li{background:linear-gradient(160deg,#182019,#141c16);border-color:var(--line)}
+  html[data-theme="dark"] .branch-path strong{color:#dbe9dd}
+  html[data-theme="dark"] .branch-path-links a{background:#121a14;border-color:var(--line);color:#bfe4c9}
+  @media(prefers-reduced-motion:reduce){.branch-path-links a{transition:none}}
+</style>

@@ -223,6 +223,8 @@ $$\nabla\times(\nabla f)=\mathbf 0,\qquad \nabla\cdot(\nabla\times\mathbf F)=0$$
 
 ## 线积分与面积分
 
+重积分的定义、累次积分与坐标变换基础见[重积分：二重、三重与坐标变换](/knowledge/calculus/multiple-integrals/)；有了它，这里的曲线积分与曲面积分可以看成“在低维对象上累加”。
+
 ### 标量线积分
 
 沿曲线 $C$（参数化 $\mathbf r(t),\ a\le t\le b$）累加标量场 $f$：

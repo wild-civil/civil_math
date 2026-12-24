@@ -233,32 +233,83 @@ $$
 
 ### 三角函数：角度必须用弧度
 
-以下公式默认 $x$ 的单位是弧度。利用和角公式：
+以下公式默认 $x$ 的单位是弧度。推导要用到基本极限
 
-$$
-\frac{\sin(x+h)-\sin x}h
-=\cos\left(x+\frac h2\right)\frac{2\sin(h/2)}h.
-$$
+$$\lim_{h\to0}\frac{\sin h}{h}=1,\qquad \lim_{h\to0}\frac{1-\cos h}{h}=0.$$
 
-当 $h\to0$，$\cos(x+h/2)\to\cos x$，而基本极限 $\sin u/u\to1$ 给出 $2\sin(h/2)/h\to1$，因此
+**为什么 $\lim\limits_{h\to0}\frac{\sin h}{h}=1$？** 在单位圆中取圆心角 $h$（$0<h<\frac\pi2$），比较三角形、扇形与直角三角形的面积可得
 
-$$
-(\sin x)'=\cos x.
-$$
+$$\sin h<h<\tan h.$$
 
-同样由和角公式可得
+两边除以 $\sin h>0$，得 $\cos h<\dfrac{\sin h}{h}<1$。当 $h\to0^+$ 时 $\cos h\to1$，由夹逼定理 $\dfrac{\sin h}{h}\to1$；$h<0$ 时利用奇偶性同理。第二个极限可由半角公式 $1-\cos h=2\sin^2\frac h2$ 推出：
 
-$$
-(\cos x)'=-\sin x.
-$$
+$$\frac{1-\cos h}{h}=\frac{2\sin^2(h/2)}h=\sin\frac h2\cdot\frac{\sin(h/2)}{h/2}\longrightarrow0.$$
 
-利用 $\tan x=\sin x/\cos x$ 和商法则，得到
+现在推导 $(\sin x)'$。利用和差化积公式：
 
-$$
-(\tan x)'=\frac1{\cos^2x}=\sec^2x,
-$$
+$$\sin(x+h)-\sin x=2\cos\left(x+\frac h2\right)\sin\frac h2,$$
 
-定义域排除 $\cos x=0$ 的点。若用角度制，导数还会多出 $\pi/180$ 的换算因子；微积分中使用弧度，正是为了让三角函数求导公式保持这一简洁形式。
+两边除以 $h$：
+
+$$\frac{\sin(x+h)-\sin x}{h}=\cos\left(x+\frac h2\right)\cdot\frac{\sin(h/2)}{h/2}.$$
+
+当 $h\to0$，第一因子 $\cos(x+h/2)\to\cos x$，第二因子 $\frac{\sin(h/2)}{h/2}\to1$（把 $h/2$ 看成上面的 $u$），所以
+
+$$(\sin x)'=\cos x.$$
+
+余弦同理：利用 $\cos(x+h)-\cos x=-2\sin\left(x+\frac h2\right)\sin\frac h2$，
+
+$$\frac{\cos(x+h)-\cos x}{h}=-\sin\left(x+\frac h2\right)\cdot\frac{\sin(h/2)}{h/2}\longrightarrow-\sin x,$$
+
+所以 $(\cos x)'=-\sin x$。注意：这里用的是和差化积而不是“把 $\cos$ 当常数”；并且三角函数的导数公式只在**弧度制**下成立——若用角度制，差商中会多出 $\pi/180$ 的换算因子。
+
+利用 $\tan x=\dfrac{\sin x}{\cos x}$ 和商法则，得到
+
+$$(\tan x)'=\frac{\cos x\cos x-\sin x(-\sin x)}{\cos^2x}=\frac1{\cos^2x}=\sec^2x,$$
+
+定义域排除 $\cos x=0$ 的点。其余 $\cot x,\sec x,\csc x$ 的导数同理（见下方导数表与经典推导例题）。
+
+## 基本导数表与求导法则
+
+把上面的推导与后续几节的法则汇总成两张表，方便做题时反查。表里的定义域是最常用的实定义域；遇到根式与分数幂时要额外检查端点。
+
+**基本导数表**
+
+| $f(x)$ | $f'(x)$ | 定义域 / 备注 |
+| --- | --- | --- |
+| $C$ | $0$ | 常数 |
+| $x^\alpha$（$\alpha\in\mathbb R$） | $\alpha x^{\alpha-1}$ | 实数指数一般要求 $x>0$；正整数次幂对所有 $x$ 成立 |
+| $\sqrt{x}$ | $\dfrac1{2\sqrt{x}}$ | $x>0$（端点另判） |
+| $\dfrac1x$ | $-\dfrac1{x^2}$ | $x\ne0$ |
+| $e^x$ | $e^x$ | 自然指数 |
+| $a^x$ | $a^x\ln a$ | $a>0,\ a\ne1$ |
+| $\ln x$ | $\dfrac1x$ | $x>0$ |
+| $\log_a x$ | $\dfrac1{x\ln a}$ | $x>0,\ a>0,\ a\ne1$ |
+| $\sin x$ | $\cos x$ | 弧度制 |
+| $\cos x$ | $-\sin x$ | 弧度制 |
+| $\tan x$ | $\sec^2x=\dfrac1{\cos^2x}$ | $\cos x\ne0$ |
+| $\cot x$ | $-\csc^2x=-\dfrac1{\sin^2x}$ | $\sin x\ne0$ |
+| $\sec x$ | $\sec x\tan x$ | $\cos x\ne0$ |
+| $\csc x$ | $-\csc x\cot x$ | $\sin x\ne0$ |
+| $\arcsin x$ | $\dfrac1{\sqrt{1-x^2}}$ | $-1<x<1$（下文用反函数推导） |
+| $\arccos x$ | $-\dfrac1{\sqrt{1-x^2}}$ | $-1<x<1$ |
+| $\arctan x$ | $\dfrac1{1+x^2}$ | 全体实数 |
+| $\operatorname{arccot}x$ | $-\dfrac1{1+x^2}$ | 全体实数 |
+
+**求导法则速查**
+
+| 法则 | 公式 | 条件 |
+| --- | --- | --- |
+| 线性 | $(Cu)'=Cu'$，$(u\pm v)'=u'\pm v'$ | $u,v$ 可导 |
+| 乘积法则 | $(uv)'=u'v+uv'$ | $u,v$ 可导 |
+| 商法则 | $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$ | $v\ne0$ 且可导 |
+| 链式法则 | $(f(g(x)))'=f'(g(x))g'(x)$ | 内外层可导 |
+| 反函数求导 | $(f^{-1})'(y)=\dfrac1{f'(x)}$，$y=f(x)$ | $f'(x)\ne0$ |
+| 参数方程求导 | $\dfrac{\mathrm dy}{\mathrm dx}=\dfrac{y'(t)}{x'(t)}$ | $x'(t)\ne0$ |
+| 隐函数求导 | 对 $F(x,y)=0$ 两边求导，解出 $y'$（或 $y'=-\dfrac{F_x}{F_y}$） | $F_y\ne0$ |
+| 对数求导 | $y=u^v$：先取 $\ln y=v\ln u$，再对 $x$ 求导 | $u>0$ |
+
+后四行的来源会在后面各节逐条说明；现在先记住“遇到什么结构选什么法则”即可。
 
 ## 四则运算：把复杂函数拆开
 
@@ -408,6 +459,89 @@ y'=u^v\left(v'\ln u+v\frac{u'}u\right).
 $$
 
 例如 $y=x^x$（$x>0$），有 $\ln y=x\ln x$，故 $y'=x^x(\ln x+1)$。对数求导并非新的求导规则，而是对数恒等式、链式法则和乘积法则的组合。
+
+## 经典导数推导例题
+
+导数表不是背出来的，而是由定义与法则推出来的。下面选几道最能代表“推法”的经典题，建议先自己动笔再看步骤。
+
+### 例 1：用定义求 $\sqrt{x}$ 的导数（分子有理化）
+
+设 $f(x)=\sqrt{x}$（$x>0$）。差商为
+
+$$\frac{\sqrt{x+h}-\sqrt{x}}{h}.$$
+
+直接令 $h\to0$ 会得到 $0/0$。技巧是**分子有理化**：分子分母同乘 $\sqrt{x+h}+\sqrt{x}$：
+
+$$\frac{(\sqrt{x+h}-\sqrt{x})(\sqrt{x+h}+\sqrt{x})}{h(\sqrt{x+h}+\sqrt{x})}=\frac{(x+h)-x}{h(\sqrt{x+h}+\sqrt{x})}=\frac1{\sqrt{x+h}+\sqrt{x}}.$$
+
+现在令 $h\to0$，得
+
+$$f'(x)=\frac1{2\sqrt{x}}.$$
+
+同样的技巧可用于 $\sqrt[n]{x}$ 或 $\sqrt{x^2+a^2}$ 这类根式的差商；关键是消掉分子中的“根号差”。
+
+### 例 2：用定义求 $\dfrac1x$ 的导数（通分）
+
+对 $f(x)=\dfrac1x$（$x\ne0$），
+
+$$\frac{f(x+h)-f(x)}h=\frac1h\left(\frac1{x+h}-\frac1x\right)=\frac1h\cdot\frac{x-(x+h)}{x(x+h)}=-\frac1{x(x+h)}.$$
+
+令 $h\to0$，得
+
+$$f'(x)=-\frac1{x^2}.$$
+
+这个结果也来自幂函数公式 $(x^{-1})'=-x^{-2}$；定义推导的好处是看清负号从何而来：分子分母的差是 $-h$，与分母外的 $h$ 约掉后剩下负号。
+
+### 例 3：用反函数/隐函数求 $\arcsin x$ 与 $\arctan x$ 的导数
+
+设 $y=\arcsin x$，则 $x=\sin y$，且 $y\in(-\frac\pi2,\frac\pi2)$。两边对 $x$ 求导：
+
+$$1=\cos y\cdot y'\quad\Longrightarrow\quad y'=\frac1{\cos y}.$$
+
+由 $\sin^2y+\cos^2y=1$ 且 $y\in(-\frac\pi2,\frac\pi2)$ 时 $\cos y>0$，得 $\cos y=\sqrt{1-\sin^2y}=\sqrt{1-x^2}$，所以
+
+$$(\arcsin x)'=\frac1{\sqrt{1-x^2}}.$$
+
+同理，设 $y=\arctan x$，则 $x=\tan y$，两边求导：
+
+$$1=\sec^2y\cdot y'\quad\Longrightarrow\quad y'=\frac1{\sec^2y}=\frac1{1+\tan^2y}=\frac1{1+x^2}.$$
+
+> **思路小结：** 反函数求导的关键是“把 $y$ 看成 $x$ 的函数，但先把原函数写成 $x=f(y)$”，这样求导后右边出现 $f'(y)$，再把它用 $x$ 表示。$\arccos x$ 可由 $\arccos x=\frac\pi2-\arcsin x$ 直接得到导数为 $-1/\sqrt{1-x^2}$。
+
+### 例 4：用商法则/链式法则求 $\sec x$、$\csc x$、$\cot x$
+
+把倒数写成 $-1$ 次幂，用链式法则最不容易出错：
+
+$$(\sec x)'=\left((\cos x)^{-1}\right)'=-(\cos x)^{-2}(-\sin x)=\frac{\sin x}{\cos^2x}=\sec x\tan x,$$
+
+$$(\csc x)'=\left((\sin x)^{-1}\right)'=-(\sin x)^{-2}\cos x=-\frac{\cos x}{\sin^2x}=-\csc x\cot x,$$
+
+$$(\cot x)'=\left(\frac{\cos x}{\sin x}\right)'=\frac{-\sin x\sin x-\cos x\cos x}{\sin^2x}=-\frac1{\sin^2x}=-\csc^2x.$$
+
+这三条和 $\tan x$ 的导数一起，补全了六个三角函数的基本导数表。
+
+### 例 5：对数求导——$x^{1/x}$ 的导数
+
+求 $y=x^{1/x}$（$x>0$）。底数和指数都在变，不能直接套幂函数或指数函数公式。先取对数：
+
+$$\ln y=\frac{\ln x}{x}.$$
+
+两边对 $x$ 求导，左边是 $\frac{y'}y$，右边用商法则：
+
+$$\frac{y'}y=\frac{\frac1x\cdot x-\ln x\cdot1}{x^2}=\frac{1-\ln x}{x^2}.$$
+
+所以
+
+$$y'=x^{1/x}\cdot\frac{1-\ln x}{x^2}.$$
+
+一般地，遇到 $u(x)^{v(x)}$、多个因子相乘除或带根号的复杂乘积，先取对数再求导，能把乘积、商、幂都变成加减乘。
+
+### 怎样检查一个导数推导
+
+- 量纲/符号检查：例如 $\sqrt{x}$ 在 $x>0$ 递增且越来越平缓，导数 $1/(2\sqrt{x})$ 为正且递减，符合几何直觉；
+- 特殊点检查：$(\sin x)'=\cos x$ 在 $x=0$ 处导数应为 $1$，而 $\cos0=1$；在 $x=\pi/2$ 处应为 $0$，而 $\cos(\pi/2)=0$；
+- 求导验证积分：若你通过分部积分或换元得到一个原函数，对它求导应当回到被积函数；
+- 定义域检查：公式写完后标出它在哪些点有效，例如 $(\ln x)'=1/x$ 只在 $x>0$ 上讨论。
 
 ## 参数方程：用参数描述曲线
 
@@ -651,6 +785,17 @@ $$
 <details><summary>查看解答</summary>
 
 $f'(x)=3x^2-3=3(x-1)(x+1)$，驻点为 $x=-1,1$。$f''(x)=6x$，所以 $f''(-1)<0$，$x=-1$ 处为局部极大；$f''(1)>0$，$x=1$ 处为局部极小。函数值分别为 2 和 $-2$。
+</details>
+
+## 想一想
+
+1. 为什么微积分中必须使用弧度制？如果坚持用角度制，$\sin x^\circ$ 的导数会多出什么因子？导数表里哪些公式会因此变复杂？
+2. 导数表中 $\sin x$ 求导得到 $\cos x$，$\cos x$ 求导又回到 $-\sin x$；而 $\arcsin x$ 求导却出现根号 $\sqrt{1-x^2}$。为什么前一对能在“正余弦”内部封闭，后者却必须跳出三角运算？
+
+<details class="think-fold"><summary>展开提示</summary>
+
+第 1 题把角度的“数值”和“弧度”区分开：$\sin x^\circ$ 实际是 $\sin\left(\frac{\pi x}{180}\right)$，每求一次导都会乘出 $\frac\pi{180}$；换元成弧度后，基本极限 $\frac{\sin h}{h}\to1$ 才成立，公式最简洁。第 2 题从方程看：$(\sin x,\cos x)$ 满足一阶旋转关系 $s'=c,\ c'=-s$，所以导数仍在它们张成的二维空间内；而 $y=\arcsin x$ 是由 $\sin y=x$ 隐式定义的，解出 $y'$ 时要用 $\cos y=\sqrt{1-\sin^2y}$，根号来自圆关系本身。
+
 </details>
 
 ## 知识脉络

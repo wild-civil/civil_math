@@ -18,6 +18,7 @@ const sections = [
   { key: 'map', label: '知识脉络', strict: /^知识脉络$/, loose: /知识脉络/ },
   { key: 'forward', label: '向前连接', strict: /^向前连接(?:$|[：:（(])/, loose: /(?:向前连接|下一步)/ },
   { key: 'exercise', label: '练习', strict: /^练习(?:$|[：:（(])/, loose: /^(?:练习|习题|自测)/ },
+  { key: 'think', label: '想一想', strict: /^想一想$/, loose: /^(?:想一想|思考题)/ },
 ];
 
 function walk(dir) {
@@ -142,12 +143,13 @@ const totals = sections.map((section) => {
 console.log(`全站覆盖：${totals.join(' · ')}`);
 console.log(`结构提示：${warnings.length} 项（当前不阻断构建）`);
 for (const warning of warnings) console.warn(`  ! ${warning}`);
+console.log(`「想一想」小节覆盖：${articles.filter((article) => article.present.think).length}/${articles.length}（新写或改写的文章应按第十五节模板补一个「想一想」，只报告不阻断）`);
 
 if (verbose) {
   console.log('');
   console.log('按篇缺口清单（练习为必查项，其余为模板建议）：');
   for (const article of articles) {
-    const missing = sections.filter((section) => section.key !== 'exercise' && !article.present[section.key]).map((section) => section.label);
+    const missing = sections.filter((section) => section.key !== 'exercise' && section.key !== 'think' && !article.present[section.key]).map((section) => section.label);
     if (missing.length) console.log(`  ${article.id}: 缺 ${missing.join('、')}`);
   }
 }

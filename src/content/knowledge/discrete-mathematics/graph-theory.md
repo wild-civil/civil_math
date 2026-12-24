@@ -7,8 +7,8 @@ level: 进阶
 studyTime: 6–8 小时
 prerequisites: [集合与逻辑记号, 数学归纳法, 数列与递推, 矩阵与线性方程组]
 next: [抽象代数, 组合数学, 算法与复杂度, 网络科学]
-previousArticle: probability/probability-spaces
-nextArticle: applied-math/ode-and-numerics
+previousArticle: statistics/statistical-inference
+nextArticle: discrete-mathematics/combinatorics-counting
 order: 66
 status: ready
 references:

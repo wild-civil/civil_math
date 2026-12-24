@@ -18,6 +18,7 @@ const requestTimeoutMs = 12000;
 const limitedStatuses = new Set([401, 403, 405, 429, 511]);
 
 const { BRANCH_NAMES } = await import(new URL('../src/data/branches.ts', import.meta.url).href);
+const { BRANCH_PATHS } = await import(new URL('../src/data/branch-paths.ts', import.meta.url).href);
 const branchSet = new Set(BRANCH_NAMES);
 
 const errors = [];
@@ -242,6 +243,44 @@ const ids = new Set(allSources
   .filter(({ source }) => isPublishedStatus(parseFrontmatter(source)?.status))
   .map(({ file }) => file.slice(contentDir.length + 1, -3).replace(/\\/g, '/')));
 const files = allFiles.filter((file) => !target || file.includes(target));
+
+const articleBranches = new Map();
+for (const { file, source } of allSources) {
+  const frontmatter = parseFrontmatter(source);
+  if (!frontmatter || !isPublishedStatus(frontmatter.status)) continue;
+  const id = file.slice(contentDir.length + 1, -3).replace(/\\/g, '/');
+  articleBranches.set(id, frontmatter.branches);
+}
+for (const branch of BRANCH_NAMES) {
+  const steps = BRANCH_PATHS[branch];
+  if (!Array.isArray(steps) || steps.length === 0) {
+    addError('src/data/branch-paths.ts', `缺少分支「${branch}」的学习路线`);
+    continue;
+  }
+  const seen = new Set();
+  let stepNumber = 0;
+  for (const step of steps) {
+    stepNumber += 1;
+    if (!step?.title) addError('src/data/branch-paths.ts', `分支「${branch}」第 ${stepNumber} 步缺少标题`);
+    if (!Array.isArray(step?.articles) || step.articles.length === 0) {
+      addError('src/data/branch-paths.ts', `分支「${branch}」第 ${stepNumber} 步没有文章`);
+      continue;
+    }
+    for (const id of step.articles) {
+      if (!ids.has(id)) addError('src/data/branch-paths.ts', `学习路线指向不存在或未发布的文章：${id}（分支「${branch}」第 ${stepNumber} 步）`);
+      if (seen.has(id)) addWarning('src/data/branch-paths.ts', `分支「${branch}」的学习路线重复列出文章：${id}`);
+      seen.add(id);
+    }
+  }
+  for (const [id, branchList] of articleBranches) {
+    if (branchList.includes(branch) && !seen.has(id)) {
+      addWarning('src/data/branch-paths.ts', `分支「${branch}」的文章未纳入学习路线：${id}`);
+    }
+  }
+}
+for (const branch of Object.keys(BRANCH_PATHS)) {
+  if (!branchSet.has(branch)) addError('src/data/branch-paths.ts', `学习路线包含未登记的分支：${branch}`);
+}
 
 for (const { file, source } of allSources) {
   if (target && !file.includes(target)) continue;
