@@ -9,6 +9,7 @@ import InlineMath from '../../components/InlineMath.astro';
   kicker="概率统计"
   backHref="/knowledge/probability/random-variables/"
   backLabel="回到随机变量"
+  exportable
 >
   <div slot="intro">从钟形曲线到重尾分布，从二项计数到等待时间：选一个分布，拖一拖参数，看它怎样变。</div>
 
@@ -60,6 +61,7 @@ import InlineMath from '../../components/InlineMath.astro';
       <button type="button" id="dist-reset" class="primary">恢复默认</button>
       <button type="button" id="dist-fit">适配视图</button>
       <button type="button" id="dist-copy">复制参数</button>
+      <button type="button" id="dist-share">复制链接</button>
       <button type="button" id="dist-fullscreen">全屏</button>
     </div>
 
@@ -320,6 +322,7 @@ import InlineMath from '../../components/InlineMath.astro';
       input.addEventListener('input', () => {
         values[key] = Number(input.value);
         output.textContent = def.format(values[key]);
+        writeUrlState();
         scheduleDraw();
       });
       paramList.append(row);
@@ -507,9 +510,59 @@ import InlineMath from '../../components/InlineMath.astro';
 
   const scheduleDraw = () => requestAnimationFrame(draw);
 
+  let urlReady = false;
+  let applyingUrl = false;
+
+  function writeUrlState() {
+    if (!urlReady || applyingUrl) return;
+    const spec = specOf(select.value);
+    const params = new URLSearchParams();
+    params.set('d', select.value);
+    for (const key of spec.params) params.set(key, String(values[key]));
+    if (!lockViewInput.checked) params.set('lock', '0');
+    if (!baselineInput.checked) params.set('base', '0');
+    if (!meanLineInput.checked) params.set('mean', '0');
+    if (!spreadInput.checked) params.set('sd', '0');
+    if (!gridInput.checked) params.set('grid', '0');
+    try {
+      window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+    } catch {
+      /* history 可能在沙盒或 file:// 下不可用 */
+    }
+  }
+
+  function applyUrlState() {
+    applyingUrl = true;
+    const params = new URLSearchParams(window.location.search);
+    const distKey = params.get('d');
+    if (distKey && Array.from(select.options).some((option) => option.value === distKey)) select.value = distKey;
+    const spec = specOf(select.value);
+    for (const key of spec.params) {
+      const raw = params.get(key);
+      if (raw === null || raw === '') continue;
+      const def = paramSpecs[key];
+      let num = Number(raw);
+      if (!Number.isFinite(num)) continue;
+      if (def.step >= 1) num = Math.round(num);
+      values[key] = Math.min(def.max, Math.max(def.min, num));
+    }
+    const applyFlag = (name: string, input: HTMLInputElement) => {
+      const raw = params.get(name);
+      if (raw === '0') input.checked = false;
+      else if (raw === '1') input.checked = true;
+    };
+    applyFlag('lock', lockViewInput);
+    applyFlag('base', baselineInput);
+    applyFlag('mean', meanLineInput);
+    applyFlag('sd', spreadInput);
+    applyFlag('grid', gridInput);
+    applyingUrl = false;
+  }
+
   function sync() {
     lockedView = null;
     renderParams();
+    writeUrlState();
     scheduleDraw();
   }
 
@@ -529,8 +582,8 @@ import InlineMath from '../../components/InlineMath.astro';
     sync();
   }
 
-  [meanLineInput, spreadInput, gridInput, baselineInput].forEach((input) => input.addEventListener('change', scheduleDraw));
-  lockViewInput.addEventListener('change', () => { if (!lockViewInput.checked) lockedView = null; scheduleDraw(); });
+  [meanLineInput, spreadInput, gridInput, baselineInput].forEach((input) => input.addEventListener('change', () => { writeUrlState(); scheduleDraw(); }));
+  lockViewInput.addEventListener('change', () => { if (!lockViewInput.checked) lockedView = null; writeUrlState(); scheduleDraw(); });
   select.addEventListener('change', sync);
   document.querySelector<HTMLButtonElement>('#dist-reset')!.addEventListener('click', reset);
   document.querySelector<HTMLButtonElement>('#dist-fit')!.addEventListener('click', fitView);
@@ -544,6 +597,17 @@ import InlineMath from '../../components/InlineMath.astro';
       button.textContent = '复制失败';
     }
     window.setTimeout(() => { button.textContent = '复制参数'; }, 1400);
+  });
+
+  document.querySelector<HTMLButtonElement>('#dist-share')!.addEventListener('click', async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      button.textContent = '已复制链接';
+    } catch {
+      button.textContent = '复制失败';
+    }
+    window.setTimeout(() => { button.textContent = '复制链接'; }, 1400);
   });
 
   document.addEventListener('keydown', (event) => {
@@ -574,5 +638,7 @@ import InlineMath from '../../components/InlineMath.astro';
 
   new MutationObserver(scheduleDraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   new ResizeObserver(scheduleDraw).observe(stage);
+  applyUrlState();
+  urlReady = true;
   sync();
 </script>

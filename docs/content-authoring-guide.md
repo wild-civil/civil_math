@@ -42,7 +42,7 @@ src/content/knowledge/applied-math/ode-and-numerics.md
 title: 文章标题
 description: 一两句话说清这篇文章解决什么问题。
 stages: [高中, 本科]
-branches: [代数, 数学语言]
+branches: [数学语言与逻辑, 代数, 应用数学]
 level: 进阶
 studyTime: 5–7 小时
 prerequisites: [函数与映射, 多项式]
@@ -69,7 +69,7 @@ recommendedReading:
 | `title` | 页面标题 |
 | `description` | 页面顶部简介与 SEO 描述 |
 | `stages` | 学段：小学 / 初中 / 高中 / 本科 / 硕士 |
-| `branches` | 数学分支，用于分类页 |
+| `branches` | 数学分支，只能从 11 个一级分支中选（见下），可多选，第一个为主分支 |
 | `level` | 入门 / 基础 / 进阶 / 专业 |
 | `studyTime` | 预计阅读时间 |
 | `prerequisites` | 建议先读的主题名 |
@@ -80,6 +80,31 @@ recommendedReading:
 | `status` | outline / draft / ready / checked |
 | `references` | 页面底部「参考资料」 |
 | `recommendedReading` | 页面底部「推荐阅读」 |
+
+### 数学分支怎么选
+
+分支的唯一数据源是 `src/data/branches.ts`，目前只开放 11 个一级分支：
+
+| 一级分支 | 适用范围 |
+| --- | --- |
+| 数与运算 | 数感、四则运算、分数小数百分数、比与比例、单位换算 |
+| 代数 | 代数式、方程与不等式、多项式、数列、复数与解析几何 |
+| 函数 | 函数与映射、一次/二次/反比例函数、指数与对数、三角函数 |
+| 几何 | 平面与立体图形、测量、三角与解三角形、坐标、变换、圆锥曲线 |
+| 数学分析 | 极限、连续、导数、积分、中值定理、向量分析、坐标变换中的微积分 |
+| 微分方程 | 常微分方程、定性与数值解法（常微分方程与偏微分方程） |
+| 线性代数 | 向量、矩阵、线性方程组、矩阵微积分 |
+| 概率与统计 | 随机事件、随机变量、概率分布、统计与数据分析 |
+| 数学语言与逻辑 | 集合、命题与逻辑、证明、数学归纳法 |
+| 离散数学 | 计数、图论、组合与离散结构 |
+| 应用数学 | 数学建模、数值方法、坐标框架与实际应用 |
+
+归类原则：
+
+- `branches` 只写上面 11 个名称，写错会被 `check:content` 报错；
+- 第一个分支是主分支，分类页与概念速查按主分支归类；
+- 只在文章**实质覆盖**另一个分支的内容时才多选，不能因为「用到了某个工具」就挂上去；
+- 更细的方向词（如解析几何、立体几何、向量分析）写在标题、`prerequisites`、`next` 与正文里，不再新增分支或标签。
 
 ### 参考资料与推荐阅读的区别
 
@@ -293,12 +318,14 @@ public/images/foundations/admonition-toggle.svg
 
 ```bash
 npm run check:content
+npm run check:structure
 npm run build
 ```
 
 `check:content` 会检查：
 
 - frontmatter 是否完整；
+- `branches` 是否都在 `src/data/branches.ts` 的 11 个一级分支内、是否重复；
 - ready/checked 文章是否至少有 2 条参考资料、1 条推荐阅读；
 - URL 是否是合法 http/https；
 - 推荐阅读是否写 note；
@@ -319,6 +346,8 @@ npm run check:content -- --urls
 ```bash
 npm run check:content -- --only=classification-terms
 ```
+
+`check:structure` 是结构审计，目前只报告、不阻断构建：输出各学段「引子 / 常见误区 / 知识脉络 / 向前连接 / 练习」的覆盖率，并列出短文章、缺「练习」、标题不规范等待改项；加 `--verbose` 可看按篇缺口清单。
 
 ## 十一、不要做的事
 
@@ -379,7 +408,13 @@ npm run check:links -- --urls
 npm run check:links -- --urls --only=classification-terms
 ```
 
-在线检查会把 401 / 403 / 405 / 429 / 511 视为「站点访问策略拦截，需人工确认」，不按失效链接报错；真正的 404 与其他网络失败仍会报警。
+在线检查默认对唯一 URL 去重后并发请求（默认 10 个，可用 `--concurrency=12` 调整），结果缓存在 `.cache/links.json`（7 天有效，已被 git 忽略）。改完链接想立即重查：
+
+```bash
+npm run check:links -- --urls --refresh
+```
+
+在线检查会把 401 / 403 / 405 / 429 / 511 视为「站点访问策略拦截，需人工确认」，不按失效链接报错；4xx 等确定失效会警告；超时等网络错误会重试一次，仍失败则标记为「网络不可达（已重试）」，只缓存 1 小时（`--refresh` 可立即重试）。
 
 GitHub Actions 已配置：
 
@@ -434,3 +469,7 @@ src/data/glossary.ts
 定义帽写法沿用：一句精确定义 + 必要的形式化式子 + 一行「**术语**」中英对照，插在 frontmatter 之后、首个 H2 之前。高中与本科可以只给定义与记号约定，不铺小案例。
 
 答案折叠标题建议统一为「展开参考解答」，确有说明需要的长标题可保留；`check:content` 会拒绝把公式或超长答案写进 `<summary>`。
+
+### 结构自查
+
+`npm run check:structure` 会把上面的分层落成覆盖率报告（只报告、不阻断）。写新文时统一这些 H2 名称，方便目录、概念速查与审计识别：`引子`、`常见误区`、`知识脉络`、`向前连接`、`练习`；带说明的变体写成 `常见误区：…`、`向前连接（…）`，编号长文（如分部编号的 `46. 常见误区（…）`）也接受。不要写「下一步」「本章的知识脉络」「一个常见误区」这类同义变体。

@@ -17,8 +17,8 @@ references:
     url: https://openstax.org/books/elementary-algebra-2e/pages/2-7-solve-linear-inequalities
     note: 不等式的性质、解集表示与区间记号，含乘除负数变号的说明。
 recommendedReading:
-  - title: OpenStax, Elementary Algebra 2e, 2.6 Solve Compound Inequalities
-    url: https://openstax.org/books/elementary-algebra-2e/pages/2-6-solve-compound-inequalities
+  - title: OpenStax, Intermediate Algebra 2e, 2.6 Solve Compound Inequalities
+    url: https://openstax.org/books/intermediate-algebra-2e/pages/2-6-solve-compound-inequalities
     note: 专门讲「且 / 或」两类复合不等式与区间交并，对应本文的不等式组。
 ---
 

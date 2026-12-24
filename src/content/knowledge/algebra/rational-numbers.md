@@ -2,7 +2,7 @@
 title: 有理数与数轴
 description: 把整数、分数和有限或循环小数放在同一条数轴上，理解相反数、绝对值、比较与有理数运算。
 stages: [初中, 高中]
-branches: [数与运算, 代数]
+branches: [数与运算]
 level: 基础
 studyTime: 2–3 小时
 prerequisites: [分数表示什么, 小数、百分数与数轴, 四则运算与估算]

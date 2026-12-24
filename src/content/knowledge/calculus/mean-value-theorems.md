@@ -2,7 +2,7 @@
 title: 微分中值定理
 description: 从费马定理出发，依次证明罗尔、拉格朗日、柯西中值定理，再推出泰勒余项、洛必达法则与积分中值定理，补上微积分的严格基础。
 stages: [本科]
-branches: [数学分析, 微积分, 函数]
+branches: [数学分析]
 level: 进阶
 studyTime: 5–7 小时
 prerequisites: [导数, 积分学, 极限初步, 连续性与完备性]

@@ -2,7 +2,7 @@
 title: 常微分方程与数值方法
 description: 从 y′=ky 出发建立微分方程基本概念，掌握可分离变量、一阶线性、二阶常系数与方程组，理解欧拉法与四阶龙格-库塔法。
 stages: [本科]
-branches: [应用数学, 微积分, 微分方程]
+branches: [微分方程, 应用数学]
 level: 进阶
 studyTime: 6–8 小时
 prerequisites: [导数, 积分学, 微分中值定理, 泰勒公式与余项]

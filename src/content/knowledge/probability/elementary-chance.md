@@ -2,7 +2,7 @@
 title: 可能性与简单随机现象
 description: 从「一定、可能、不可能」出发，认识随机现象与等可能结果，学会不重不漏地列举所有可能，用分数描述可能性大小，并区分频率与概率。
 stages: [小学, 初中]
-branches: [统计与概率]
+branches: [概率与统计]
 level: 入门
 studyTime: 2 小时
 prerequisites: [数据的收集、整理与统计图, 分数表示什么, 比、比例与单位率]

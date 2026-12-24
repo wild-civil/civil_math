@@ -2,7 +2,7 @@
 title: 平均数与简单统计
 description: 用表格和点图整理数据，比较平均数、中位数、众数与极差，并判断哪一种概括方式适合当前问题。
 stages: [小学, 初中]
-branches: [统计与概率]
+branches: [概率与统计]
 level: 基础
 studyTime: 1–2 小时
 prerequisites: [四则运算与估算, 小数、百分数与数轴]

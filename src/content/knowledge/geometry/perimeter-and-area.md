@@ -2,7 +2,7 @@
 title: 周长与面积
 description: 区分图形边界的长度与内部覆盖的大小，用方格、剪拼和单位解释长方形与三角形面积公式。
 stages: [小学, 初中]
-branches: [几何, 测量]
+branches: [几何]
 level: 基础
 studyTime: 2 小时
 prerequisites: [长度单位, 乘法, 角与平面图形]

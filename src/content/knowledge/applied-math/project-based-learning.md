@@ -2,7 +2,7 @@
 title: 项目式学习与数学建模
 description: 走一遍「真实问题 → 假设与变量 → 建立模型 → 求解 → 检验与修正」的完整循环，学会说明结论的适用范围与误差来源。
 stages: [初中, 高中]
-branches: [应用数学, 数与运算]
+branches: [应用数学]
 level: 基础
 studyTime: 2–3 小时
 prerequisites: [比、比例与单位率, 方程与不等式, 抽样、方差与数据分析]

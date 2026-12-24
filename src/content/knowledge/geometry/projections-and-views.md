@@ -2,7 +2,7 @@
 title: 投影与三视图
 description: 从影子认识平行投影与中心投影，学会读、画简单几何体的主视图、左视图与俯视图，理解二维图形与三维物体之间的对应。
 stages: [初中, 高中]
-branches: [几何, 测量]
+branches: [几何]
 level: 基础
 studyTime: 1–2 小时
 prerequisites: [立体图形与体积, 相交线与平行线, 图形的平移、旋转与轴对称]
@@ -13,8 +13,8 @@ references:
   - title: 教育部《义务教育数学课程标准（2022年版）》
     url: https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582346895190.pdf
     note: 第四学段「图形的变化」要求了解中心投影与平行投影，会画、会读简单几何体的三视图。
-  - title: "OpenStax, Prealgebra 2e, 9.5 Solve Geometry Applications: Volume and Surface Area"
-    url: https://openstax.org/books/prealgebra-2e/pages/9-5-solve-geometry-applications-volume-and-surface-area
+  - title: "OpenStax, Prealgebra 2e, 9.6 Solve Geometry Applications: Volume and Surface Area"
+    url: https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area
     note: 立体图形与平面度量之间的对应，是理解三视图的尺寸基础。
 recommendedReading:
   - title: Wikipedia, Orthographic projection

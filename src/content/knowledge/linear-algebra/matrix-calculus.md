@@ -2,7 +2,7 @@
 title: 矩阵求导与矩阵微分
 description: 系统整理梯度、雅可比、海森矩阵与矩阵微分，统一列向量约定，落到最小二乘、反向传播与扩展卡尔曼滤波的线性化。
 stages: [本科]
-branches: [线性代数, 应用数学, 优化]
+branches: [线性代数, 应用数学]
 level: 进阶
 studyTime: 5–7 小时
 prerequisites: [向量与线性组合, 多元微积分基础, 偏导数与全微分, Taylor 展开]

@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check:content": "node scripts/check-content.mjs",
     "check:links": "node scripts/check-content.mjs",
+    "check:structure": "node scripts/check-structure.mjs",
     "check:terms": "node scripts/check-glossary.mjs"
   },
   "dependencies": {

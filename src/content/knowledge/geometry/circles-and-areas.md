@@ -2,7 +2,7 @@
 title: 圆与多边形面积
 description: 从圆心、半径与圆周率出发，用割补推导圆的周长与面积公式，把长方形、平行四边形、三角形、梯形、圆的面积串成一条「转化为已会算的图形」的链。
 stages: [小学, 初中]
-branches: [几何, 测量]
+branches: [几何]
 level: 入门
 studyTime: 2–3 小时
 prerequisites: [周长与面积, 运算律与简便运算, 比、比例与单位率]

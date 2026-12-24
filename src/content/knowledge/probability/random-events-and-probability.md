@@ -2,7 +2,7 @@
 title: 随机事件与概率
 description: 用样本空间把「可能发生的事」列清楚，在等可能前提下计算简单事件与两步试验的概率，并理解用频率估计概率的适用条件。
 stages: [初中, 高中]
-branches: [统计与概率]
+branches: [概率与统计]
 level: 基础
 studyTime: 2–3 小时
 prerequisites: [可能性与简单随机现象, 抽样、方差与数据分析, 有理数与数轴]

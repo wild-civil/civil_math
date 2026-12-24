@@ -18,7 +18,7 @@ const publishedIds = new Set(allEntries.map((item) => item.id));
 const lessonOrder = curriculum.flatMap((stage) =>
   stage.modules.flatMap((module) => module.lessons.map((lesson) => lesson.article)),
 );
-const findPublished = (id) => (id ? allEntries.find((item) => item.id === id) : undefined);
+const findPublished = (id: string | undefined) => (id ? allEntries.find((item) => item.id === id) : undefined);
 const lessonIndex = lessonOrder.indexOf(entry.id);
 let previous = findPublished(entry.data.previousArticle);
 let nextArticle = findPublished(entry.data.nextArticle);
@@ -251,7 +251,6 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
     const headingElements = Array.from(articleBody.querySelectorAll<HTMLElement>('h2[id], h3[id]'));
     const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
     const groups = Array.from(toc.querySelectorAll<HTMLDetailsElement>('.toc-subs'));
-    let activeId = '';
     let activeSection = '';
     let tickingToc = false;
 
@@ -299,7 +298,6 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
         });
         activeSection = sectionId;
       }
-      activeId = activeHeading.id;
     };
 
     window.addEventListener('scroll', () => {
@@ -317,7 +315,6 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
       link.addEventListener('click', () => {
         const id = link.getAttribute('href')?.slice(1);
         if (!id) return;
-        activeId = id;
         links.forEach((item) => {
           const isActive = item === link;
           item.classList.toggle('is-active', isActive);

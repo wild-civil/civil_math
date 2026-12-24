@@ -2,7 +2,7 @@
 title: 相似三角形
 description: 用对应角与边长比例定义相似，掌握 AA、SAS、SSS 判定，并用比例解决测高、地图和尺度变化问题。
 stages: [初中, 高中]
-branches: [几何, 代数]
+branches: [几何]
 level: 基础
 studyTime: 2–3 小时
 prerequisites: [三角形全等与证明, 比、比例与单位率, 平行线与角]

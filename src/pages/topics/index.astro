@@ -2,14 +2,22 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GlossaryTable from '../../components/GlossaryTable.astro';
+import { BRANCHES } from '../../data/branches';
 
 const entries = (await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked'))
   .sort((a, b) => a.data.order - b.data.order);
 
-const skipHeadings = new Set(['引子', '常见误区', '向前连接', '知识脉络', '练习', '参考资料', '参考文献']);
+// 章节模板类标题（引子：…、常见误区（…）、47. 向前连接…）不当作概念收进速查。
+const skipPrefixes = ['引子', '常见误区', '向前连接', '知识脉络', '练习', '参考资料', '参考文献', '本章的知识脉络', '下一步'];
 
 const clean = (text: string) =>
   text.replace(/\$[^$]*\$/g, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+
+const isSkippedHeading = (text: string) => {
+  const cleaned = clean(text).replace(/^\d+[.、]\s*/, '');
+  if (skipPrefixes.some((prefix) => cleaned === prefix || cleaned.startsWith(prefix))) return true;
+  return /^\d+[.、]\s*(常见误区|向前连接|知识脉络|练习)/.test(clean(text));
+};
 
 interface Topic {
   text: string;
@@ -27,7 +35,7 @@ for (const entry of entries) {
   const lines = (entry.body ?? '').split('\n');
 
   for (const heading of headings.filter((item) => item.depth === 2 || item.depth === 3)) {
-    if (skipHeadings.has(clean(heading.text))) continue;
+    if (isSkippedHeading(heading.text)) continue;
 
     const marker = new RegExp(`^#{${heading.depth}}\\s+`);
     const index = lines.findIndex((line) => marker.test(line) && clean(line.replace(marker, '')) === clean(heading.text));
@@ -53,8 +61,8 @@ for (const entry of entries) {
   }
 }
 
-const branches = [...new Set(topics.map((topic) => topic.branch))].sort();
-const branchCounts = Object.fromEntries(branches.map((branch) => [branch, topics.filter((topic) => topic.branch === branch).length]));
+const branchCounts = Object.fromEntries(BRANCHES.map((branch) => [branch.name, topics.filter((topic) => topic.branch === branch.name).length]));
+const branches = BRANCHES.map((branch) => branch.name).filter((name) => branchCounts[name] > 0);
 ---
 
 <BaseLayout title="概念速查" description="按概念直达数学知识库中的具体段落，快速复习与查询。">

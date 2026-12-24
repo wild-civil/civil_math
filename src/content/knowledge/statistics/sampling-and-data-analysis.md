@@ -2,7 +2,7 @@
 title: 抽样、方差与数据分析
 description: 从「只测一部分」出发理解总体、样本与抽样偏差，用频数分布直方图、方差与标准差刻画数据的离散程度，并学会用样本估计总体。
 stages: [初中, 高中]
-branches: [统计与概率]
+branches: [概率与统计]
 level: 基础
 studyTime: 2–3 小时
 prerequisites: [平均数与简单统计, 数据的收集、整理与统计图, 有理数与数轴]

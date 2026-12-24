@@ -2,7 +2,7 @@
 title: 集合与逻辑记号
 description: 学会读写集合、集合运算和量词，为函数定义与数学证明打基础。
 stages: [高中, 本科]
-branches: [集合论, 数学逻辑]
+branches: [数学语言与逻辑]
 level: 入门
 studyTime: 2 小时
 prerequisites: [自然数, 整数, 不等式]

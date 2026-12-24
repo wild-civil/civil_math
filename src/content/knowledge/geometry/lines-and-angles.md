@@ -2,7 +2,7 @@
 title: 相交线、平行线与基本作图
 description: 从对顶角、垂线和平行线的判定与性质出发，建立几何推理的第一套工具，并认识命题、定理与尺规基本作图。
 stages: [初中, 高中]
-branches: [几何, 证明]
+branches: [几何, 数学语言与逻辑]
 level: 基础
 studyTime: 2–3 小时
 prerequisites: [角与平面图形, 有理数与数轴]

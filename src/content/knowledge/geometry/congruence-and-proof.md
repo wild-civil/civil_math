@@ -2,7 +2,7 @@
 title: 三角形全等与证明
 description: 理解全等表示形状和大小都相同，按对应顺序书写顶点，并用全等判定和清晰的理由完成几何证明。
 stages: [初中, 高中]
-branches: [几何, 逻辑与证明]
+branches: [几何, 数学语言与逻辑]
 level: 基础
 studyTime: 2–3 小时
 prerequisites: [角与平面图形, 方程与不等式, 周长与面积]

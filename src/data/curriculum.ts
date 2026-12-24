@@ -1,4 +1,22 @@
-export const curriculum = [
+export type StageName = '小学' | '初中' | '高中' | '本科' | '硕士';
+
+export interface CurriculumLesson {
+  title: string;
+  article: string;
+}
+
+export interface CurriculumModule {
+  title: string;
+  lessons: CurriculumLesson[];
+}
+
+export interface CurriculumStage {
+  name: StageName;
+  note: string;
+  modules: CurriculumModule[];
+}
+
+export const curriculum: CurriculumStage[] = [
   {
     name: '小学',
     note: '按《义务教育数学课程标准（2022 年版）》的四个学习领域组织。标题前的 [1–2]、[3–4]、[5–6] 表示学段，同一主题会在不同学段螺旋上升。',

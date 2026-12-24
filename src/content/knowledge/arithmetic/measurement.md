@@ -2,7 +2,7 @@
 title: 单位换算与量感
 description: 从选择合适的单位和估测开始，理解米制单位的十进关系，用等值单位因子换算长度、质量与容量。
 stages: [小学, 初中]
-branches: [测量, 数与运算]
+branches: [数与运算, 几何]
 level: 基础
 studyTime: 1–2 小时
 prerequisites: [自然数与十进制位值, 小数、百分数与数轴, 四则运算与估算]

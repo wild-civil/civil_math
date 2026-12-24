@@ -2,7 +2,7 @@
 title: 极限：从逼近到严格定义
 description: 从数列极限与函数极限出发，建立 ε-N 与 ε-δ 语言，推导极限运算法则、夹逼定理、单调有界定理与两个重要极限。
 stages: [本科]
-branches: [数学分析, 微积分, 函数]
+branches: [数学分析]
 level: 进阶
 studyTime: 5–7 小时
 prerequisites: [函数与映射, 实数与数轴, 三角函数与单位圆, 指数与对数函数]

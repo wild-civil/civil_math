@@ -2,7 +2,7 @@
 title: 向量与线性组合
 description: 从箭头理解向量，再认识向量相加、数乘和线性组合。
 stages: [高中, 本科]
-branches: [几何, 线性代数]
+branches: [线性代数, 几何]
 level: 入门
 studyTime: 2–3 小时
 prerequisites: [坐标, 实数运算]

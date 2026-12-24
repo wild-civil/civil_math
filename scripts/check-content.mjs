@@ -1,19 +1,29 @@
 #!/usr/bin/env node
-import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { readdirSync, readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const root = process.cwd();
 const contentDir = join(root, 'src/content/knowledge');
 const publicDir = join(root, 'public');
+const cacheFile = join(root, '.cache/links.json');
 const argv = process.argv.slice(2);
 const checkUrls = argv.includes('--urls');
+const refreshCache = argv.includes('--refresh');
 const target = argv.find((arg) => arg.startsWith('--only='))?.slice('--only='.length);
+const concurrency = Math.max(1, Number(argv.find((arg) => arg.startsWith('--concurrency='))?.slice('--concurrency='.length)) || 10);
+const cacheTtlMs = 7 * 24 * 60 * 60 * 1000;
+const networkCacheTtlMs = 60 * 60 * 1000;
+const requestTimeoutMs = 12000;
+const limitedStatuses = new Set([401, 403, 405, 429, 511]);
+
+const { BRANCH_NAMES } = await import(new URL('../src/data/branches.ts', import.meta.url).href);
+const branchSet = new Set(BRANCH_NAMES);
 
 const errors = [];
 const warnings = [];
 const notices = [];
-const checkedUrls = new Map();
+const urlRefs = new Map();
 
 function walk(dir) {
   const out = [];
@@ -110,29 +120,6 @@ function validUrl(value) {
   }
 }
 
-async function checkLiveUrl(url, file, label) {
-  if (checkedUrls.has(url)) return checkedUrls.get(url);
-  let ok = false;
-  let limited = false;
-  let statusText = 'network error';
-  for (const method of ['HEAD', 'GET']) {
-    try {
-      const response = await fetch(url, { method, redirect: 'follow', signal: AbortSignal.timeout(12000) });
-      statusText = String(response.status);
-      if (response.status < 400) ok = true;
-      if (response.status === 401 || response.status === 403 || response.status === 405 || response.status === 429 || response.status === 511) limited = true;
-      if (method === 'HEAD' && (response.status === 403 || response.status === 405)) continue;
-      break;
-    } catch {
-      if (method === 'GET') break;
-    }
-  }
-  if (!ok && limited) addNotice(file, `${label} URL 被站点访问策略拦截，需人工确认：${url}（${statusText}）`);
-  else if (!ok) addWarning(file, `${label} URL 可能无法访问：${url}（${statusText}）`);
-  checkedUrls.set(url, ok || limited);
-  return ok || limited;
-}
-
 function extractMarkdownBody(source) {
   return source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
 }
@@ -140,10 +127,10 @@ function extractMarkdownBody(source) {
 function checkLocalLinks(file, body, ids) {
   const imagePattern = /(?:!\[[^\]]*\]\(|<img[^>]+src=["'])([^)"']+)/g;
   for (const match of body.matchAll(imagePattern)) {
-    const target = match[1];
-    if (!target.startsWith('/images/')) continue;
-    const full = join(publicDir, target.slice(1));
-    if (!existsSync(full)) addError(file, `图片不存在：${target}`);
+    const targetPath = match[1];
+    if (!targetPath.startsWith('/images/')) continue;
+    const full = join(publicDir, targetPath.slice(1));
+    if (!existsSync(full)) addError(file, `图片不存在：${targetPath}`);
   }
 
   const knowledgePattern = /\]\(\/knowledge\/([^)#]+)(?:#[^)]*)?\)/g;
@@ -151,6 +138,102 @@ function checkLocalLinks(file, body, ids) {
     const id = match[1].replace(/\/$/, '');
     if (id && !ids.has(id)) addError(file, `内部文章链接目标不存在：${id}`);
   }
+}
+
+function loadLinkCache() {
+  if (refreshCache || !existsSync(cacheFile)) return {};
+  try {
+    const parsed = JSON.parse(readFileSync(cacheFile, 'utf8'));
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveLinkCache(cache) {
+  try {
+    mkdirSync(dirname(cacheFile), { recursive: true });
+    writeFileSync(cacheFile, `${JSON.stringify(cache, null, 2)}\n`);
+  } catch (error) {
+    console.warn(`  ! 链接缓存写入失败：${error instanceof Error ? error.message : error}`);
+  }
+}
+
+async function probeUrl(url) {
+  let networkError = '';
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    for (const method of ['HEAD', 'GET']) {
+      try {
+        const response = await fetch(url, {
+          method,
+          redirect: 'follow',
+          signal: AbortSignal.timeout(requestTimeoutMs),
+          headers: { 'user-agent': 'Mozilla/5.0 (compatible; civil-math-link-check/1.0)' },
+        });
+        const status = response.status;
+        if (method === 'HEAD' && (status === 403 || status === 405)) continue;
+        if (status < 400) return { kind: 'ok', code: String(status) };
+        if (limitedStatuses.has(status)) return { kind: 'limited', code: String(status) };
+        if (status >= 500 && attempt === 0) {
+          networkError = `HTTP ${status}`;
+          break;
+        }
+        return { kind: 'warning', code: String(status) };
+      } catch (error) {
+        networkError = error instanceof Error ? error.name : 'network error';
+      }
+    }
+  }
+  return { kind: 'network', code: networkError || 'network error' };
+}
+
+async function checkLiveUrls(queue) {
+  const cache = loadLinkCache();
+  const now = Date.now();
+  const results = new Map();
+  const pending = [];
+  let cachedCount = 0;
+
+  for (const url of queue.keys()) {
+    const entry = cache[url];
+    const ttl = entry?.kind === 'network' ? networkCacheTtlMs : cacheTtlMs;
+    if (entry && typeof entry.checkedAt === 'number' && now - entry.checkedAt < ttl && entry.kind) {
+      results.set(url, entry);
+      cachedCount += 1;
+    } else {
+      pending.push(url);
+    }
+  }
+
+  let cursor = 0;
+  let cacheDirty = false;
+  const worker = async () => {
+    while (cursor < pending.length) {
+      const url = pending[cursor];
+      cursor += 1;
+      const result = await probeUrl(url);
+      results.set(url, result);
+      cache[url] = { ...result, checkedAt: Date.now() };
+      cacheDirty = true;
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, pending.length) }, () => worker()));
+
+  for (const [url, refs] of queue) {
+    const result = results.get(url) ?? { kind: 'network', code: 'network error' };
+    const [ref] = refs;
+    if (result.kind === 'ok') continue;
+    if (result.kind === 'limited') {
+      addNotice(ref.file, `${ref.label} URL 被站点访问策略拦截，需人工确认：${url}（${result.code}）`);
+    } else if (result.kind === 'network') {
+      addWarning(ref.file, `${ref.label} URL 网络不可达（已重试）：${url}（${result.code}）`);
+    } else {
+      addWarning(ref.file, `${ref.label} URL 可能无法访问：${url}（${result.code}）`);
+    }
+  }
+
+  if (cacheDirty) saveLinkCache(cache);
+  console.log(`在线 URL：唯一链接 ${queue.size} 个，命中缓存 ${cachedCount} 个，本次请求 ${pending.length} 个（并发 ${concurrency}）`);
 }
 
 const allFiles = walk(contentDir);
@@ -173,7 +256,14 @@ for (const { file, source } of allSources) {
   if (!frontmatter.title) addError(rel, '缺少 title');
   if (!frontmatter.description) addError(rel, '缺少 description');
   if (!frontmatter.stages.length) addError(rel, '缺少 stages');
-  if (!frontmatter.branches.length) addError(rel, '缺少 branches');
+  if (!frontmatter.branches.length) {
+    addError(rel, '缺少 branches');
+  } else {
+    for (const branch of frontmatter.branches) {
+      if (!branchSet.has(branch)) addError(rel, `branches 含未登记分支：${branch}（可选：${BRANCH_NAMES.join('、')}）`);
+    }
+    if (new Set(frontmatter.branches).size !== frontmatter.branches.length) addWarning(rel, 'branches 存在重复项');
+  }
 
   if (frontmatter.references.length < 2) addWarning(rel, '参考资料少于 2 条');
   if (frontmatter.recommendedReading.length < 1) addWarning(rel, '推荐阅读少于 1 条');
@@ -187,7 +277,10 @@ for (const { file, source } of allSources) {
       if (label === '推荐阅读' && !item.note) addError(rel, `${label} 缺少 note：${item.title}`);
       if (item.url && seen.has(item.url)) addWarning(rel, `${label} URL 重复：${item.url}`);
       if (item.url) seen.add(item.url);
-      if (checkUrls && validUrl(item.url)) await checkLiveUrl(item.url, rel, label);
+      if (checkUrls && validUrl(item.url)) {
+        if (!urlRefs.has(item.url)) urlRefs.set(item.url, []);
+        urlRefs.get(item.url).push({ file: rel, label });
+      }
     }
   }
 
@@ -205,6 +298,8 @@ for (const { file, source } of allSources) {
     }
   }
 }
+
+if (checkUrls) await checkLiveUrls(urlRefs);
 
 console.log(`内容检查：${files.length} 篇文章${checkUrls ? '（含在线 URL 检查）' : ''}`);
 console.log(`错误 ${errors.length}，警告 ${warnings.length}，人工确认 ${notices.length}`);

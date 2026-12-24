@@ -2,7 +2,7 @@
 title: 三角函数与单位圆
 description: 从直角三角形的边比出发，以单位圆为引子，沿一条链推到图像性质、向量点积与和差公式、正弦与余弦定理、解三角形应用、反三角函数。
 stages: [高中, 本科]
-branches: [几何, 函数, 三角]
+branches: [函数, 几何]
 level: 基础
 studyTime: 6–8 小时
 prerequisites: [直角三角形, 相似三角形, 勾股定理, 函数与映射]
@@ -884,3 +884,21 @@ $$
 8. 主值约定解释了[SSA 二义性](#44-回到解三角形的二义性)，[反正切加法公式](#43-反正切的加法公式)补上象限修正；最后[导数预告](#45-导数预告先记住结论)把这条链接进微积分。
 
 **一条定义，两次交叉验证，一路走到导数门口。**
+
+## 49. 练习
+
+1. 已知 $\sin\theta=\frac35$，且 $\theta$ 在第二象限，求 $\cos\theta$、$\tan\theta$ 与 $\sin2\theta$。
+2. 求 $\cos\frac{\pi}{12}$ 的值。
+3. 在 $\triangle ABC$ 中，$a=7$，$b=5$，$c=3$，求最大角。
+4. 解方程 $2\sin^2x-\sin x-1=0$（$x\in[0,2\pi)$）。
+5. 求 $y=2\sin\left(2x+\frac\pi3\right)$ 的最小正周期、最大值，以及取最大值时 $x$ 的取值集合。
+
+<details><summary>展开参考解答</summary>
+
+1. 由 $\sin^2\theta+\cos^2\theta=1$ 且 $\theta$ 在第二象限，得 $\cos\theta=-\frac45$；$\tan\theta=\frac{\sin\theta}{\cos\theta}=-\frac34$；$\sin2\theta=2\sin\theta\cos\theta=2\times\frac35\times\left(-\frac45\right)=-\frac{24}{25}$。
+2. $\cos\frac{\pi}{12}=\cos\left(\frac\pi3-\frac\pi4\right)=\cos\frac\pi3\cos\frac\pi4+\sin\frac\pi3\sin\frac\pi4=\frac12\cdot\frac{\sqrt2}{2}+\frac{\sqrt3}{2}\cdot\frac{\sqrt2}{2}=\frac{\sqrt6+\sqrt2}{4}$。
+3. 最大边 $a=7$ 所对角 $A$ 最大。由余弦定理 $\cos A=\frac{b^2+c^2-a^2}{2bc}=\frac{25+9-49}{30}=-\frac12$，故 $A=\frac{2\pi}3=120^\circ$。
+4. 因式分解得 $(2\sin x+1)(\sin x-1)=0$，所以 $\sin x=-\frac12$ 或 $\sin x=1$。在 $[0,2\pi)$ 内，解依次为 $x=\frac{7\pi}{6}$、$\frac{11\pi}{6}$、$\frac{\pi}{2}$。
+5. 最小正周期 $T=\frac{2\pi}{2}=\pi$；当 $\sin\left(2x+\frac\pi3\right)=1$ 时取得最大值 $2$，此时 $2x+\frac\pi3=\frac\pi2+2k\pi$，即 $x=\frac{\pi}{12}+k\pi\ (k\in\mathbb Z)$，取值集合为 $\left\{x\mid x=\frac{\pi}{12}+k\pi,\ k\in\mathbb Z\right\}$。
+
+</details>

@@ -2,7 +2,7 @@
 title: 小数、百分数与数轴
 description: 从十进制位值理解小数，用数轴和等值分数连接小数与百分数，并练习比较、换算和实际问题。
 stages: [小学, 初中]
-branches: [数与运算, 算术]
+branches: [数与运算]
 level: 基础
 studyTime: 2 小时
 prerequisites: [自然数与十进制位值, 分数表示什么, 四则运算与估算]

@@ -2,7 +2,7 @@
 title: 分数表示什么
 description: 用平均分与数轴理解分数，并认识分子、分母以及等值分数。
 stages: [小学, 初中]
-branches: [数与运算, 算术]
+branches: [数与运算]
 level: 入门
 studyTime: 1 小时
 prerequisites: [平均分, 自然数]

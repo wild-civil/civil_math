@@ -2,7 +2,7 @@
 title: 积分学：从面积到微积分基本定理
 description: 从曲线下面积的黎曼和出发，建立定积分与不定积分，证明微积分基本定理，并展开换元、分部、应用与广义积分。
 stages: [高中, 本科]
-branches: [微积分, 数学分析, 函数]
+branches: [数学分析]
 level: 进阶
 studyTime: 6–8 小时
 prerequisites: [导数, 极限初步, 函数, 指数与对数, 三角函数]

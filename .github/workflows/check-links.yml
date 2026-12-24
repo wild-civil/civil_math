@@ -7,7 +7,9 @@ on:
   push:
     paths:
       - 'src/content/**/*.md'
+      - 'src/data/branches.ts'
       - 'scripts/check-content.mjs'
+      - 'scripts/check-structure.mjs'
       - '.github/workflows/check-links.yml'
 
 permissions:
@@ -28,6 +30,8 @@ jobs:
         run: npm ci
       - name: Check local content metadata
         run: npm run check:content
+      - name: Report article structure coverage
+        run: npm run check:structure
       - name: Check glossary terminology hints
         run: npm run check:terms
       - name: Check reference URLs

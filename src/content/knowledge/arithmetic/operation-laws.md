@@ -2,7 +2,7 @@
 title: 运算律与简便运算
 description: 从计数和面积模型理解交换律、结合律、分配律，说明为什么减法与除法没有这些性质，并用它们解释凑整、拆数以及四则混合运算顺序。
 stages: [小学, 初中]
-branches: [数与运算, 算术, 代数]
+branches: [数与运算, 代数]
 level: 入门
 studyTime: 2–3 小时
 prerequisites: [自然数与十进制位值, 四则运算与估算]

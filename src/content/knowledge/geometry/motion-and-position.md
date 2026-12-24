@@ -2,7 +2,7 @@
 title: 观察物体、位置与图形的运动
 description: 从线段、平行与垂直出发，讲清观察物体的视角、平移旋转轴对称三种运动各自保持什么不变，再用数对、方向距离与比例尺把「在哪里」说准确。
 stages: [小学, 初中]
-branches: [几何, 测量]
+branches: [几何]
 level: 入门
 studyTime: 2–3 小时
 prerequisites: [角与平面图形, 单位换算与量感]

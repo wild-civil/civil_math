@@ -7,6 +7,7 @@ interface Props {
   kicker?: string;
   backHref?: string;
   backLabel?: string;
+  exportable?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   kicker = '交互工具',
   backHref = '/tools/',
   backLabel = '返回工具中心',
+  exportable = false,
 } = Astro.props;
 ---
 
@@ -27,16 +29,19 @@ const {
         <div class="tool-intro"><slot name="intro" /></div>
       </div>
       <div class="tool-head-actions">
+        {exportable && <button type="button" class="tool-action" data-tool-export>导出 PNG</button>}
         <a class="tool-back" href={backHref}>← {backLabel}</a>
       </div>
     </header>
 
     <div class="tool-layout">
-      <aside class="tool-panel" aria-label="工具设置">
+      <div class="tool-panel-backdrop" data-panel-close hidden></div>
+      <aside class="tool-panel" id="tool-controls" aria-label="工具设置">
         <div class="panel-cap"><span>控制面板</span><span class="panel-cap-dot" aria-hidden="true"></span></div>
         <slot name="controls" />
       </aside>
       <div class="tool-stage" id="tool-stage" role="region" aria-label="交互画布">
+        <button type="button" class="tool-panel-toggle" data-panel-toggle aria-expanded="false" aria-controls="tool-controls"><span aria-hidden="true">⚙</span> 参数</button>
         <slot name="stage" />
       </div>
     </div>
@@ -56,7 +61,11 @@ const {
   .tool-intro{max-width:760px;margin:0;color:var(--muted);font-size:14px;line-height:1.75}
   .tool-header .eyebrow a{color:inherit;text-decoration:none;border-bottom:1px dotted #9bb5a1}
   .tool-head-actions{display:flex;align-items:center;gap:8px}
-  .tool-back{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:650;font-size:12px;white-space:nowrap;box-shadow:0 4px 14px #23352f08;transition:transform .18s,border-color .18s,box-shadow .18s}
+  .tool-back{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:650;font-size:12px;white-space:nowrap;box-shadow:0 4px 14px #23352f08;transition:transform .18s,border-color .18s,box-shadow .18s;cursor:pointer}
+  .tool-action{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font:inherit;font-weight:650;font-size:12px;white-space:nowrap;box-shadow:0 4px 14px #23352f08;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+  .tool-action:hover{transform:translateY(-1px);border-color:#96b69c;box-shadow:0 7px 18px #23352f12}
+  .tool-panel-toggle{display:none}
+  .tool-panel-backdrop{display:none}
   .tool-back:hover{transform:translateY(-1px);border-color:#96b69c;box-shadow:0 7px 18px #23352f12}
   .tool-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:stretch}
   .tool-panel{position:relative;padding:17px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,#fff 0%,#fbfcf9 100%);box-shadow:0 8px 26px #23352f0c;max-height:calc(100vh - 150px);overflow-y:auto;scrollbar-width:thin}
@@ -102,7 +111,7 @@ const {
   .tool-note table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
   .tool-note th,.tool-note td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
   .tool-note th{background:#eef4eb;color:#314b3a}
-  html[data-theme="dark"] .tool-back,html[data-theme="dark"] .tool-stage .stage-badge,html[data-theme="dark"] .tool-stage .legend{background:#182019;border-color:var(--line);color:#d9e2db}
+  html[data-theme="dark"] .tool-back,html[data-theme="dark"] .tool-action,html[data-theme="dark"] .tool-stage .stage-badge,html[data-theme="dark"] .tool-stage .legend{background:#182019;border-color:var(--line);color:#d9e2db}
   html[data-theme="dark"] .tool-panel{background:linear-gradient(165deg,#182019,#141c16)}
   html[data-theme="dark"] .tool-stage{background:radial-gradient(circle at 20% 0%,#131b15,#101713 70%);border-color:var(--line)}
   html[data-theme="dark"] .tool-panel label{color:#d9e2db}
@@ -115,5 +124,60 @@ const {
   html[data-theme="dark"] .panel-cap{color:#bfe4c9}
   html[data-theme="dark"] .panel-cap-dot{box-shadow:0 0 0 4px #223027}
   @media(max-width:900px){.tool-shell{padding:26px 14px 44px}.tool-layout{grid-template-columns:1fr}.tool-panel{max-height:none;order:2}.tool-stage{order:1;min-height:58vh}.tool-stage canvas{min-height:58vh}.tool-header{align-items:flex-start;flex-direction:column;padding-bottom:16px}.tool-header h1{font-size:30px}.tool-stage .legend{display:none}}
-  @media(prefers-reduced-motion:reduce){.tool-back,.tool-panel button,.tool-panel .preset{transition:none}.tool-back:hover,.tool-panel button:hover,.tool-panel .preset:hover{transform:none}}
+  @media(max-width:900px){
+    .tool-layout.has-drawer .tool-panel{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:74vh;border-radius:18px 18px 0 0;padding-top:22px;box-shadow:0 -18px 48px #0b181230;transform:translateY(105%);visibility:hidden;transition:transform .24s ease,visibility .24s}
+    .tool-layout.has-drawer.panel-open .tool-panel{transform:translateY(0);visibility:visible}
+    .tool-layout.has-drawer .tool-panel::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:99px;background:var(--line)}
+    .tool-panel-toggle{display:inline-flex;align-items:center;gap:6px;position:absolute;left:12px;bottom:12px;z-index:4;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#ffffffe8;color:var(--green);font:inherit;font-size:12px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 4px 14px #23352f0a}
+    .tool-layout.has-drawer .tool-panel-backdrop{display:block;position:fixed;inset:0;z-index:55;background:#0b181280;backdrop-filter:blur(2px)}
+    .tool-layout.has-drawer .tool-panel-backdrop[hidden]{display:none}
+    html[data-theme="dark"] .tool-panel-toggle{background:#182019e8;border-color:var(--line);color:#bfe4c9}
+  }
+  @media(prefers-reduced-motion:reduce){.tool-back,.tool-action,.tool-panel button,.tool-panel .preset{transition:none}.tool-back:hover,.tool-action:hover,.tool-panel button:hover,.tool-panel .preset:hover{transform:none}.tool-layout.has-drawer .tool-panel{transition:none}}
 </style>
+<script>
+  const toolLayout = document.querySelector<HTMLElement>('.tool-layout');
+  const panelToggle = document.querySelector<HTMLButtonElement>('[data-panel-toggle]');
+  const panelBackdrop = document.querySelector<HTMLElement>('[data-panel-close]');
+
+  const setPanelOpen = (open: boolean) => {
+    toolLayout?.classList.toggle('panel-open', open);
+    panelToggle?.setAttribute('aria-expanded', String(open));
+    if (panelBackdrop) panelBackdrop.hidden = !open;
+  };
+
+  if (toolLayout && panelToggle) {
+    toolLayout.classList.add('has-drawer');
+    panelToggle.addEventListener('click', () => setPanelOpen(!toolLayout.classList.contains('panel-open')));
+    panelBackdrop?.addEventListener('click', () => setPanelOpen(false));
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toolLayout.classList.contains('panel-open')) setPanelOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && toolLayout.classList.contains('panel-open')) setPanelOpen(false);
+    });
+  }
+
+  const exportButton = document.querySelector<HTMLButtonElement>('[data-tool-export]');
+  exportButton?.addEventListener('click', () => {
+    const stage = document.querySelector<HTMLElement>('#tool-stage');
+    const canvases = stage ? Array.from(stage.querySelectorAll<HTMLCanvasElement>('canvas')).filter((canvas) => canvas.offsetParent !== null) : [];
+    const canvas = canvases[0];
+    if (!canvas) {
+      exportButton.textContent = '没有可导出的画布';
+      window.setTimeout(() => { exportButton.textContent = '导出 PNG'; }, 1600);
+      return;
+    }
+    try {
+      const link = document.createElement('a');
+      const baseName = document.title.replace(/[\\/:*?"<>|]/g, ' ').trim() || 'math-tool';
+      link.download = `${baseName}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      exportButton.textContent = '已导出';
+    } catch {
+      exportButton.textContent = '导出失败';
+    }
+    window.setTimeout(() => { exportButton.textContent = '导出 PNG'; }, 1400);
+  });
+</script>

@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import '../styles/global.css';
 
 interface Props {
@@ -8,6 +9,38 @@ interface Props {
 
 const { title = '数学慢慢学', description = '从小学到硕士，循序渐进地认识数学。' } = Astro.props;
 const pageTitle = title === '数学慢慢学' ? title : `${title}｜数学慢慢学`;
+
+const knowledge = (await getCollection('knowledge', ({ data }) => data.status === 'ready' || data.status === 'checked'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const commandPages = [
+  { title: '按学段开始', desc: '从小学到硕士，按学习阶段找到入口', href: '/stages/', meta: '导航' },
+  { title: '按数学分支探索', desc: '数感、代数、几何、分析、离散数学等 11 个分支', href: '/branches/', meta: '导航' },
+  { title: '概念速查', desc: '按小节标题直达文章里的具体概念', href: '/topics/', meta: '导航' },
+  { title: '搜索数学知识', desc: '按关键词筛选已发布文章', href: '/search/', meta: '导航' },
+  { title: '工具中心', desc: '函数实验室、圆锥截面、分布滑块等交互工具', href: '/tools/', meta: '导航' },
+  { title: '关于本站', desc: '站点说明与内容组织方式', href: '/about/', meta: '导航' },
+];
+const commandTools = [
+  { title: '函数实验室', desc: '2D 多函数图像与 3D 曲面观察', href: '/tools/function-lab/', meta: '交互工具 · 函数', tags: '函数 图像 3d 曲面' },
+  { title: '圆锥截面 3D 实验室', desc: '切换截面角与位置，观察四类圆锥曲线', href: '/tools/conic-sections-3d/', meta: '交互工具 · 几何', tags: '圆锥曲线 截面 dandelin' },
+  { title: '方向场与积分曲线', desc: '输入 dy/dx = f(x,y,a)，点击画布生成 RK4 积分曲线', href: '/tools/ode-direction-field/', meta: '交互工具 · 微分方程', tags: '微分方程 方向场 rk4' },
+  { title: '向量与线性组合实验室', desc: '2D 平行四边形法则与 3D 线性组合', href: '/tools/vector-combination-3d/', meta: '交互工具 · 线性代数', tags: '向量 线性组合 平面' },
+  { title: '矩阵变换实验室', desc: '拖动矩阵元素，观察面积、体积与特征方向', href: '/tools/matrix-transform-lab/', meta: '交互工具 · 线性代数', tags: '矩阵 行列式 特征值' },
+  { title: '复数实验室', desc: '从拖动一个复数到观察整张复平面的变换', href: '/tools/complex-lab/', meta: '交互工具 · 复数', tags: '复数 复平面 模 辐角' },
+  { title: '分布参数滑块', desc: '16 种概率分布的参数、公式与均值方差联动', href: '/tools/distribution-slider/', meta: '交互工具 · 概率统计', tags: '概率 分布 正态 二项 泊松' },
+];
+const commandItems = [
+  ...commandPages.map((item) => ({ ...item, tags: '' })),
+  ...commandTools.map((item) => ({ ...item, tags: item.tags })),
+  ...knowledge.map((entry) => ({
+    title: entry.data.title,
+    desc: entry.data.description,
+    href: `/knowledge/${entry.id}/`,
+    meta: [...entry.data.stages, ...entry.data.branches].join(' · '),
+    tags: entry.id.replace(/\//g, ' '),
+  })),
+];
 ---
 
 <!doctype html>
@@ -40,7 +73,7 @@ const pageTitle = title === '数学慢慢学' ? title : `${title}｜数学慢慢
         <a href="/stages/">按学段</a>
         <a href="/branches/">按数学分支</a>
         <a href="/topics/">概念速查</a>
-        <a href="/search/">搜索</a>
+        <a href="/search/" data-command-open aria-haspopup="dialog" aria-expanded="false">搜索<kbd class="nav-kbd">⌘K</kbd></a>
         <a href="/about/">关于</a>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
           <span class="theme-toggle-icon" aria-hidden="true">◐</span>
@@ -50,6 +83,28 @@ const pageTitle = title === '数学慢慢学' ? title : `${title}｜数学慢慢
     </header>
     <main><slot /></main>
     <footer>把数学讲清楚，也把好奇心留下来。<span>内容持续整理中</span></footer>
+    <div class="command-palette" data-command-palette hidden>
+      <div class="command-backdrop" data-command-close></div>
+      <div class="command-dialog" role="dialog" aria-modal="true" aria-label="快速搜索文章、概念或页面">
+        <div class="command-search">
+          <span class="command-glyph" aria-hidden="true">⌕</span>
+          <input id="command-input" type="text" role="combobox" aria-expanded="true" aria-controls="command-results" aria-autocomplete="list" placeholder="搜索文章、概念或页面…" autocomplete="off" spellcheck="false" />
+          <kbd>Esc</kbd>
+        </div>
+        <ul class="command-results" id="command-results" role="listbox" aria-label="搜索结果">
+          {commandItems.map((item, index) => (
+            <li role="presentation">
+              <a id={`command-item-${index}`} class="command-item" role="option" aria-selected="false" href={item.href} data-search={`${item.title} ${item.meta} ${item.desc} ${item.tags}`.toLowerCase()}>
+                <span class="command-item-main"><strong>{item.title}</strong><small>{item.meta}</small></span>
+                <span class="command-item-desc">{item.desc}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="command-empty" data-command-empty hidden>没有找到匹配项，试试更短的词。</p>
+        <p class="command-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></p>
+      </div>
+    </div>
   </body>
   <script>
     const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
@@ -107,5 +162,139 @@ const pageTitle = title === '数学慢慢学' ? title : `${title}｜数学慢慢
 
       updateHeader();
     }
+
+    const palette = document.querySelector<HTMLElement>('[data-command-palette]');
+    const commandInput = document.querySelector<HTMLInputElement>('#command-input');
+    const commandEmpty = document.querySelector<HTMLElement>('[data-command-empty]');
+    const commandOpeners = document.querySelectorAll<HTMLAnchorElement>('[data-command-open]');
+    const commandItems = Array.from(document.querySelectorAll<HTMLAnchorElement>('.command-item'));
+    let commandIndex = -1;
+    let commandLastFocus: Element | null = null;
+
+    const visibleCommandItems = () => commandItems.filter((item) => !item.hidden);
+
+    const setCommandIndex = (nextIndex: number) => {
+      const visible = visibleCommandItems();
+      if (!visible.length) {
+        commandIndex = -1;
+        commandInput?.removeAttribute('aria-activedescendant');
+        return;
+      }
+      commandIndex = ((nextIndex % visible.length) + visible.length) % visible.length;
+      visible.forEach((item, index) => {
+        const active = index === commandIndex;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', String(active));
+      });
+      const activeItem = visible[commandIndex];
+      commandInput?.setAttribute('aria-activedescendant', activeItem.id);
+      activeItem.scrollIntoView({ block: 'nearest' });
+    };
+
+    const filterCommand = (query: string) => {
+      const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const item of commandItems) {
+        const haystack = item.dataset.search ?? '';
+        const match = terms.every((term) => haystack.includes(term));
+        item.hidden = !match;
+        if (item.parentElement) item.parentElement.hidden = !match;
+        if (match) count += 1;
+      }
+      commandIndex = -1;
+      commandInput?.removeAttribute('aria-activedescendant');
+      for (const item of commandItems) {
+        item.classList.remove('is-active');
+        item.setAttribute('aria-selected', 'false');
+      }
+      if (commandEmpty) commandEmpty.hidden = count > 0;
+    };
+
+    const openCommand = () => {
+      if (!palette || !commandInput) return;
+      commandLastFocus = document.activeElement;
+      palette.hidden = false;
+      document.documentElement.classList.add('command-open');
+      commandOpeners.forEach((opener) => opener.setAttribute('aria-expanded', 'true'));
+      commandInput.value = '';
+      filterCommand('');
+      window.requestAnimationFrame(() => commandInput.focus());
+    };
+
+    const closeCommand = () => {
+      if (!palette || palette.hidden) return;
+      palette.hidden = true;
+      document.documentElement.classList.remove('command-open');
+      commandOpeners.forEach((opener) => opener.setAttribute('aria-expanded', 'false'));
+      if (commandLastFocus instanceof HTMLElement) commandLastFocus.focus();
+    };
+
+    commandOpeners.forEach((opener) => {
+      opener.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        openCommand();
+      });
+    });
+    document.querySelectorAll<HTMLElement>('[data-command-close]').forEach((element) => {
+      element.addEventListener('click', closeCommand);
+    });
+    commandInput?.addEventListener('input', () => filterCommand(commandInput.value));
+    commandInput?.addEventListener('keydown', (event) => {
+      const visible = visibleCommandItems();
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setCommandIndex(commandIndex + 1);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        setCommandIndex(commandIndex <= 0 ? visible.length - 1 : commandIndex - 1);
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        const target = visible[commandIndex] ?? visible[0];
+        if (target) window.location.href = target.href;
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        closeCommand();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      const key = event.key.toLowerCase();
+      if ((event.metaKey || event.ctrlKey) && key === 'k') {
+        event.preventDefault();
+        if (palette?.hidden) openCommand();
+        else closeCommand();
+      } else if (key === 'escape' && palette && !palette.hidden) {
+        closeCommand();
+      }
+    });
   </script>
+  <style is:global>
+    .nav-kbd{margin-left:4px;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--pale);color:var(--muted);font:inherit;font-size:10px;font-weight:600}
+    .command-palette[hidden]{display:none}
+    .command-palette{position:fixed;inset:0;z-index:140;display:grid;place-items:start center;padding:11vh 18px 24px}
+    .command-backdrop{position:fixed;inset:0;background:#0f181299;backdrop-filter:blur(5px)}
+    .command-dialog{position:relative;display:flex;flex-direction:column;width:min(680px,100%);max-height:72vh;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 28px 80px #06100b42}
+    .command-search{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+    .command-glyph{color:var(--green);font-size:18px;line-height:1}
+    .command-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:16px}
+    .command-search kbd,.command-foot kbd{padding:1px 6px;border:1px solid var(--line);border-radius:5px;background:var(--pale);color:var(--muted);font:inherit;font-size:10px}
+    .command-results{flex:1;min-height:0;margin:0;padding:8px;overflow-y:auto;list-style:none}
+    .command-item{display:grid;gap:3px;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none}
+    .command-item[hidden],.command-empty[hidden]{display:none}
+    .command-item:hover,.command-item.is-active{background:var(--pale)}
+    .command-item-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+    .command-item strong{font-size:14px;color:#23372a}
+    .command-item small{color:var(--green);font-size:11px;font-weight:600}
+    .command-item-desc{display:-webkit-box;overflow:hidden;color:var(--muted);font-size:12px;line-height:1.55;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .command-empty{margin:0;padding:18px 16px;color:var(--muted);font-size:13px}
+    .command-foot{display:flex;flex-wrap:wrap;gap:14px;margin:0;padding:9px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+    html.command-open body{overflow:hidden}
+    html[data-theme="dark"] .command-dialog{background:#141c16;border-color:var(--line)}
+    html[data-theme="dark"] .command-search kbd,html[data-theme="dark"] .command-foot kbd,html[data-theme="dark"] .nav-kbd{background:#1e2b21;border-color:var(--line);color:#a4b2a8}
+    html[data-theme="dark"] .command-item:hover,html[data-theme="dark"] .command-item.is-active{background:#223027}
+    html[data-theme="dark"] .command-item strong{color:#e6eee7}
+    html[data-theme="dark"] .command-item small{color:#bfe4c9}
+    @media(max-width:700px){.nav-kbd{display:none}.command-palette{padding:7vh 10px 16px}.command-dialog{max-height:78vh}.command-foot{display:none}}
+    @media(prefers-reduced-motion:reduce){.command-item{transition:none}}
+  </style>
 </html>

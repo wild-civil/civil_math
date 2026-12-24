@@ -2,7 +2,7 @@
 title: 立体图形与体积
 description: 从单位立方体和分层计数理解长方体体积，再联系表面积、容积与圆柱体积。
 stages: [小学, 初中]
-branches: [几何, 测量]
+branches: [几何]
 level: 基础
 studyTime: 2 小时
 prerequisites: [周长与面积, 单位换算与量感, 乘法]

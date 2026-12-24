@@ -2,7 +2,7 @@
 title: 导数：定义、推导与应用
 description: 从平均变化率与极限定义出发，推导常用求导法则，连接切线、微分、函数研究与泰勒近似。
 stages: [高中, 本科]
-branches: [函数, 微积分, 数学分析]
+branches: [数学分析]
 level: 进阶
 studyTime: 4–6 小时
 prerequisites: [函数, 斜率, 极限初步, 指数与对数, 三角函数]

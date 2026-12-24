@@ -2,7 +2,7 @@
 title: 连续性与间断点
 description: 用极限语言定义连续，分类间断点，推导连续运算与介值、最值、一致连续性定理，并厘清连续与可导的关系。
 stages: [本科]
-branches: [数学分析, 微积分, 函数]
+branches: [数学分析]
 level: 进阶
 studyTime: 5–7 小时
 prerequisites: [极限, 函数与映射, 实数与数轴]

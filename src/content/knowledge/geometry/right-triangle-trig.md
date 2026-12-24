@@ -2,7 +2,7 @@
 title: 锐角三角函数与解直角三角形
 description: 用相似三角形说明锐角的正弦、余弦、正切只由角决定，掌握特殊角的值与解直角三角形的实际测量方法。
 stages: [初中, 高中]
-branches: [几何, 三角]
+branches: [几何]
 level: 基础
 studyTime: 2–3 小时
 prerequisites: [相似三角形, 勾股定理, 实数与二次根式]
@@ -13,12 +13,12 @@ references:
   - title: 教育部《义务教育数学课程标准（2022年版）》
     url: https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582346895190.pdf
     note: 第四学段要求认识锐角三角函数（sin、cos、tan），知道特殊角的值，能用它们解直角三角形与解决简单实际问题。
-  - title: OpenStax, Prealgebra 2e, 9.6 Solve Geometry Applications
-    url: https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications
+  - title: OpenStax, Prealgebra 2e, 9.3 Use Properties of Angles, Triangles, and the Pythagorean Theorem
+    url: https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem
     note: 直角三角形中的边角关系与测量的应用示例。
 recommendedReading:
-  - title: OpenStax, Algebra and Trigonometry 2e, 10.2 Right Triangle Trigonometry
-    url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-2-right-triangle-trigonometry
+  - title: OpenStax, Algebra and Trigonometry 2e, 7.2 Right Triangle Trigonometry
+    url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry
     note: 六个三角比的定义、特殊角与「已知一边一角求其余边」的系统练习。
 ---
 

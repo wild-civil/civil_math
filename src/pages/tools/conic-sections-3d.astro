@@ -78,6 +78,7 @@ const scenarios = [
 
         <div class="panel-section action-row">
           <button type="button" id="reset-button">重置视角</button>
+          <button type="button" id="share-button">复制链接</button>
           <button type="button" id="fullscreen-button">全屏</button>
         </div>
 
@@ -502,6 +503,58 @@ const scenarios = [
     return { kind: 'ellipse', label: '椭圆', text: 'α < |β| < 90°：平面只切一个锥面，截口是闭合椭圆。' };
   }
 
+  let urlReady = false;
+
+  function writeUrlState() {
+    if (!urlReady) return;
+    const params = new URLSearchParams();
+    params.set('a', alphaInput.value);
+    params.set('b', betaInput.value);
+    params.set('d', offsetInput.value);
+    params.set('p', spinInput.value);
+    const flag = (name: string, input: HTMLInputElement) => { if (!input.checked) params.set(name, '0'); };
+    flag('upper', upperConeInput);
+    flag('lower', lowerConeInput);
+    flag('plane', planeInput);
+    flag('curve', curveInput);
+    flag('axes', axesInput);
+    flag('dandelin', dandelinInput);
+    flag('focus', focusInput);
+    try {
+      window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+    } catch {
+      /* history 不可用时忽略 */
+    }
+  }
+
+  function applyUrlState() {
+    const params = new URLSearchParams(window.location.search);
+    const setVal = (name: string, input: HTMLInputElement) => {
+      const raw = params.get(name);
+      if (raw === null || raw === '') return;
+      const num = Number(raw);
+      if (!Number.isFinite(num)) return;
+      const min = Number(input.min), max = Number(input.max);
+      input.value = String(Math.min(max, Math.max(min, num)));
+    };
+    setVal('a', alphaInput);
+    setVal('b', betaInput);
+    setVal('d', offsetInput);
+    setVal('p', spinInput);
+    const flag = (name: string, input: HTMLInputElement) => {
+      const raw = params.get(name);
+      if (raw === '0') input.checked = false;
+      else if (raw === '1') input.checked = true;
+    };
+    flag('upper', upperConeInput);
+    flag('lower', lowerConeInput);
+    flag('plane', planeInput);
+    flag('curve', curveInput);
+    flag('axes', axesInput);
+    flag('dandelin', dandelinInput);
+    flag('focus', focusInput);
+  }
+
   function update() {
     errorBox.hidden = true;
     const alpha = Number(alphaInput.value), beta = Number(betaInput.value);
@@ -545,8 +598,8 @@ const scenarios = [
     planeEdge!.visible = planeInput.checked;
     curveMeshes.forEach((mesh) => { mesh.visible = curveInput.checked; });
     axes.visible = axesInput.checked;
-
     styleScene();
+    writeUrlState();
   }
 
   function setView(kind: 'perspective' | 'front' | 'top') {
@@ -578,6 +631,17 @@ const scenarios = [
     if (view === 'front' || view === 'top' || view === 'perspective') setView(view);
   }));
   resetButton.addEventListener('click', resetView);
+  document.querySelector<HTMLButtonElement>('#share-button')!.addEventListener('click', async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    writeUrlState();
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      button.textContent = '已复制链接';
+    } catch {
+      button.textContent = '复制失败';
+    }
+    window.setTimeout(() => { button.textContent = '复制链接'; }, 1400);
+  });
   fullscreenButton.addEventListener('click', () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else stage.requestFullscreen?.();
@@ -604,6 +668,8 @@ const scenarios = [
   styleScene();
   resize();
   resetView();
+  applyUrlState();
   update();
+  urlReady = true;
   animate();
 </script>
