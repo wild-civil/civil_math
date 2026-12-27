@@ -62,6 +62,7 @@ export const BRANCH_PATHS: Record<BranchName, BranchPathStep[]> = {
     { title: '概率入门', articles: ['probability/random-events-and-probability', 'probability/random-variables'], note: '样本空间、事件、条件概率与随机变量。' },
     { title: '公理化与极限定理', articles: ['probability/probability-spaces', 'probability/laws-of-large-numbers-and-clt'], note: '用测度论语言统一离散与连续，理解样本平均为何稳定、波动为何趋于正态。' },
     { title: '统计推断与抽样', articles: ['statistics/statistical-inference', 'statistics/sampling-and-data-analysis'], note: '从样本估计总体：置信区间、假设检验与抽样偏差。' },
+    { title: '误差度量与模型评估', articles: ['statistics/error-metrics'], note: '从均值与方差推出 RMS、MSE、RMSE、MAE，用偏差—方差分解诊断误差来源。' },
   ],
   数学语言与逻辑: [
     { title: '集合与逻辑', articles: ['foundations/sets-and-logic'], note: '把“属于、包含、所有、存在”说精确。' },

@@ -7,7 +7,7 @@ level: 进阶
 studyTime: 5–6 小时
 prerequisites: [大数定律与中心极限定理, 抽样、方差与数据分析, 概率空间与条件概率, 平均数与简单统计]
 next: [线性回归, 贝叶斯统计, 统计学习, 实验设计]
-previousArticle: probability/laws-of-large-numbers-and-clt
+previousArticle: statistics/error-metrics
 nextArticle: discrete-mathematics/graph-theory
 order: 76
 status: ready

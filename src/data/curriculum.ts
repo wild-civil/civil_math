@@ -149,6 +149,7 @@ export const curriculum: CurriculumStage[] = [
         { title: '概率空间与条件概率', article: 'probability/probability-spaces' },
         { title: '大数定律与中心极限定理', article: 'probability/laws-of-large-numbers-and-clt' },
         { title: '统计推断：估计、置信区间与假设检验', article: 'statistics/statistical-inference' },
+        { title: '误差度量与模型评估', article: 'statistics/error-metrics' },
         { title: '离散数学与图论', article: 'discrete-mathematics/graph-theory' },
         { title: '组合计数：容斥、递推与生成函数', article: 'discrete-mathematics/combinatorics-counting' },
         { title: '数论基础：同余、欧拉定理与 RSA', article: 'discrete-mathematics/number-theory-basics' },

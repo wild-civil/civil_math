@@ -1,0 +1,451 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+---
+
+<ToolShell
+  title="误差指标实验室"
+  description="拖动噪声、系统偏差、离群点与样本量，实时观察 RMS、标准差、RMSE、MAE 以及偏差—方差分解如何变化。"
+  exportable={true}
+>
+  <Fragment slot="intro">
+    真值固定为 10。拖动下面的参数，观察同一组预测值在不同汇总规则下给出怎样的读数：RMS 量到 0，标准差量到均值，RMSE 与 MAE 量到真值。数据由确定性伪随机生成，改变滑块时已有样本保持稳定，方便看清单项影响。配套讲解见<a href="/knowledge/statistics/error-metrics/">《误差度量与模型评估》</a>。
+  </Fragment>
+
+  <Fragment slot="controls">
+    <div class="panel-section">
+      <label>场景预设</label>
+      <div class="preset-grid" id="em-presets">
+        <button type="button" class="preset" data-preset="clean">干净数据</button>
+        <button type="button" class="preset" data-preset="outlier">单个离群点</button>
+        <button type="button" class="preset" data-preset="bias">系统性偏差</button>
+        <button type="button" class="preset" data-preset="noisy">低精度传感器</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="slider-row"><label for="em-sigma">噪声强度 σ</label><output id="em-sigma-out">1.0</output></div>
+      <input id="em-sigma" type="range" min="0.1" max="3" step="0.1" value="1" />
+      <p class="field-hint">控制预测绕其均值的随机起伏，直接影响标准差与方差。</p>
+
+      <div class="slider-row"><label for="em-bias">系统偏差 b</label><output id="em-bias-out">0.0</output></div>
+      <input id="em-bias" type="range" min="-4" max="4" step="0.1" value="0" />
+      <p class="field-hint">所有预测整体平移 b，只抬高偏差²，不改变标准差。</p>
+
+      <div class="slider-row"><label for="em-outlier">离群点幅度 a</label><output id="em-outlier-out">0.0</output></div>
+      <input id="em-outlier" type="range" min="0" max="10" step="0.2" value="0" />
+      <p class="field-hint">只给中间某一个观测额外加 a，观察 RMSE 比 MAE 涨得更快。</p>
+
+      <div class="slider-row"><label for="em-n">样本量 n</label><output id="em-n-out">24</output></div>
+      <input id="em-n" type="range" min="8" max="60" step="1" value="24" />
+      <p class="field-hint">同样一个离群点，其影响按 1/√n 被摊薄。</p>
+
+      <div class="action-row">
+        <button type="button" id="em-reseed">换一批随机数据</button>
+        <button type="button" id="em-reset">恢复默认</button>
+      </div>
+    </div>
+
+    <div class="panel-section" id="em-readout-section">
+      <label>实时读数</label>
+      <div class="readout" id="em-readout"></div>
+    </div>
+  </Fragment>
+
+  <Fragment slot="stage">
+    <canvas id="em-canvas"></canvas>
+    <span class="stage-badge" id="em-badge">真值 10 · n = 24</span>
+    <div class="legend">
+      <span><i class="dot" style="background:#185FA5"></i>预测值</span>
+      <span><i class="dot" style="background:#993556"></i>离群点</span>
+      <span><i class="dot" style="background:#2C2C2A"></i>真值线</span>
+    </div>
+  </Fragment>
+
+  <Fragment slot="note">
+    <p><strong>怎么看这张图</strong>　上半部分每个点是预测值，连接真值线的短竖线就是残差；下半部分第一组横条是五个指标的读数，最下方把 MSE 拆成「偏差² + 方差」两块。</p>
+    <p><strong>建议试三件事</strong>　① 把系统偏差从 0 拖到 3：RMSE 与偏差² 同步上升，标准差几乎不动；② 归零偏差后把离群点幅度拖到 8：对比 RMSE 与 MAE 的涨幅；③ 把样本量从 8 拉到 60：看同一个离群点怎样被摊薄。</p>
+    <details>
+      <summary>与正文 Python 脚本的关系</summary>
+      <p>正文三张图由 <a href="https://github.com/wild-civil/civil_math/blob/main/scripts/generate-error-metrics.py" target="_blank" rel="noreferrer"><code>scripts/generate-error-metrics.py</code></a> 用 Python 标准库固定种子生成并实算；本工具在浏览器里按同一组公式实时复算（描述性分母均取 n）。两者的伪随机算法不同（Python 用 Mersenne Twister，浏览器用 mulberry32 + Box–Muller），因此相同参数下读数是同一量级而非逐位相同；但 RMS² − 均值² = 方差、RMSE² = 偏差² + 方差这类恒等式在两侧都严格成立。</p>
+    </details>
+  </Fragment>
+</ToolShell>
+
+<style is:global>
+  .tool-intro a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+  html[data-theme="dark"] .tool-intro a{color:#bfe4c9}
+
+  /* ?embed=1：供正文内嵌的精简模式（隐藏工具页外壳，画布在上、控件单列在下） */
+  html.em-embed .tool-shell{max-width:none!important;padding:0!important}
+  html.em-embed .tool-header,html.em-embed .tool-note{display:none!important}
+  html.em-embed .tool-layout{display:flex!important;flex-direction:column-reverse!important;gap:10px!important}
+  html.em-embed .tool-panel{position:static!important;transform:none!important;visibility:visible!important;max-height:none!important;margin:0!important;overflow:visible!important;padding:12px 14px!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;border:0!important;border-top:1px solid var(--line)!important}
+  html.em-embed .tool-panel-backdrop,html.em-embed .tool-panel-toggle{display:none!important}
+  html.em-embed .tool-layout.has-drawer .tool-panel::before{display:none!important}
+  html.em-embed .tool-stage{min-height:0!important;height:520px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+  html.em-embed .tool-stage canvas{min-height:0!important;height:100%!important}
+  html.em-embed .tool-panel .field-hint{display:none}
+  html.em-embed #em-readout-section{display:none}
+  html.em-embed .panel-cap{display:none}
+</style>
+
+<script>
+  const TRUTH = 10;
+
+  // ---------- 正文内嵌模式（?embed=1） ----------
+  const embedMode = new URLSearchParams(location.search).has('embed');
+  if (embedMode) document.documentElement.classList.add('em-embed');
+  // 只在真正被父窗嵌入时做主题同步与高度回报；直接打开 ?embed=1 不影响自身主题
+  if (embedMode && window.parent !== window) {
+    // 与父页（文章页）同步主题；同源才可访问 parent.document
+    const syncThemeFromParent = () => {
+      try {
+        const parentTheme = window.parent?.document?.documentElement.getAttribute('data-theme');
+        if (parentTheme) document.documentElement.setAttribute('data-theme', parentTheme);
+        else document.documentElement.removeAttribute('data-theme');
+      } catch { /* 跨源父页：沿用自身主题 */ }
+    };
+    syncThemeFromParent();
+    try {
+      new MutationObserver(syncThemeFromParent).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    } catch { /* ignore */ }
+
+    // 把内容高度报给父页，父页据此设置 iframe 高度，避免内部滚动条
+    const postHeight = () => {
+      window.parent?.postMessage(
+        { type: 'em-embed-height', height: Math.ceil(document.documentElement.getBoundingClientRect().height) },
+        location.origin,
+      );
+    };
+    new ResizeObserver(postHeight).observe(document.documentElement);
+    window.addEventListener('load', postHeight);
+    postHeight();
+  }
+
+  const canvas = document.querySelector<HTMLCanvasElement>('#em-canvas')!;
+  const stage = document.querySelector<HTMLElement>('#tool-stage')!;
+  const readout = document.querySelector<HTMLElement>('#em-readout')!;
+  const badge = document.querySelector<HTMLElement>('#em-badge')!;
+  const sigmaInput = document.querySelector<HTMLInputElement>('#em-sigma')!;
+  const biasInput = document.querySelector<HTMLInputElement>('#em-bias')!;
+  const outlierInput = document.querySelector<HTMLInputElement>('#em-outlier')!;
+  const nInput = document.querySelector<HTMLInputElement>('#em-n')!;
+  const sigmaOut = document.querySelector<HTMLOutputElement>('#em-sigma-out')!;
+  const biasOut = document.querySelector<HTMLOutputElement>('#em-bias-out')!;
+  const outlierOut = document.querySelector<HTMLOutputElement>('#em-outlier-out')!;
+  const nOut = document.querySelector<HTMLOutputElement>('#em-n-out')!;
+
+  let seed = 20261227;
+
+  // mulberry32：确定性伪随机，保证调参数时样本不乱跳
+  function mulberry32(a: number): () => number {
+    return () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Box–Muller：把均匀分布变成标准正态
+  function standardNormals(count: number, seedValue: number): number[] {
+    const rand = mulberry32(seedValue);
+    const out: number[] = [];
+    for (let i = 0; i < count; i += 1) {
+      const u1 = Math.max(rand(), 1e-12);
+      const u2 = rand();
+      out.push(Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2));
+    }
+    return out;
+  }
+
+  const baseZ = standardNormals(60, seed);
+
+  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const rms = (xs: number[]) => Math.sqrt(mean(xs.map((x) => x * x)));
+  const std = (xs: number[]) => {
+    const m = mean(xs);
+    return Math.sqrt(mean(xs.map((x) => (x - m) ** 2)));
+  };
+  const mae = (xs: number[]) => mean(xs.map((x) => Math.abs(x)));
+
+  interface Metrics {
+    n: number;
+    sigma: number;
+    bias: number;
+    outlier: number;
+    pred: number[];
+    errors: number[];
+    predMean: number;
+    rmsPred: number;
+    stdPred: number;
+    biasVal: number;
+    biasSq: number;
+    errVar: number;
+    mse: number;
+    rmse: number;
+    mae: number;
+    outlierIndex: number;
+  }
+
+  function compute(): Metrics {
+    const n = Math.round(Number(nInput.value));
+    const sigma = Number(sigmaInput.value);
+    const bias = Number(biasInput.value);
+    const outlier = Number(outlierInput.value);
+    const outlierIndex = Math.floor(n / 2);
+    const pred: number[] = [];
+    for (let i = 0; i < n; i += 1) {
+      pred.push(TRUTH + bias + sigma * baseZ[i] + (i === outlierIndex ? outlier : 0));
+    }
+    const errors = pred.map((p) => p - TRUTH);
+    const predMean = mean(pred);
+    const rmsPred = rms(pred);
+    const stdPred = std(pred);
+    const biasVal = mean(errors);
+    const biasSq = biasVal * biasVal;
+    const errVar = std(errors) ** 2;
+    const mse = mean(errors.map((e) => e * e));
+    return {
+      n, sigma, bias, outlier, pred, errors,
+      predMean, rmsPred, stdPred, biasVal, biasSq, errVar,
+      mse, rmse: Math.sqrt(mse), mae: mae(errors), outlierIndex,
+    };
+  }
+
+  function updateReadout(m: Metrics): void {
+    const lines = [
+      ['均值 mean(ŷ)', m.predMean],
+      ['均方根 RMS(ŷ)', m.rmsPred],
+      ['标准差 std(ŷ)', m.stdPred],
+      ['偏差 Bias', m.biasVal],
+      ['MSE', m.mse],
+      ['RMSE', m.rmse],
+      ['MAE', m.mae],
+      ['偏差² / 方差', m.biasSq, m.errVar],
+    ];
+    readout.innerHTML = lines.map(([label, a, b]) =>
+      `<div class="em-row"><span>${label}</span><span>${b === undefined ? Number(a).toFixed(3) : `${Number(a).toFixed(2)} / ${Number(b).toFixed(2)}`}</span></div>`
+    ).join('') + `<div class="em-foot">RMSE / MAE = ${(m.rmse / Math.max(m.mae, 1e-9)).toFixed(2)} · 核对：RMS² − 均值² = ${(m.rmsPred ** 2 - m.predMean ** 2).toFixed(3)} = 方差</div>`;
+    badge.textContent = `真值 10 · n = ${m.n}${m.outlier > 0 ? ` · 离群点 +${m.outlier.toFixed(1)}` : ''}`;
+  }
+
+  function draw(): void {
+    const m = compute();
+    updateReadout(m);
+    sigmaOut.textContent = m.sigma.toFixed(1);
+    biasOut.textContent = m.bias.toFixed(1);
+    outlierOut.textContent = m.outlier.toFixed(1);
+    nOut.textContent = String(m.n);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(320, stage.clientWidth);
+    const h = Math.max(460, stage.clientHeight);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d')!;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const palette = dark
+      ? { bg: '#101713', grid: '#2b382e', ink: '#e2eae3', muted: '#a4b2a8', blue: '#6ba8e0', green: '#5fc09d', brown: '#c99650', purple: '#d47ba6', red: '#e08878', pale: '#1c2a1e', line: '#3b4d40' }
+      : { bg: '#f7faf4', grid: '#e6ece4', ink: '#2C2C2A', muted: '#5F5E5A', blue: '#185FA5', green: '#0F6E56', brown: '#854F0B', purple: '#993556', red: '#c96a4a', pale: '#eef3ec', line: '#B4B2A9' };
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = palette.bg;
+    ctx.fillRect(0, 0, w, h);
+    ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+
+    const padL = 58;
+    const padR = 24;
+    const plotW = w - padL - padR;
+
+    // ---------- 上半：预测散点与残差棒 ----------
+    const top = 52;
+    const bottom = Math.max(190, Math.round(h * 0.52));
+    const vals = [...m.pred, TRUTH, m.predMean];
+    const vmin = Math.min(...vals) - 1;
+    const vmax = Math.max(...vals) + 1;
+    const span = Math.max(vmax - vmin, 2);
+    const xOf = (i: number) => padL + (i + 0.5) / m.n * plotW;
+    const yOf = (v: number) => bottom - (v - vmin) / span * (bottom - top);
+
+    ctx.fillStyle = palette.ink;
+    ctx.font = '500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText('预测值、真值与逐点残差', padL, 30);
+    ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillStyle = palette.muted;
+    ctx.fillText('纵轴：数值（真值恒为 10）　横轴：观测序号', padL, 46);
+
+    const ticks = 5;
+    for (let k = 0; k <= ticks; k += 1) {
+      const v = vmin + (k / ticks) * span;
+      const y = yOf(v);
+      ctx.strokeStyle = palette.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(w - padR, y);
+      ctx.stroke();
+      ctx.fillStyle = palette.muted;
+      ctx.textAlign = 'right';
+      ctx.fillText(v.toFixed(1), padL - 8, y + 4);
+    }
+    ctx.textAlign = 'left';
+
+    // 真值线
+    const yTruth = yOf(TRUTH);
+    ctx.strokeStyle = palette.ink;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(padL, yTruth);
+    ctx.lineTo(w - padR, yTruth);
+    ctx.stroke();
+
+    // 预测均值虚线
+    const yMean = yOf(m.predMean);
+    ctx.strokeStyle = palette.blue;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(padL, yMean);
+    ctx.lineTo(w - padR, yMean);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 残差棒 + 散点
+    for (let i = 0; i < m.n; i += 1) {
+      const x = xOf(i);
+      const y = yOf(m.pred[i]);
+      const isOutlier = m.outlier > 0 && i === m.outlierIndex;
+      ctx.strokeStyle = isOutlier ? palette.purple : palette.red;
+      ctx.lineWidth = isOutlier ? 1.8 : 1.1;
+      ctx.globalAlpha = isOutlier ? 0.85 : 0.5;
+      ctx.beginPath();
+      ctx.moveTo(x, yTruth);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = isOutlier ? palette.purple : palette.blue;
+      ctx.beginPath();
+      ctx.arc(x, y, isOutlier ? 5.5 : 3.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = dark ? palette.bg : '#FFFFFF';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+
+    // ---------- 下半：五指标横条 + 偏差方差分解 ----------
+    const secTop = bottom + 34;
+    ctx.fillStyle = palette.ink;
+    ctx.font = '500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText('五个指标的实算读数', padL, secTop);
+
+    const rows: Array<[string, number, string]> = [
+      ['均值 mean', m.predMean, palette.blue],
+      ['均方根 RMS', m.rmsPred, palette.brown],
+      ['标准差 std', m.stdPred, palette.green],
+      ['均方根误差 RMSE', m.rmse, palette.purple],
+      ['平均绝对误差 MAE', m.mae, palette.muted],
+    ];
+    const barX = Math.min(190, Math.max(118, Math.round(w * 0.34)));
+    const barMaxW = Math.max(70, w - barX - 76);
+    const barScale = Math.max(1, m.predMean, m.rmsPred, m.rmse, m.mae, m.stdPred) * 1.05;
+    const rowH = Math.max(17, Math.min(22, Math.floor((h - bottom - 132) / 5)));
+    const rowStart = secTop + 16;
+    for (let i = 0; i < rows.length; i += 1) {
+      const [label, value, color] = rows[i];
+      const y = rowStart + i * rowH;
+      ctx.fillStyle = palette.muted;
+      ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(label, barX - 10, y + 13);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = color;
+      ctx.fillRect(barX, y + 2, Math.max(2, value / barScale * barMaxW), 14);
+      ctx.fillStyle = color;
+      ctx.fillText(value.toFixed(2), barX + Math.max(2, value / barScale * barMaxW) + 8, y + 13);
+    }
+
+    // 偏差² + 方差 分解条
+    const decTop = rowStart + rows.length * rowH + 24;
+    ctx.fillStyle = palette.ink;
+    ctx.font = '500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText('MSE 分解：偏差² + 方差', padL, decTop);
+    const decY = decTop + 14;
+    const decW = Math.min(plotW - 40, 420);
+    const decScale = Math.max(m.mse, 0.5) * 1.05;
+    const wBias = m.biasSq / decScale * decW;
+    const wVar = m.errVar / decScale * decW;
+    ctx.fillStyle = palette.pale;
+    ctx.fillRect(padL, decY, decW, 18);
+    ctx.fillStyle = palette.brown;
+    ctx.fillRect(padL, decY, wBias, 18);
+    ctx.fillStyle = palette.blue;
+    ctx.fillRect(padL + wBias, decY, wVar, 18);
+    ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillStyle = palette.muted;
+    if (w < 560) {
+      ctx.fillText(`棕色 偏差² = ${m.biasSq.toFixed(2)}　蓝色 方差 = ${m.errVar.toFixed(2)}`, padL, decY + 36);
+      ctx.fillText(`MSE = ${m.mse.toFixed(2)}　RMSE = ${m.rmse.toFixed(2)}`, padL, decY + 54);
+    } else {
+      ctx.fillText(`棕色 偏差² = ${m.biasSq.toFixed(2)}　蓝色 方差 = ${m.errVar.toFixed(2)}　合计 MSE = ${m.mse.toFixed(2)}　RMSE = √MSE = ${m.rmse.toFixed(2)}`, padL, decY + 38);
+    }
+  }
+
+  let scheduled = false;
+  const scheduleDraw = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      draw();
+    });
+  };
+
+  const presets: Record<string, { sigma: number; bias: number; outlier: number; n: number }> = {
+    clean: { sigma: 1, bias: 0, outlier: 0, n: 24 },
+    outlier: { sigma: 1, bias: 0, outlier: 8, n: 24 },
+    bias: { sigma: 0.8, bias: 2.5, outlier: 0, n: 24 },
+    noisy: { sigma: 2.2, bias: 0, outlier: 0, n: 24 },
+  };
+
+  const applyPreset = (key: string) => {
+    const p = presets[key];
+    sigmaInput.value = String(p.sigma);
+    biasInput.value = String(p.bias);
+    outlierInput.value = String(p.outlier);
+    nInput.value = String(p.n);
+    scheduleDraw();
+  };
+
+  document.querySelector<HTMLElement>('#em-presets')!.addEventListener('click', (event) => {
+    const target = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-preset]');
+    if (target?.dataset.preset) applyPreset(target.dataset.preset);
+  });
+
+  [sigmaInput, biasInput, outlierInput, nInput].forEach((input) => input.addEventListener('input', scheduleDraw));
+
+  document.querySelector<HTMLButtonElement>('#em-reseed')!.addEventListener('click', () => {
+    seed += 1;
+    baseZ.splice(0, baseZ.length, ...standardNormals(60, seed));
+    scheduleDraw();
+  });
+
+  document.querySelector<HTMLButtonElement>('#em-reset')!.addEventListener('click', () => {
+    seed = 20261227;
+    baseZ.splice(0, baseZ.length, ...standardNormals(60, seed));
+    applyPreset('clean');
+  });
+
+  new MutationObserver(scheduleDraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new ResizeObserver(scheduleDraw).observe(stage);
+  scheduleDraw();
+</script>
+
+<style is:global>
+  .em-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+  .em-row span:last-child{font-family:ui-monospace,Consolas,monospace;color:#315e43;font-weight:650}
+  html[data-theme="dark"] .em-row span:last-child{color:#bfe4c9}
+  .em-foot{margin-top:8px;color:var(--muted);font-size:11px;line-height:1.65}
+</style>

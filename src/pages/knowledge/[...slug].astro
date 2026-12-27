@@ -112,7 +112,7 @@ const tocGroups = tocHeadings.reduce<Array<{ section: (typeof tocHeadings)[numbe
     </div>
     <h1>{entry.data.title}</h1>
     <p class="intro">{entry.data.description}</p>
-    {entry.data.prerequisites.length > 0 && <p class="meta">读这篇前，建议熟悉：{entry.data.prerequisites.join('、')}</p>}
+    {entry.data.prerequisites.length > 0 && <p class="meta">读这篇前，建议熟悉：{entry.data.prerequisites.map((item, index) => <Fragment>{index > 0 && '、'}<a href={topicHref(item)}>{item}</a></Fragment>)}</p>}
 
     <div class="reading-toolbar" aria-label="阅读设置">
       {tocHeadings.length > 1 && <button class="toc-toggle" type="button" data-toc-toggle aria-controls="article-toc" aria-expanded="false"><span aria-hidden="true">☰</span> 目录</button>}

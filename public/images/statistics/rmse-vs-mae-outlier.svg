@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" role="img">
+  <title>离群点幅度对 RMSE 与 MAE 的影响</title>
+  <desc>Python 逐点计算 a 从 0 到 10 时的 RMSE 与 MAE 曲线，并列出 a=0、4、8 的实算数值。</desc>
+  <rect x="0" y="0" width="680" height="420" fill="#FFFFFF"/>
+  <text x="30.0" y="30.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#2C2C2A" text-anchor="start">一个离群点，怎样把 RMSE 拉得比 MAE 更高</text>
+  <text x="30.0" y="50.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#5F5E5A" text-anchor="start">沿用上一张的 24 个误差，只把第 12 个误差额外增大 a，其余保持不变</text>
+  <line x1="62.0" y1="84.0" x2="465.0" y2="84.0" stroke="#2C2C2A" stroke-width="1.4"/>
+  <text x="54.0" y="88.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="end">0</text>
+  <line x1="62.0" y1="145.5" x2="465.0" y2="145.5" stroke="#F1EFE8" stroke-width="1.0"/>
+  <text x="54.0" y="149.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="end">1</text>
+  <line x1="62.0" y1="207.0" x2="465.0" y2="207.0" stroke="#F1EFE8" stroke-width="1.0"/>
+  <text x="54.0" y="211.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="end">2</text>
+  <line x1="62.0" y1="268.5" x2="465.0" y2="268.5" stroke="#F1EFE8" stroke-width="1.0"/>
+  <text x="54.0" y="272.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="end">3</text>
+  <line x1="62.0" y1="330.0" x2="465.0" y2="330.0" stroke="#F1EFE8" stroke-width="1.0"/>
+  <text x="54.0" y="334.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="end">4</text>
+  <line x1="62.0" y1="84.0" x2="62.0" y2="330.0" stroke="#F1EFE8" stroke-width="1.0"/>
+  <text x="62.0" y="348.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="middle">0</text>
+  <line x1="142.6" y1="84.0" x2="142.6" y2="330.0" stroke="#F1EFE8" stroke-width="1.0"/>
+  <text x="142.6" y="348.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="middle">2</text>
+  <line x1="223.2" y1="84.0" x2="223.2" y2="330.0" stroke="#F1EFE8" stroke-width="1.0"/>
+  <text x="223.2" y="348.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="middle">4</text>
+  <line x1="303.8" y1="84.0" x2="303.8" y2="330.0" stroke="#F1EFE8" stroke-width="1.0"/>
+  <text x="303.8" y="348.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="middle">6</text>
+  <line x1="384.4" y1="84.0" x2="384.4" y2="330.0" stroke="#F1EFE8" stroke-width="1.0"/>
+  <text x="384.4" y="348.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="middle">8</text>
+  <line x1="465.0" y1="84.0" x2="465.0" y2="330.0" stroke="#F1EFE8" stroke-width="1.0"/>
+  <text x="465.0" y="348.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="middle">10</text>
+  <text x="30.0" y="72.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="start">误差指标</text>
+  <text x="263.5" y="362.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#5F5E5A" text-anchor="middle">离群点额外幅度 a</text>
+  <polyline points="62.0,145.7 70.1,145.3 78.1,145.0 86.2,144.8 94.2,144.7 102.3,144.7 110.4,144.8 118.4,145.0 126.5,145.3 134.5,145.7 142.6,146.2 150.7,146.8 158.7,147.5 166.8,148.3 174.8,149.1 182.9,150.1 191.0,151.1 199.0,152.2 207.1,153.4 215.1,154.7 223.2,156.0 231.3,157.4 239.3,158.8 247.4,160.3 255.4,161.9 263.5,163.5 271.6,165.1 279.6,166.8 287.7,168.5 295.7,170.3 303.8,172.1 311.9,173.9 319.9,175.8 328.0,177.7 336.0,179.6 344.1,181.6 352.2,183.6 360.2,185.6 368.3,187.6 376.3,189.6 384.4,191.7 392.5,193.8 400.5,195.9 408.6,198.0 416.6,200.1 424.7,202.3 432.8,204.4 440.8,206.6 448.9,208.8 456.9,211.0 465.0,213.2" fill="none" stroke="#185FA5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="62.0,138.3 70.1,137.8 78.1,137.3 86.2,136.8 94.2,136.3 102.3,136.2 110.4,136.7 118.4,137.2 126.5,137.7 134.5,138.3 142.6,138.8 150.7,139.3 158.7,139.8 166.8,140.3 174.8,140.8 182.9,141.3 191.0,141.8 199.0,142.4 207.1,142.9 215.1,143.4 223.2,143.9 231.3,144.4 239.3,144.9 247.4,145.4 255.4,145.9 263.5,146.5 271.6,147.0 279.6,147.5 287.7,148.0 295.7,148.5 303.8,149.0 311.9,149.5 319.9,150.0 328.0,150.6 336.0,151.1 344.1,151.6 352.2,152.1 360.2,152.6 368.3,153.1 376.3,153.6 384.4,154.1 392.5,154.7 400.5,155.2 408.6,155.7 416.6,156.2 424.7,156.7 432.8,157.2 440.8,157.7 448.9,158.2 456.9,158.8 465.0,159.3" fill="none" stroke="#0F6E56" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="465.0" cy="213.2" r="3.6" fill="#185FA5"/>
+  <circle cx="465.0" cy="159.3" r="3.6" fill="#0F6E56"/>
+  <text x="455.0" y="195.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#185FA5" text-anchor="end">RMSE</text>
+  <text x="455.0" y="185.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0F6E56" text-anchor="end">MAE</text>
+  <rect x="485.0" y="84.0" width="170.0" height="246.0" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+  <text x="497.0" y="108.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">a 取几个值时</text>
+  <line x1="497.0" y1="118.0" x2="643.0" y2="118.0" stroke="#B4B2A9" stroke-width="1.0"/>
+  <text x="497.0" y="138.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="start">a</text>
+  <text x="545.0" y="138.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#185FA5" text-anchor="start">RMSE</text>
+  <text x="603.0" y="138.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#0F6E56" text-anchor="start">MAE</text>
+  <text x="497.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#2C2C2A" text-anchor="start">0</text>
+  <text x="545.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#185FA5" text-anchor="start">1.00</text>
+  <text x="603.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0F6E56" text-anchor="start">0.88</text>
+  <line x1="497.0" y1="174.0" x2="643.0" y2="174.0" stroke="#B4B2A9" stroke-width="0.6"/>
+  <text x="497.0" y="194.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#2C2C2A" text-anchor="start">4</text>
+  <text x="545.0" y="194.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#185FA5" text-anchor="start">1.17</text>
+  <text x="603.0" y="194.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0F6E56" text-anchor="start">0.97</text>
+  <line x1="497.0" y1="204.0" x2="643.0" y2="204.0" stroke="#B4B2A9" stroke-width="0.6"/>
+  <text x="497.0" y="224.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#2C2C2A" text-anchor="start">8</text>
+  <text x="545.0" y="224.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#185FA5" text-anchor="start">1.75</text>
+  <text x="603.0" y="224.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0F6E56" text-anchor="start">1.14</text>
+  <line x1="497.0" y1="234.0" x2="643.0" y2="234.0" stroke="#B4B2A9" stroke-width="0.6"/>
+  <text x="497.0" y="266.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="start">平方项让大误差按 a²</text>
+  <text x="497.0" y="284.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="start">进入 RMSE，而 MAE</text>
+  <text x="497.0" y="302.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#5F5E5A" text-anchor="start">只按 a 线性增长。</text>
+  <rect x="30.0" y="374.0" width="625.0" height="34.0" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+  <text x="42.0" y="396.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#2C2C2A" text-anchor="start">同样一个离群点，RMSE 的涨幅明显快于 MAE：评价含异常值的系统时，二者给出的结论可能不同。</text>
+</svg>
